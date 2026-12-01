@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun LocationDetailsRoute(
     onOpenArrow: () -> Unit,
+    onEdit: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: LocationDetailsViewModel = hiltViewModel(),
@@ -35,6 +36,7 @@ fun LocationDetailsRoute(
     LocationDetailsScreen(
         state = state,
         onRouteHere = viewModel::routeToLocation,
+        onEdit = onEdit,
         onDelete = viewModel::deleteLocation,
         modifier = modifier,
     )

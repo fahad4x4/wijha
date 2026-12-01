@@ -24,6 +24,7 @@ import com.fahad.wijha.ui.format.leftToRight
 fun LocationDetailsScreen(
     state: LocationDetailsUiState,
     onRouteHere: () -> Unit,
+    onEdit: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -65,6 +66,9 @@ fun LocationDetailsScreen(
             Text(text = stringResource(R.string.location_details_route_here))
         }
         Spacer(modifier = Modifier.height(8.dp))
+        TextButton(onClick = onEdit, modifier = Modifier.fillMaxWidth()) {
+            Text(text = stringResource(R.string.location_details_edit))
+        }
         TextButton(onClick = onDelete, modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = stringResource(R.string.location_details_delete),

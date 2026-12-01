@@ -19,8 +19,11 @@ const val EXPORT_FILE_NAME = "wijha_locations.json"
 @Composable
 fun LocationsRoute(
     onLocationClick: (Long) -> Unit,
+    onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
     action: LocationsAction = LocationsAction.NONE,
+    showSavedConfirmation: Boolean = false,
+    onSavedConfirmationShown: () -> Unit = {},
     viewModel: LocationsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -32,6 +35,10 @@ fun LocationsRoute(
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(JSON_MIME_TYPE),
     ) { uri -> uri?.let(viewModel::exportTo) }
+
+    LaunchedEffect(showSavedConfirmation) {
+        if (showSavedConfirmation) onSavedConfirmationShown()
+    }
 
     var actionHandled by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(action) {
@@ -48,7 +55,9 @@ fun LocationsRoute(
         state = state,
         onImportClick = { importLauncher.launch(arrayOf(JSON_MIME_TYPE)) },
         onExportClick = { exportLauncher.launch(EXPORT_FILE_NAME) },
+        onAddClick = onAddClick,
         onLocationClick = { location -> location.id?.let(onLocationClick) },
+        showSavedConfirmation = showSavedConfirmation,
         modifier = modifier,
     )
 }

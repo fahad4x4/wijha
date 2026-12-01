@@ -35,6 +35,7 @@
     <string name="locations_coordinates">%1$s، %2$s</string>
 
     <string name="location_details_route_here">توجيه إلى هنا</string>
+    <string name="location_details_edit">تعديل</string>
     <string name="location_details_delete">حذف</string>
     <string name="location_details_missing">الموقع غير موجود</string>
 
@@ -91,4 +92,18 @@
     <string name="about_json_point_range">خط العرض بين \u200E-90\u200E و\u200E90\u200E، وخط الطول بين \u200E-180\u200E و\u200E180\u200E، ويُكتبان كأرقام عشرية مثل 24.7136، لا بالدرجات والدقائق والثواني.</string>
     <string name="about_json_point_digits">استخدم الأرقام من 0 إلى 9، فالأرقام الهندية غير مقبولة.</string>
     <string name="about_json_example">{\n  \"locations\": [\n    { \"name\": \"بير\", \"type\": \"بير\", \"latitude\": 24.7136, \"longitude\": 46.6753 }\n  ]\n}</string>
+    <string name="add_location_title">إضافة موقع</string>
+    <string name="edit_location_title">تعديل الموقع</string>
+    <string name="form_name_label">الاسم</string>
+    <string name="form_type_label">النوع</string>
+    <string name="form_latitude_label">خط العرض</string>
+    <string name="form_longitude_label">خط الطول</string>
+    <string name="form_type_suggestions">الأنواع المستخدمة</string>
+    <string name="form_error_required">مطلوب</string>
+    <string name="form_error_invalid_coordinate">أدخل رقماً عشرياً داخل النطاق</string>
+    <string name="form_error_duplicate_name">يوجد موقع بهذا الاسم</string>
+    <string name="form_error_duplicate_nearby">يوجد موقع قريب منك باسم: %1$s</string>
+    <string name="form_save">حفظ</string>
+    <string name="list_add_location">إضافة</string>
+    <string name="location_saved">تم حفظ الموقع</string>
 </resources>

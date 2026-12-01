@@ -35,6 +35,7 @@
     <string name="locations_coordinates">%1$s, %2$s</string>
 
     <string name="location_details_route_here">Route here</string>
+    <string name="location_details_edit">Edit</string>
     <string name="location_details_delete">Delete</string>
     <string name="location_details_missing">Location not found</string>
 
@@ -91,4 +92,18 @@
     <string name="about_json_point_range">Latitude is between -90 and 90, longitude between -180 and 180, written as decimal numbers such as 24.7136, never as degrees, minutes and seconds.</string>
     <string name="about_json_point_digits">Use the digits 0 to 9. Arabic-Indic digits are not accepted.</string>
     <string name="about_json_example">{\n  \"locations\": [\n    { \"name\": \"بير\", \"type\": \"بير\", \"latitude\": 24.7136, \"longitude\": 46.6753 }\n  ]\n}</string>
+    <string name="add_location_title">New location</string>
+    <string name="edit_location_title">Edit location</string>
+    <string name="form_name_label">Name</string>
+    <string name="form_type_label">Type</string>
+    <string name="form_latitude_label">Latitude</string>
+    <string name="form_longitude_label">Longitude</string>
+    <string name="form_type_suggestions">Types already in use</string>
+    <string name="form_error_required">Required</string>
+    <string name="form_error_invalid_coordinate">Enter a decimal number within range</string>
+    <string name="form_error_duplicate_name">A location with this name already exists</string>
+    <string name="form_error_duplicate_nearby">A nearby location already exists: %1$s</string>
+    <string name="form_save">Save</string>
+    <string name="list_add_location">Add</string>
+    <string name="location_saved">Location saved</string>
 </resources>

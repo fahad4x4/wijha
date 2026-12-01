@@ -10,6 +10,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -26,10 +27,11 @@ class LocationDetailsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            _uiState.value = LocationDetailsUiState(
-                location = locationRepository.getLocation(locationId),
-                isLoading = false,
-            )
+            locationRepository.observeLocations()
+                .map { locations -> locations.firstOrNull { location -> location.id == locationId } }
+                .collect { location ->
+                    _uiState.update { it.copy(location = location, isLoading = false) }
+                }
         }
     }
 

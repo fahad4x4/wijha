@@ -4,8 +4,10 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -16,6 +18,8 @@ import com.fahad.wijha.ui.arrow.ArrowRoute
 import com.fahad.wijha.ui.locations.LocationDetailsRoute
 import com.fahad.wijha.ui.locations.LocationsAction
 import com.fahad.wijha.ui.locations.LocationsRoute
+import com.fahad.wijha.ui.locations.form.EditLocationRoute
+import com.fahad.wijha.ui.locations.form.ManualAddRoute
 import com.fahad.wijha.ui.settings.AboutScreen
 import com.fahad.wijha.ui.settings.BatteryScreen
 import com.fahad.wijha.ui.settings.LanguageScreen
@@ -25,6 +29,7 @@ import com.fahad.wijha.ui.settings.ThemeScreen
 
 const val LOCATION_ID_ARGUMENT = "locationId"
 const val LOCATIONS_ACTION_ARGUMENT = "action"
+const val LOCATION_SAVED_RESULT = "locationSaved"
 
 private const val LOCATIONS_ACTION_NONE = "none"
 
@@ -38,8 +43,12 @@ object WijhaDestinations {
     const val SETTINGS_PERMISSIONS = "settings/permissions"
     const val SETTINGS_BATTERY = "settings/battery"
     const val SETTINGS_ABOUT = "settings/about"
+    const val ADD_LOCATION = "add"
+    const val EDIT_LOCATION = "edit/{$LOCATION_ID_ARGUMENT}"
 
     fun locationDetails(locationId: Long): String = "location/$locationId"
+
+    fun editLocation(locationId: Long): String = "edit/$locationId"
 
     fun locations(action: LocationsAction = LocationsAction.NONE): String =
         "locations?$LOCATIONS_ACTION_ARGUMENT=${action.name.lowercase()}"
@@ -70,22 +79,50 @@ fun WijhaNavHost(
                 },
             ),
         ) { entry ->
+            val savedNotice by entry.savedStateHandle
+                .getStateFlow(LOCATION_SAVED_RESULT, false)
+                .collectAsStateWithLifecycle()
             LocationsRoute(
                 onLocationClick = { locationId ->
                     navController.navigate(WijhaDestinations.locationDetails(locationId))
                 },
+                onAddClick = { navController.navigate(WijhaDestinations.ADD_LOCATION) },
                 action = LocationsAction.fromRoute(
                     entry.arguments?.getString(LOCATIONS_ACTION_ARGUMENT),
                 ),
+                showSavedConfirmation = savedNotice,
+                onSavedConfirmationShown = { entry.savedStateHandle[LOCATION_SAVED_RESULT] = false },
             )
         }
         composable(
             route = WijhaDestinations.LOCATION_DETAILS,
             arguments = listOf(navArgument(LOCATION_ID_ARGUMENT) { type = NavType.LongType }),
-        ) {
+        ) { entry ->
+            val locationId = entry.arguments?.getLong(LOCATION_ID_ARGUMENT) ?: 0L
             LocationDetailsRoute(
                 onOpenArrow = { navController.popBackStack(WijhaDestinations.ARROW, inclusive = false) },
+                onEdit = { navController.navigate(WijhaDestinations.editLocation(locationId)) },
                 onBack = { navController.popBackStack() },
+            )
+        }
+        composable(WijhaDestinations.ADD_LOCATION) {
+            ManualAddRoute(
+                onDone = {
+                    navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set(LOCATION_SAVED_RESULT, true)
+                    navController.popBackStack()
+                },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(
+            route = WijhaDestinations.EDIT_LOCATION,
+            arguments = listOf(navArgument(LOCATION_ID_ARGUMENT) { type = NavType.LongType }),
+        ) {
+            EditLocationRoute(
+                onBack = { navController.popBackStack() },
+                onDeleted = { navController.popBackStack(WijhaDestinations.LOCATIONS, inclusive = false) },
             )
         }
         composable(WijhaDestinations.SETTINGS) {

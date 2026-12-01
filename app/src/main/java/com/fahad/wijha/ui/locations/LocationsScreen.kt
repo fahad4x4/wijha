@@ -36,7 +36,9 @@ fun LocationsScreen(
     state: LocationsUiState,
     onImportClick: () -> Unit,
     onExportClick: () -> Unit,
+    onAddClick: () -> Unit,
     onLocationClick: (SavedLocation) -> Unit,
+    showSavedConfirmation: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -57,6 +59,9 @@ fun LocationsScreen(
                 style = MaterialTheme.typography.headlineSmall,
             )
             Row {
+                TextButton(onClick = onAddClick) {
+                    Text(text = stringResource(R.string.list_add_location))
+                }
                 TextButton(onClick = onImportClick) {
                     Text(text = stringResource(R.string.locations_import))
                 }
@@ -64,6 +69,15 @@ fun LocationsScreen(
                     Text(text = stringResource(R.string.locations_export))
                 }
             }
+        }
+
+        if (showSavedConfirmation) {
+            Text(
+                text = stringResource(R.string.location_saved),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
         }
 
         ImportStatus(state = state)
@@ -213,6 +227,7 @@ private fun LocationsScreenPreview() {
             ),
             onImportClick = {},
             onExportClick = {},
+            onAddClick = {},
             onLocationClick = {},
         )
     }
