@@ -4,6 +4,11 @@
 build/
 app/build/
 local.properties
+keystore.properties
+*.jks
+*.keystore
+keystore/
+keys/
 captures/
 .externalNativeBuild/
 .cxx/
