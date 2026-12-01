@@ -239,25 +239,6 @@ class ArrowViewModelTest {
     }
 
     @Test
-    fun `setting the target uses the last trusted fix`() = runTest {
-        val viewModel = viewModel()
-
-        viewModel.uiState.test {
-            awaitItem()
-            locations.emit(startFix)
-            compass.emitHeading(0.0)
-            awaitState { it.hasPosition }
-
-            viewModel.setTargetAtCurrentPosition(name = "وجهة", type = "نوع")
-
-            val state = awaitState { it.target != null }
-            assertEquals("وجهة", state.target!!.name)
-            assertEquals(startFix.latitude, repository.selectedTarget.value!!.latitude, 0.0)
-            assertEquals(startFix.longitude, repository.selectedTarget.value!!.longitude, 0.0)
-        }
-    }
-
-    @Test
     fun `a new target resets the smoothing window`() = runTest {
         repository.selectTarget(camp)
         val viewModel = viewModel()

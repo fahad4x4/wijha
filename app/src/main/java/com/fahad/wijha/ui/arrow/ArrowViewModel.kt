@@ -51,19 +51,6 @@ class ArrowViewModel @Inject constructor(
         }
     }
 
-    /** Temporary Phase 2 affordance: makes the last trusted fix the destination. */
-    fun setTargetAtCurrentPosition(name: String, type: String) {
-        val fix = lastTrustedFix ?: return
-        locationRepository.selectTarget(
-            SavedLocation(
-                name = name,
-                type = type,
-                latitude = fix.latitude,
-                longitude = fix.longitude,
-            ),
-        )
-    }
-
     private fun stateFor(reading: Reading): ArrowUiState {
         val accuracyMeters = reading.fix.accuracyMeters
         val isAccuracyWeak = accuracyMeters > ACCURACY_DISCARD_THRESHOLD_METERS

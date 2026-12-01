@@ -73,12 +73,9 @@ private fun ArrowContent(
     viewModel: ArrowViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val targetName = stringResource(R.string.temp_target_name)
-    val targetType = stringResource(R.string.temp_target_type)
 
     ArrowScreen(
         state = state,
-        onSetTargetHere = { viewModel.setTargetAtCurrentPosition(targetName, targetType) },
         onOpenLocations = onOpenLocations,
         modifier = modifier,
     )

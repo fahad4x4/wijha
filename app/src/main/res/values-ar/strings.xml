@@ -9,15 +9,12 @@
     <string name="arrow_accuracy">الدقة %1$d م</string>
     <string name="arrow_accuracy_weak">الإشارة ضعيفة، تُعرض آخر قراءة سليمة</string>
     <string name="arrow_arrived">وصلت</string>
-    <string name="arrow_set_target_here">اجعل الوجهة هنا (مؤقت)</string>
 
     <string name="instruction_straight_ahead">أمامك مباشرة</string>
     <string name="instruction_turn_left">انعطف يساراً</string>
     <string name="instruction_turn_right">انعطف يميناً</string>
     <string name="instruction_turn_around">استدر</string>
 
-    <string name="temp_target_name">وجهة تجريبية</string>
-    <string name="temp_target_type">تجريبي</string>
 
     <string name="location_permission_title">إذن الموقع مطلوب</string>
     <string name="location_permission_message">يحتاج تطبيق وجهة إلى موقعك ليشير السهم إلى الهدف.</string>
