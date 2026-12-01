@@ -42,6 +42,7 @@ private val LOCATION_PERMISSIONS = arrayOf(
 fun ArrowRoute(
     onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
+    onQuickSave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -62,6 +63,7 @@ fun ArrowRoute(
         ArrowContent(
             onOpenLocations = onOpenLocations,
             onOpenSettings = onOpenSettings,
+            onQuickSave = onQuickSave,
             modifier = modifier,
         )
     } else {
@@ -77,6 +79,7 @@ fun ArrowRoute(
 private fun ArrowContent(
     onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
+    onQuickSave: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ArrowViewModel = hiltViewModel(),
 ) {
@@ -86,6 +89,7 @@ private fun ArrowContent(
         state = state,
         onOpenLocations = onOpenLocations,
         onOpenSettings = onOpenSettings,
+        onQuickSave = onQuickSave,
         modifier = modifier,
     )
 }

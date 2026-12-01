@@ -33,6 +33,7 @@ fun ArrowScreen(
     state: ArrowUiState,
     onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
+    onQuickSave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -67,6 +68,9 @@ fun ArrowScreen(
         }
 
         Spacer(modifier = Modifier.height(32.dp))
+        TextButton(onClick = onQuickSave) {
+            Text(text = stringResource(R.string.arrow_quick_save))
+        }
         TextButton(onClick = onOpenLocations) {
             Text(text = stringResource(R.string.arrow_open_locations))
         }
@@ -160,6 +164,7 @@ private fun ArrowScreenPreview() {
             ),
             onOpenLocations = {},
             onOpenSettings = {},
+            onQuickSave = {},
         )
     }
 }

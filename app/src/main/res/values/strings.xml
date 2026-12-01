@@ -106,4 +106,13 @@
     <string name="form_save">Save</string>
     <string name="list_add_location">Add</string>
     <string name="location_saved">Location saved</string>
+    <string name="arrow_quick_save">Save location</string>
+    <string name="quick_save_default_name">موقع بدون اسم %1$d</string>
+    <string name="quick_save_default_type">غير مصنّف</string>
+    <string name="quick_save_saving">Saving…</string>
+    <string name="quick_save_saved">Saved «%1$s»</string>
+    <string name="quick_save_weak_accuracy">Weak signal, wait until the accuracy improves</string>
+    <string name="quick_save_nearby">A nearby location already exists: %1$s</string>
+    <string name="quick_save_open_edit">Open the edit screen</string>
+    <string name="quick_save_open_existing">Open that location</string>
 </resources>

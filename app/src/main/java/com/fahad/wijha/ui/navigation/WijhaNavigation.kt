@@ -20,6 +20,7 @@ import com.fahad.wijha.ui.locations.LocationsAction
 import com.fahad.wijha.ui.locations.LocationsRoute
 import com.fahad.wijha.ui.locations.form.EditLocationRoute
 import com.fahad.wijha.ui.locations.form.ManualAddRoute
+import com.fahad.wijha.ui.quickSave.QuickSaveRoute
 import com.fahad.wijha.ui.settings.AboutScreen
 import com.fahad.wijha.ui.settings.BatteryScreen
 import com.fahad.wijha.ui.settings.LanguageScreen
@@ -44,6 +45,7 @@ object WijhaDestinations {
     const val SETTINGS_BATTERY = "settings/battery"
     const val SETTINGS_ABOUT = "settings/about"
     const val ADD_LOCATION = "add"
+    const val QUICK_SAVE = "quicksave"
     const val EDIT_LOCATION = "edit/{$LOCATION_ID_ARGUMENT}"
 
     fun locationDetails(locationId: Long): String = "location/$locationId"
@@ -68,6 +70,7 @@ fun WijhaNavHost(
             ArrowRoute(
                 onOpenLocations = { navController.navigate(WijhaDestinations.locations()) },
                 onOpenSettings = { navController.navigate(WijhaDestinations.SETTINGS) },
+                onQuickSave = { navController.navigate(WijhaDestinations.QUICK_SAVE) },
             )
         }
         composable(
@@ -102,6 +105,17 @@ fun WijhaNavHost(
             LocationDetailsRoute(
                 onOpenArrow = { navController.popBackStack(WijhaDestinations.ARROW, inclusive = false) },
                 onEdit = { navController.navigate(WijhaDestinations.editLocation(locationId)) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(WijhaDestinations.QUICK_SAVE) {
+            QuickSaveRoute(
+                onOpenEdit = { locationId ->
+                    navController.navigate(WijhaDestinations.editLocation(locationId))
+                },
+                onOpenExisting = { locationId ->
+                    navController.navigate(WijhaDestinations.locationDetails(locationId))
+                },
                 onBack = { navController.popBackStack() },
             )
         }
