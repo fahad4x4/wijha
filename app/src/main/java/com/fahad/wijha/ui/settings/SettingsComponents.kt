@@ -1,16 +1,15 @@
 package com.fahad.wijha.ui.settings
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,8 +18,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.fahad.wijha.R
+import com.fahad.wijha.core.design.WijhaSpacing
 import com.fahad.wijha.core.settings.LanguageSetting
 import com.fahad.wijha.core.settings.ThemeSetting
+import com.fahad.wijha.ui.theme.WijhaTheme
 
 @Composable
 fun ChoiceRow(
@@ -32,34 +33,26 @@ fun ChoiceRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .selectableGroup()
             .clickable(role = Role.RadioButton, onClick = onSelect)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = WijhaSpacing.M.dp, vertical = WijhaSpacing.S.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RadioButton(selected = selected, onClick = null)
-        Spacer(modifier = Modifier.width(16.dp))
-        Text(text = label, style = MaterialTheme.typography.bodyLarge)
-    }
-}
-
-@Composable
-fun SettingsScreenFrame(
-    title: String,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .selectableGroup(),
-    ) {
         Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(16.dp),
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = WijhaTheme.colors.textPrimary,
+            modifier = Modifier.weight(1f),
         )
-        HorizontalDivider()
-        content()
+        Spacer(modifier = Modifier.width(WijhaSpacing.XS.dp))
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            colors = RadioButtonDefaults.colors(
+                selectedColor = WijhaTheme.colors.primary,
+                unselectedColor = WijhaTheme.colors.ringTrack,
+            ),
+        )
     }
 }
 

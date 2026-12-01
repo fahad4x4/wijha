@@ -111,6 +111,7 @@ fun WijhaNavHost(
                 onOpenArrow = { navController.popBackStack(WijhaDestinations.ARROW, inclusive = false) },
                 onEdit = { navController.navigate(WijhaDestinations.editLocation(locationId)) },
                 onBack = { navController.popBackStack() },
+                isNightMode = isNightMode,
             )
         }
         composable(WijhaDestinations.QUICK_SAVE) {
@@ -122,6 +123,7 @@ fun WijhaNavHost(
                     navController.navigate(WijhaDestinations.locationDetails(locationId))
                 },
                 onBack = { navController.popBackStack() },
+                isNightMode = isNightMode,
             )
         }
         composable(WijhaDestinations.ADD_LOCATION) {
@@ -157,20 +159,22 @@ fun WijhaNavHost(
                 onOpenPermissions = { navController.navigate(WijhaDestinations.SETTINGS_PERMISSIONS) },
                 onOpenBattery = { navController.navigate(WijhaDestinations.SETTINGS_BATTERY) },
                 onOpenAbout = { navController.navigate(WijhaDestinations.SETTINGS_ABOUT) },
+                onBack = { navController.popBackStack() },
             )
         }
         composable(WijhaDestinations.SETTINGS_LANGUAGE) {
-            LanguageScreen()
+            LanguageScreen(onBack = { navController.popBackStack() })
         }
         composable(WijhaDestinations.SETTINGS_THEME) {
-            ThemeScreen()
+            ThemeScreen(onBack = { navController.popBackStack() })
         }
         composable(WijhaDestinations.SETTINGS_ABOUT) {
-            AboutScreen()
+            AboutScreen(onBack = { navController.popBackStack() })
         }
         composable(WijhaDestinations.SETTINGS_BATTERY) {
             val context = LocalContext.current
             BatteryScreen(
+                onBack = { navController.popBackStack() },
                 onOpenBatterySettings = {
                     context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                 },
@@ -179,6 +183,7 @@ fun WijhaNavHost(
         composable(WijhaDestinations.SETTINGS_PERMISSIONS) {
             val context = LocalContext.current
             PermissionsScreen(
+                onBack = { navController.popBackStack() },
                 onOpenAppSettings = {
                     context.startActivity(
                         Intent(

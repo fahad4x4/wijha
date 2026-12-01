@@ -17,7 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -68,13 +71,15 @@ fun WijhaTopBar(
 
 @Composable
 fun BackButton(onClick: () -> Unit) {
-    val direction = LocalLayoutDirection.current
-    val glyph = if (direction == LayoutDirection.Rtl) {
-        stringResource(R.string.chevron_forward)
-    } else {
-        stringResource(R.string.chevron)
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Chevron(color = WijhaTheme.colors.primary, pointsOutwards = false)
     }
-    com.fahad.wijha.ui.components.WijhaActionChip(text = glyph, onClick = onClick)
 }
 
 /** Pill shaped filter chip; selected chips use the primary colour. */

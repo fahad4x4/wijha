@@ -1,6 +1,5 @@
 package com.fahad.wijha.ui.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +17,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fahad.wijha.R
+import com.fahad.wijha.core.design.WijhaSpacing
+import com.fahad.wijha.ui.components.ActionRow
+import com.fahad.wijha.ui.components.Chevron
+import com.fahad.wijha.ui.components.ListRow
+import com.fahad.wijha.ui.components.WijhaCard
+import com.fahad.wijha.ui.components.WijhaTopBar
+import com.fahad.wijha.ui.theme.WijhaTheme
 
 @Composable
 fun SettingsScreen(
@@ -28,41 +34,58 @@ fun SettingsScreen(
     onOpenPermissions: () -> Unit,
     onOpenBattery: () -> Unit,
     onOpenAbout: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .safeDrawingPadding()
-            .verticalScroll(rememberScrollState()),
+            .safeDrawingPadding(),
     ) {
-        Text(
-            text = stringResource(R.string.settings_title),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.padding(16.dp),
+        WijhaTopBar(
+            title = stringResource(R.string.settings_title),
+            onBack = onBack,
         )
-        HorizontalDivider()
 
-        SettingsEntry(stringResource(R.string.settings_language), onOpenLanguage)
-        SettingsEntry(stringResource(R.string.settings_theme), onOpenTheme)
-        SettingsEntry(stringResource(R.string.settings_import), onOpenImport)
-        SettingsEntry(stringResource(R.string.settings_export), onOpenExport)
-        SettingsEntry(stringResource(R.string.settings_permissions), onOpenPermissions)
-        SettingsEntry(stringResource(R.string.settings_battery), onOpenBattery)
-        SettingsEntry(stringResource(R.string.settings_about), onOpenAbout)
-        Spacer(modifier = Modifier.height(16.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(WijhaSpacing.M.dp),
+        ) {
+            WijhaCard {
+                SettingsRow(stringResource(R.string.settings_language), onOpenLanguage)
+                RowDivider()
+                SettingsRow(stringResource(R.string.settings_theme), onOpenTheme)
+                RowDivider()
+                SettingsRow(stringResource(R.string.settings_import), onOpenImport)
+                RowDivider()
+                SettingsRow(stringResource(R.string.settings_export), onOpenExport)
+                RowDivider()
+                SettingsRow(stringResource(R.string.settings_permissions), onOpenPermissions)
+                RowDivider()
+                SettingsRow(stringResource(R.string.settings_about), onOpenAbout)
+            }
+
+            Spacer(modifier = Modifier.height(WijhaSpacing.S.dp))
+            WijhaCard(onClick = onOpenBattery) {
+                ListRow(
+                    title = stringResource(R.string.settings_battery),
+                    subtitle = stringResource(R.string.settings_battery_subtitle),
+                    onClick = onOpenBattery,
+                )
+            }
+            Spacer(modifier = Modifier.height(WijhaSpacing.M.dp))
+        }
     }
 }
 
 @Composable
-private fun SettingsEntry(label: String, onClick: () -> Unit) {
-    Text(
-        text = label,
-        style = MaterialTheme.typography.bodyLarge,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 18.dp),
-    )
-    HorizontalDivider()
+private fun SettingsRow(label: String, onClick: () -> Unit) {
+    ActionRow(title = label, onClick = onClick, trailing = { Chevron() })
+}
+
+@Composable
+private fun RowDivider() {
+    HorizontalDivider(color = WijhaTheme.colors.divider)
 }

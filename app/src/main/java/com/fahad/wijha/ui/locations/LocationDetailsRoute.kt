@@ -13,6 +13,7 @@ fun LocationDetailsRoute(
     onEdit: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    isNightMode: Boolean = false,
     viewModel: LocationDetailsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -37,6 +38,8 @@ fun LocationDetailsRoute(
         state = state,
         onRouteHere = viewModel::routeToLocation,
         onEdit = onEdit,
+        onBack = onBack,
+        isNightMode = isNightMode,
         onDelete = viewModel::requestDelete,
         onConfirmDelete = viewModel::confirmDelete,
         onCancelDelete = viewModel::cancelDelete,

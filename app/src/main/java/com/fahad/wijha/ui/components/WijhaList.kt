@@ -93,11 +93,16 @@ fun ListRow(
 
 /** Chevron pointing outwards; the path flips with the layout direction. */
 @Composable
-fun Chevron(color: Color = WijhaTheme.colors.textSecondary) {
+fun Chevron(
+    color: Color = WijhaTheme.colors.textSecondary,
+    pointsOutwards: Boolean = true,
+) {
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val flip = if (pointsOutwards) isRtl else !isRtl
     Canvas(
         modifier = Modifier
             .size(width = 10.dp, height = 18.dp)
-            .scale(scaleX = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f, scaleY = 1f),
+            .scale(scaleX = if (flip) -1f else 1f, scaleY = 1f),
     ) {
         val path = Path().apply {
             moveTo(0f, 0f)

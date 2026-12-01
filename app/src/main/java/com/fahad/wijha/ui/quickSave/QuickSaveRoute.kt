@@ -15,6 +15,7 @@ fun QuickSaveRoute(
     onOpenExisting: (Long) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    isNightMode: Boolean = false,
     viewModel: QuickSaveViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -31,5 +32,6 @@ fun QuickSaveRoute(
         onOpenExisting = onOpenExisting,
         onBack = onBack,
         modifier = modifier,
+        isNightMode = isNightMode,
     )
 }
