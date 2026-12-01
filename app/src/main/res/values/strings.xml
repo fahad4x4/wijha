@@ -84,4 +84,11 @@
     <string name="battery_open_settings">Open battery optimization settings</string>
     <string name="about_description">Wijha points a permanent arrow at a saved place and shows the straight-line distance left to it. It works fully offline, with no maps and no routing services, so it keeps working where there is no signal.</string>
     <string name="about_version">Version %1$s (build %2$s)</string>
+<string name="about_json_point">• %1$s</string>
+    <string name="about_json_title">Preparing the locations file</string>
+    <string name="about_json_point_shape">The file is one JSON object with a top-level key "locations" holding an array of places.</string>
+    <string name="about_json_point_fields">Every place needs four fields: name, type, latitude, longitude.</string>
+    <string name="about_json_point_range">Latitude is between -90 and 90, longitude between -180 and 180, written as decimal numbers such as 24.7136, never as degrees, minutes and seconds.</string>
+    <string name="about_json_point_digits">Use the digits 0 to 9. Arabic-Indic digits are not accepted.</string>
+    <string name="about_json_example">{\n  \"locations\": [\n    { \"name\": \"بير\", \"type\": \"بير\", \"latitude\": 24.7136, \"longitude\": 46.6753 }\n  ]\n}</string>
 </resources>

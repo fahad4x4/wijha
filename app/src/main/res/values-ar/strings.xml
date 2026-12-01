@@ -84,4 +84,11 @@
     <string name="battery_open_settings">فتح إعدادات تحسين البطارية</string>
     <string name="about_description">يشير تطبيق وجهة بسهم دائم إلى مكان محفوظ، ويعرض المسافة الخطية المتبقية إليه. يعمل دون إنترنت بالكامل، بلا خرائط ولا خدمات توجيه، فيبقى صالحاً حيث لا توجد إشارة.</string>
     <string name="about_version">الإصدار %1$s (رقم البناء %2$s)</string>
+<string name="about_json_point">• %1$s</string>
+    <string name="about_json_title">تحضير ملف المواقع</string>
+    <string name="about_json_point_shape">الملف كائن JSON واحد فيه مفتاح أعلى باسم "locations" يحمل مصفوفة من المواقع.</string>
+    <string name="about_json_point_fields">كل موقع يحتاج أربعة حقول: name و type و latitude و longitude.</string>
+    <string name="about_json_point_range">خط العرض بين \u200E-90\u200E و\u200E90\u200E، وخط الطول بين \u200E-180\u200E و\u200E180\u200E، ويُكتبان كأرقام عشرية مثل 24.7136، لا بالدرجات والدقائق والثواني.</string>
+    <string name="about_json_point_digits">استخدم الأرقام من 0 إلى 9، فالأرقام الهندية غير مقبولة.</string>
+    <string name="about_json_example">{\n  \"locations\": [\n    { \"name\": \"بير\", \"type\": \"بير\", \"latitude\": 24.7136, \"longitude\": 46.6753 }\n  ]\n}</string>
 </resources>
