@@ -11,6 +11,9 @@ import androidx.navigation.navArgument
 import com.fahad.wijha.ui.arrow.ArrowRoute
 import com.fahad.wijha.ui.locations.LocationDetailsRoute
 import com.fahad.wijha.ui.locations.LocationsRoute
+import com.fahad.wijha.ui.settings.LanguageScreen
+import com.fahad.wijha.ui.settings.SettingsScreen
+import com.fahad.wijha.ui.settings.ThemeScreen
 
 const val LOCATION_ID_ARGUMENT = "locationId"
 
@@ -18,6 +21,9 @@ object WijhaDestinations {
     const val ARROW = "arrow"
     const val LOCATIONS = "locations"
     const val LOCATION_DETAILS = "location/{$LOCATION_ID_ARGUMENT}"
+    const val SETTINGS = "settings"
+    const val SETTINGS_LANGUAGE = "settings/language"
+    const val SETTINGS_THEME = "settings/theme"
 
     fun locationDetails(locationId: Long): String = "location/$locationId"
 }
@@ -35,6 +41,8 @@ fun WijhaNavHost(
         composable(WijhaDestinations.ARROW) {
             ArrowRoute(
                 onOpenLocations = { navController.navigate(WijhaDestinations.LOCATIONS) },
+                onOpenSettings = { navController.navigate(WijhaDestinations.SETTINGS) },
+                onOpenImportExport = { navController.navigate(WijhaDestinations.LOCATIONS) },
             )
         }
         composable(WijhaDestinations.LOCATIONS) {
@@ -52,6 +60,22 @@ fun WijhaNavHost(
                 onOpenArrow = { navController.popBackStack(WijhaDestinations.ARROW, inclusive = false) },
                 onBack = { navController.popBackStack() },
             )
+        }
+        composable(WijhaDestinations.SETTINGS) {
+            SettingsScreen(
+                onOpenLanguage = { navController.navigate(WijhaDestinations.SETTINGS_LANGUAGE) },
+                onOpenTheme = { navController.navigate(WijhaDestinations.SETTINGS_THEME) },
+                onOpenImportExport = { navController.navigate(WijhaDestinations.LOCATIONS) },
+                onOpenPermissions = {},
+                onOpenBattery = {},
+                onOpenAbout = {},
+            )
+        }
+        composable(WijhaDestinations.SETTINGS_LANGUAGE) {
+            LanguageScreen()
+        }
+        composable(WijhaDestinations.SETTINGS_THEME) {
+            ThemeScreen()
         }
     }
 }
