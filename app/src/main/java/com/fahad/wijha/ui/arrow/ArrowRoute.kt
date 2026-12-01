@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,6 +68,7 @@ fun ArrowRoute(
     } else {
         LocationPermissionRequired(
             onRequestPermission = { permissionLauncher.launch(LOCATION_PERMISSIONS) },
+            onOpenSettings = onOpenSettings,
             modifier = modifier,
         )
     }
@@ -92,6 +94,7 @@ private fun ArrowContent(
 @Composable
 private fun LocationPermissionRequired(
     onRequestPermission: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -116,6 +119,9 @@ private fun LocationPermissionRequired(
         Spacer(modifier = Modifier.height(24.dp))
         Button(onClick = onRequestPermission) {
             Text(text = stringResource(R.string.location_permission_action))
+        }
+        TextButton(onClick = onOpenSettings) {
+            Text(text = stringResource(R.string.settings_title))
         }
     }
 }

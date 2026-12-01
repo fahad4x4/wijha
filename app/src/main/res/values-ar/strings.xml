@@ -69,4 +69,13 @@
     <string name="theme_system">اتّباع النظام</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
+    <string name="permissions_precise_title">الموقع الدقيق</string>
+    <string name="permissions_precise_explanation">يحتاج تطبيق وجهة إلى الموقع الدقيق ليعرف أين أنت وكم بقي لك إلى الهدف، وليوجّه السهم في الاتجاه الصحيح. الموقع التقريبي قد يخطئ بمئات الأمتار، فتكون المسافة والسهم غير صحيحين.</string>
+    <string name="permissions_request_precise">السماح بالموقع الدقيق</string>
+    <string name="permissions_background_title">الموقع في الخلفية</string>
+    <string name="permissions_background_explanation">أثناء القيادة يكون الهاتف مقفلاً والشاشة مطفأة. الموقع في الخلفية يُبقي التوجيه يعمل، فيكون السهم موجهاً بالفعل عندما تنظر إلى الهاتف بدل أن يبدأ من جديد في كل مرة. في أندرويد 11 وأحدث لا يمكن طلبه مع الموقع الدقيق في وقت واحد: اسمح بالموقع الدقيق أولاً، ثم اختر «السماح طوال الوقت» من إعدادات التطبيق.</string>
+    <string name="permissions_background_needs_precise">اسمح بالموقع الدقيق أولاً، ثم افتح إعدادات التطبيق واختر «السماح طوال الوقت».</string>
+    <string name="permissions_open_app_settings">فتح إعدادات التطبيق</string>
+    <string name="permissions_granted">ممنوح</string>
+    <string name="permissions_not_granted">غير ممنوح</string>
 </resources>

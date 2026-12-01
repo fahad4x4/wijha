@@ -69,4 +69,13 @@
     <string name="theme_system">Follow system</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="permissions_precise_title">Precise location</string>
+    <string name="permissions_precise_explanation">Wijha needs precise location to know where you are and how far you are from the destination, and to point the arrow the right way. A rough location can be off by hundreds of meters, which would make the distance and the arrow wrong.</string>
+    <string name="permissions_request_precise">Allow precise location</string>
+    <string name="permissions_background_title">Background location</string>
+    <string name="permissions_background_explanation">While you drive, the phone is locked and the screen is off. Background location keeps the guidance alive so the arrow is already pointing when you look at the phone, instead of starting over every time. On Android 11 and newer this cannot be requested together with the precise location: allow precise location first, then choose "Allow all the time" in the app settings.</string>
+    <string name="permissions_background_needs_precise">Allow precise location first, then open the app settings and choose "Allow all the time".</string>
+    <string name="permissions_open_app_settings">Open app settings</string>
+    <string name="permissions_granted">granted</string>
+    <string name="permissions_not_granted">not granted</string>
 </resources>

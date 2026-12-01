@@ -8,6 +8,8 @@ import androidx.room.Room
 import com.fahad.wijha.data.document.DocumentStore
 import com.fahad.wijha.data.document.SafDocumentStore
 import com.fahad.wijha.data.local.LocationDao
+import com.fahad.wijha.data.permissions.PermissionChecker
+import com.fahad.wijha.data.permissions.PermissionReader
 import com.fahad.wijha.data.local.WijhaDatabase
 import com.fahad.wijha.data.repository.LocationRepository
 import com.fahad.wijha.data.repository.RoomLocationRepository
@@ -50,6 +52,9 @@ abstract class DataModule {
 
     @Binds
     abstract fun bindSettingsRepository(implementation: DataStoreSettingsRepository): SettingsRepository
+
+    @Binds
+    abstract fun bindPermissionReader(implementation: PermissionChecker): PermissionReader
 
     companion object {
         @Provides

@@ -1,7 +1,11 @@
 package com.fahad.wijha.ui.navigation
 
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -12,6 +16,7 @@ import com.fahad.wijha.ui.arrow.ArrowRoute
 import com.fahad.wijha.ui.locations.LocationDetailsRoute
 import com.fahad.wijha.ui.locations.LocationsRoute
 import com.fahad.wijha.ui.settings.LanguageScreen
+import com.fahad.wijha.ui.settings.PermissionsScreen
 import com.fahad.wijha.ui.settings.SettingsScreen
 import com.fahad.wijha.ui.settings.ThemeScreen
 
@@ -24,6 +29,7 @@ object WijhaDestinations {
     const val SETTINGS = "settings"
     const val SETTINGS_LANGUAGE = "settings/language"
     const val SETTINGS_THEME = "settings/theme"
+    const val SETTINGS_PERMISSIONS = "settings/permissions"
 
     fun locationDetails(locationId: Long): String = "location/$locationId"
 }
@@ -66,7 +72,7 @@ fun WijhaNavHost(
                 onOpenLanguage = { navController.navigate(WijhaDestinations.SETTINGS_LANGUAGE) },
                 onOpenTheme = { navController.navigate(WijhaDestinations.SETTINGS_THEME) },
                 onOpenImportExport = { navController.navigate(WijhaDestinations.LOCATIONS) },
-                onOpenPermissions = {},
+                onOpenPermissions = { navController.navigate(WijhaDestinations.SETTINGS_PERMISSIONS) },
                 onOpenBattery = {},
                 onOpenAbout = {},
             )
@@ -76,6 +82,19 @@ fun WijhaNavHost(
         }
         composable(WijhaDestinations.SETTINGS_THEME) {
             ThemeScreen()
+        }
+        composable(WijhaDestinations.SETTINGS_PERMISSIONS) {
+            val context = LocalContext.current
+            PermissionsScreen(
+                onOpenAppSettings = {
+                    context.startActivity(
+                        Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", context.packageName, null),
+                        ),
+                    )
+                },
+            )
         }
     }
 }
