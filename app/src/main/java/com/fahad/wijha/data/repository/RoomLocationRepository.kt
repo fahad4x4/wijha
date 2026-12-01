@@ -25,6 +25,10 @@ class RoomLocationRepository @Inject constructor(
         selected.value = location
     }
 
+    override fun clearTarget() {
+        selected.value = null
+    }
+
     override fun observeLocations(): Flow<List<SavedLocation>> =
         locationDao.getAll().map { entities -> entities.map { it.toSavedLocation() } }
 

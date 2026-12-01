@@ -42,6 +42,7 @@ fun ArrowScreen(
     onOpenSettings: () -> Unit,
     onQuickSave: () -> Unit,
     onToggleNightMode: () -> Unit,
+    onStopGuidance: () -> Unit,
     isNightMode: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -81,6 +82,13 @@ fun ArrowScreen(
             onClick = onQuickSave,
             enabled = state.hasPosition,
         )
+        if (state.target != null) {
+            Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
+            SecondaryButton(
+                text = stringResource(R.string.stop_guidance),
+                onClick = onStopGuidance,
+            )
+        }
         Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
         SecondaryButton(
             text = stringResource(if (isNightMode) R.string.day_mode else R.string.night_mode),

@@ -146,6 +146,10 @@ private class FakeDetailsRepository : LocationRepository {
         selectedTargetFlow.value = location
     }
 
+    override fun clearTarget() {
+        selectedTargetFlow.value = null
+    }
+
     override fun observeLocations(): Flow<List<SavedLocation>> = locations
 
     override suspend fun getLocation(id: Long): SavedLocation? = locations.value.firstOrNull { it.id == id }

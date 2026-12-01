@@ -178,6 +178,10 @@ private class QuickSaveFakeRepository : LocationRepository {
         selected.value = location
     }
 
+    override fun clearTarget() {
+        selected.value = null
+    }
+
     override fun observeLocations(): Flow<List<SavedLocation>> = stored
 
     override suspend fun getLocation(id: Long): SavedLocation? =

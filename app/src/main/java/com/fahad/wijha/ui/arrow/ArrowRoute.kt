@@ -97,6 +97,7 @@ private fun ArrowContent(
         onOpenSettings = onOpenSettings,
         onQuickSave = onQuickSave,
         onToggleNightMode = onToggleNightMode,
+        onStopGuidance = viewModel::stopGuidance,
         isNightMode = isNightMode,
         modifier = modifier,
     )

@@ -130,6 +130,7 @@
     <string name="remaining_label">Remaining</string>
     <string name="remaining_percentage">%1$s%%</string>
     <string name="all_types">All</string>
+    <string name="stop_guidance">Stop guidance</string>
     <string name="night_mode">Night mode</string>
     <string name="day_mode">Day mode</string>
     <string name="delete_dialog_title">Delete location</string>

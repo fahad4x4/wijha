@@ -50,6 +50,10 @@ class ArrowViewModel @Inject constructor(
         }
     }
 
+    fun stopGuidance() {
+        locationRepository.clearTarget()
+    }
+
     private fun syncService(hasTarget: Boolean) {
         if (hasTarget && !guidanceRunning) {
             guidanceRunning = true

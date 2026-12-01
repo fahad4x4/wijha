@@ -10,6 +10,9 @@ interface LocationRepository {
 
     fun selectTarget(location: SavedLocation)
 
+    /** Clears the active target only; saved locations are untouched. */
+    fun clearTarget()
+
     /** Saved locations ordered by type, then name. */
     fun observeLocations(): Flow<List<SavedLocation>>
 

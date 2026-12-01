@@ -243,6 +243,31 @@ class ArrowViewModelTest {
     }
 
     @Test
+    fun `stopping guidance clears the target and stops the service once`() = runTest {
+        repository.stored.value = listOf(camp)
+        repository.selectTarget(camp)
+        val viewModel = viewModel()
+        val savedBefore = repository.stored.value
+
+        viewModel.uiState.test {
+            awaitItem()
+            locations.emit(startFix)
+            compass.emitHeading(0.0)
+            awaitState { it.target == camp }
+            guidanceService.stopCount = 0
+
+            viewModel.stopGuidance()
+
+            val state = awaitState { it.target == null }
+            assertEquals(1, guidanceService.stopCount)
+            assertNull(state.distanceMeters)
+            assertNull(state.instruction)
+            assertEquals(savedBefore, repository.stored.value)
+            assertNull(repository.selectedTarget.value)
+        }
+    }
+
+    @Test
     fun `a new target resets the smoothing window`() = runTest {
         repository.selectTarget(camp)
         val viewModel = viewModel()
@@ -275,6 +300,7 @@ class ArrowViewModelTest {
 private class FakeGuidanceServiceController : GuidanceServiceStarter {
     var started = false
     var stopped = false
+    var stopCount = 0
 
     override fun start() {
         started = true
@@ -282,6 +308,7 @@ private class FakeGuidanceServiceController : GuidanceServiceStarter {
 
     override fun stop() {
         stopped = true
+        stopCount++
     }
 }
 
@@ -307,6 +334,7 @@ private class FakeCompassSource : CompassSource {
 
 private class FakeLocationRepository : LocationRepository {
     private val selected = MutableStateFlow<SavedLocation?>(null)
+    val stored = MutableStateFlow<List<SavedLocation>>(emptyList())
 
     override val selectedTarget: StateFlow<SavedLocation?> = selected.asStateFlow()
 
@@ -314,7 +342,11 @@ private class FakeLocationRepository : LocationRepository {
         selected.value = location
     }
 
-    override fun observeLocations(): Flow<List<SavedLocation>> = selected.map { emptyList() }
+    override fun clearTarget() {
+        selected.value = null
+    }
+
+    override fun observeLocations(): Flow<List<SavedLocation>> = stored
 
     override suspend fun getLocation(id: Long): SavedLocation? = error("not used")
 

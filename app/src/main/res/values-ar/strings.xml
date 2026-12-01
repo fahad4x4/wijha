@@ -130,6 +130,7 @@
     <string name="remaining_label">المتبقي</string>
     <string name="remaining_percentage">%1$s٪</string>
     <string name="all_types">الكل</string>
+    <string name="stop_guidance">إيقاف التوجيه</string>
     <string name="night_mode">الوضع الليلي</string>
     <string name="day_mode">الوضع النهاري</string>
     <string name="delete_dialog_title">حذف الموقع</string>
