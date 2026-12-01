@@ -78,4 +78,8 @@
     <string name="permissions_open_app_settings">فتح إعدادات التطبيق</string>
     <string name="permissions_granted">ممنوح</string>
     <string name="permissions_not_granted">غير ممنوح</string>
+    <string name="battery_explanation">قد يقيّد أندرويد التطبيقات التي تعمل في الخلفية لتوفير الطاقة. إذا حدث ذلك لتطبيق وجهة أثناء القيادة، يتوقف تحديث التوجيه والشاشة مطفأة ويتجمد السهم. استثناء وجهة من تحسين البطارية يُبقي السهم يتحرك والهاتف مقفل في حامله.</string>
+    <string name="battery_status_exempt">تطبيق وجهة مستثنى من تحسين البطارية.</string>
+    <string name="battery_status_optimized">تطبيق وجهة ما زال خاضعاً لتحسين البطارية.</string>
+    <string name="battery_open_settings">فتح إعدادات تحسين البطارية</string>
 </resources>

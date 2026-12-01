@@ -7,6 +7,8 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
 import com.fahad.wijha.data.document.DocumentStore
 import com.fahad.wijha.data.document.SafDocumentStore
+import com.fahad.wijha.data.battery.BatteryOptimizationReader
+import com.fahad.wijha.data.battery.PowerManagerBatteryOptimizationReader
 import com.fahad.wijha.data.local.LocationDao
 import com.fahad.wijha.data.permissions.PermissionChecker
 import com.fahad.wijha.data.permissions.PermissionReader
@@ -55,6 +57,11 @@ abstract class DataModule {
 
     @Binds
     abstract fun bindPermissionReader(implementation: PermissionChecker): PermissionReader
+
+    @Binds
+    abstract fun bindBatteryOptimizationReader(
+        implementation: PowerManagerBatteryOptimizationReader,
+    ): BatteryOptimizationReader
 
     companion object {
         @Provides
