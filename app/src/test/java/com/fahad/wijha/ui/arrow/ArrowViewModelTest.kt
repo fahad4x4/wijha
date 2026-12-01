@@ -9,6 +9,7 @@ import com.fahad.wijha.core.model.SavedLocation
 import com.fahad.wijha.data.repository.LocationRepository
 import com.fahad.wijha.data.source.CompassSource
 import com.fahad.wijha.data.source.LocationSource
+import com.fahad.wijha.service.GuidanceServiceStarter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -59,7 +60,10 @@ class ArrowViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(): ArrowViewModel = ArrowViewModel(repository, locations, compass)
+    private val guidanceService = FakeGuidanceServiceController()
+
+    private fun viewModel(): ArrowViewModel =
+        ArrowViewModel(repository, guidanceService, locations, compass)
 
     @Test
     fun `without a target the state stays empty but tracks fixes`() = runTest {
@@ -265,6 +269,19 @@ class ArrowViewModelTest {
             val state = awaitItem()
             if (predicate(state)) return state
         }
+    }
+}
+
+private class FakeGuidanceServiceController : GuidanceServiceStarter {
+    var started = false
+    var stopped = false
+
+    override fun start() {
+        started = true
+    }
+
+    override fun stop() {
+        stopped = true
     }
 }
 

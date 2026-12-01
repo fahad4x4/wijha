@@ -10,6 +10,8 @@ import com.fahad.wijha.data.document.SafDocumentStore
 import com.fahad.wijha.data.appinfo.AppInfoReader
 import com.fahad.wijha.data.appinfo.PackageManagerAppInfoReader
 import com.fahad.wijha.data.battery.BatteryOptimizationReader
+import com.fahad.wijha.service.GuidanceServiceController
+import com.fahad.wijha.service.GuidanceServiceStarter
 import com.fahad.wijha.data.battery.PowerManagerBatteryOptimizationReader
 import com.fahad.wijha.data.local.LocationDao
 import com.fahad.wijha.data.permissions.PermissionChecker
@@ -67,6 +69,11 @@ abstract class DataModule {
 
     @Binds
     abstract fun bindAppInfoReader(implementation: PackageManagerAppInfoReader): AppInfoReader
+
+    @Binds
+    abstract fun bindGuidanceServiceStarter(
+        implementation: GuidanceServiceController,
+    ): GuidanceServiceStarter
 
     companion object {
         @Provides

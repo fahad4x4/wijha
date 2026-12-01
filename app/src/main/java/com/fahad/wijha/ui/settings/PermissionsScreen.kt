@@ -1,6 +1,7 @@
 package com.fahad.wijha.ui.settings
 
 import android.Manifest
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
@@ -44,6 +45,10 @@ fun PermissionsScreen(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) { viewModel.refresh() }
 
+    val notificationLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { }
+
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
 
     PermissionsContent(
@@ -56,6 +61,11 @@ fun PermissionsScreen(
                 ),
             )
         },
+        onRequestNotifications = {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        },
         onOpenAppSettings = onOpenAppSettings,
         onBack = onBack,
         modifier = modifier,
@@ -66,6 +76,7 @@ fun PermissionsScreen(
 fun PermissionsContent(
     state: PermissionsUiState,
     onRequestPreciseLocation: () -> Unit,
+    onRequestNotifications: () -> Unit,
     onOpenAppSettings: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -100,6 +111,20 @@ fun PermissionsContent(
             PrimaryButton(
                 text = stringResource(R.string.permissions_request_precise),
                 onClick = onRequestPreciseLocation,
+            )
+
+            Spacer(modifier = Modifier.height(WijhaSpacing.S.dp))
+            WijhaCard {
+                Text(
+                    text = stringResource(R.string.permissions_notifications_explanation),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WijhaTheme.colors.textPrimary,
+                )
+            }
+            Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
+            SecondaryButton(
+                text = stringResource(R.string.permissions_request_notifications),
+                onClick = onRequestNotifications,
             )
 
             Spacer(modifier = Modifier.height(WijhaSpacing.S.dp))

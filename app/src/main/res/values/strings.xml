@@ -52,6 +52,11 @@
     <string name="reason_out_of_range">out of range</string>
     <string name="reason_malformed_file">malformed file</string>
 
+    <string name="notification_channel_name">Guidance</string>
+    <string name="notification_channel_description">Keeps Wijha guiding while the phone is locked</string>
+    <string name="notification_title">Heading to %1$s</string>
+    <string name="notification_body">%1$s · %2$s</string>
+    <string name="notification_arrived">You have arrived</string>
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_theme">Theme</string>
@@ -76,6 +81,8 @@
     <string name="permissions_precise_title">Precise location</string>
     <string name="permissions_precise_explanation">Wijha needs precise location to know where you are and how far you are from the destination, and to point the arrow the right way. A rough location can be off by hundreds of meters, which would make the distance and the arrow wrong.</string>
     <string name="permissions_request_precise">Allow precise location</string>
+    <string name="permissions_notifications_explanation">While guiding, Wijha shows an ongoing notification so you can see the distance and jump back to the arrow. Android asks for permission to post it.</string>
+    <string name="permissions_request_notifications">Allow notifications</string>
     <string name="permissions_background_title">Background location</string>
     <string name="permissions_background_explanation">While you drive, the phone is locked and the screen is off. Background location keeps the guidance alive so the arrow is already pointing when you look at the phone, instead of starting over every time. On Android 11 and newer this cannot be requested together with the precise location: allow precise location first, then choose "Allow all the time" in the app settings.</string>
     <string name="permissions_background_needs_precise">Allow precise location first, then open the app settings and choose "Allow all the time".</string>
