@@ -11,4 +11,9 @@ interface SettingsRepository {
     suspend fun setTheme(theme: ThemeSetting)
 
     suspend fun setLanguage(language: LanguageSetting)
+
+    /** Id of the location the arrow is following, or null when guidance is off. */
+    val activeTargetId: Flow<Long?>
+
+    suspend fun setActiveTargetId(id: Long?)
 }

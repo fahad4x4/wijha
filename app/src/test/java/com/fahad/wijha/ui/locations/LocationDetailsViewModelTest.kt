@@ -2,7 +2,11 @@ package com.fahad.wijha.ui.locations
 
 import androidx.lifecycle.SavedStateHandle
 import com.fahad.wijha.core.model.SavedLocation
+import com.fahad.wijha.core.settings.AppSettings
+import com.fahad.wijha.core.settings.LanguageSetting
+import com.fahad.wijha.core.settings.ThemeSetting
 import com.fahad.wijha.data.repository.LocationRepository
+import com.fahad.wijha.data.settings.SettingsRepository
 import com.fahad.wijha.ui.navigation.LOCATION_ID_ARGUMENT
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,6 +30,7 @@ class LocationDetailsViewModelTest {
     private val camp = SavedLocation("خيمة", "تخييم", 24.7743, 46.7386, id = 7)
 
     private lateinit var repository: FakeDetailsRepository
+    private val settings = FakeSettingsForDetails()
 
     @Before
     fun setUp() {
@@ -40,6 +45,7 @@ class LocationDetailsViewModelTest {
 
     private fun viewModel(locationId: Long = 7L) = LocationDetailsViewModel(
         locationRepository = repository,
+        settingsRepository = settings,
         savedStateHandle = SavedStateHandle(mapOf(LOCATION_ID_ARGUMENT to locationId)),
     )
 
@@ -134,6 +140,22 @@ class LocationDetailsViewModelTest {
 
         assertNull(viewModel.uiState.value.exit)
     }
+}
+
+private class FakeSettingsForDetails : SettingsRepository {
+    val activeTarget = MutableStateFlow<Long?>(null)
+    private val stored = MutableStateFlow(AppSettings())
+
+    override val settings: Flow<AppSettings> = stored
+    override val activeTargetId: Flow<Long?> = activeTarget
+
+    override suspend fun setActiveTargetId(id: Long?) {
+        activeTarget.value = id
+    }
+
+    override suspend fun setTheme(theme: ThemeSetting) = Unit
+
+    override suspend fun setLanguage(language: LanguageSetting) = Unit
 }
 
 private class FakeDetailsRepository : LocationRepository {

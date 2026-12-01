@@ -8,6 +8,10 @@ import com.fahad.wijha.core.model.PositionFix
 import com.fahad.wijha.core.model.SavedLocation
 import com.fahad.wijha.data.repository.LocationRepository
 import com.fahad.wijha.data.source.CompassSource
+import com.fahad.wijha.core.settings.AppSettings
+import com.fahad.wijha.core.settings.LanguageSetting
+import com.fahad.wijha.core.settings.ThemeSetting
+import com.fahad.wijha.data.settings.SettingsRepository
 import com.fahad.wijha.data.source.LocationSource
 import com.fahad.wijha.service.GuidanceServiceStarter
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +38,7 @@ import org.junit.Test
 class ArrowViewModelTest {
 
     private val camp = SavedLocation("خيمة", "تخييم", 24.7743, 46.7386)
+    private val savedCamp = camp.copy(id = 7L)
     private val startFix = PositionFix(
         latitude = 24.7136,
         longitude = 46.6753,
@@ -61,9 +66,10 @@ class ArrowViewModelTest {
     }
 
     private val guidanceService = FakeGuidanceServiceController()
+    private val settings = FakeSettingsForArrow()
 
     private fun viewModel(): ArrowViewModel =
-        ArrowViewModel(repository, guidanceService, locations, compass)
+        ArrowViewModel(repository, settings, guidanceService, locations, compass)
 
     @Test
     fun `without a target the state stays empty but tracks fixes`() = runTest {
@@ -268,6 +274,82 @@ class ArrowViewModelTest {
     }
 
     @Test
+    fun `a stored target is restored on start`() = runTest {
+        repository.stored.value = listOf(savedCamp)
+        settings.activeTarget.value = savedCamp.id
+
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            locations.emit(startFix)
+            compass.emitHeading(0.0)
+
+            val state = awaitState { it.target == savedCamp }
+            assertEquals(savedCamp, state.target)
+        }
+    }
+
+    @Test
+    fun `a stored id whose location is gone is cleared`() = runTest {
+        repository.stored.value = emptyList()
+        settings.activeTarget.value = 999L
+
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            locations.emit(startFix)
+            compass.emitHeading(0.0)
+            awaitState { it.hasPosition }
+
+            assertNull(viewModel.uiState.value.target)
+            assertNull(settings.activeTarget.value)
+        }
+    }
+
+    @Test
+    fun `deleting the active target clears guidance`() = runTest {
+        repository.stored.value = listOf(savedCamp)
+        repository.selectTarget(savedCamp)
+        settings.activeTarget.value = savedCamp.id
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            locations.emit(startFix)
+            compass.emitHeading(0.0)
+            awaitState { it.target == savedCamp }
+
+            repository.stored.value = emptyList()
+
+            val state = awaitState { it.target == null }
+            assertNull(state.distanceMeters)
+            assertNull(settings.activeTarget.value)
+        }
+    }
+
+    @Test
+    fun `stopping guidance clears the stored target id`() = runTest {
+        repository.stored.value = listOf(savedCamp)
+        repository.selectTarget(savedCamp)
+        settings.activeTarget.value = savedCamp.id
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            locations.emit(startFix)
+            compass.emitHeading(0.0)
+            awaitState { it.target == savedCamp }
+
+            viewModel.stopGuidance()
+
+            awaitState { it.target == null }
+            assertNull(settings.activeTarget.value)
+        }
+    }
+
+    @Test
     fun `a new target resets the smoothing window`() = runTest {
         repository.selectTarget(camp)
         val viewModel = viewModel()
@@ -294,6 +376,26 @@ class ArrowViewModelTest {
             val state = awaitItem()
             if (predicate(state)) return state
         }
+    }
+}
+
+private class FakeSettingsForArrow : SettingsRepository {
+    val activeTarget = MutableStateFlow<Long?>(null)
+    private val stored = MutableStateFlow(AppSettings())
+
+    override val settings: Flow<AppSettings> = stored
+    override val activeTargetId: Flow<Long?> = activeTarget
+
+    override suspend fun setActiveTargetId(id: Long?) {
+        activeTarget.value = id
+    }
+
+    override suspend fun setTheme(theme: ThemeSetting) {
+        stored.value = stored.value.copy(theme = theme)
+    }
+
+    override suspend fun setLanguage(language: LanguageSetting) {
+        stored.value = stored.value.copy(language = language)
     }
 }
 

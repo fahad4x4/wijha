@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fahad.wijha.data.repository.LocationRepository
+import com.fahad.wijha.data.settings.SettingsRepository
 import com.fahad.wijha.ui.navigation.LOCATION_ID_ARGUMENT
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class LocationDetailsViewModel @Inject constructor(
     private val locationRepository: LocationRepository,
+    private val settingsRepository: SettingsRepository,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -38,6 +40,7 @@ class LocationDetailsViewModel @Inject constructor(
     fun routeToLocation() {
         val location = _uiState.value.location ?: return
         locationRepository.selectTarget(location)
+        viewModelScope.launch { settingsRepository.setActiveTargetId(location.id) }
         _uiState.update { it.copy(exit = DetailsExit.TO_ARROW) }
     }
 

@@ -125,8 +125,15 @@ class ChoiceViewModelTest {
 
 internal class FakeSettingsRepository : SettingsRepository {
     val stored = MutableStateFlow(AppSettings())
+    val activeTarget = MutableStateFlow<Long?>(null)
 
     override val settings: Flow<AppSettings> = stored
+
+    override val activeTargetId: Flow<Long?> = activeTarget
+
+    override suspend fun setActiveTargetId(id: Long?) {
+        activeTarget.value = id
+    }
 
     override suspend fun setTheme(theme: ThemeSetting) {
         stored.value = stored.value.copy(theme = theme)

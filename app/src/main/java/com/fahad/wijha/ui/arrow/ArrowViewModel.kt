@@ -4,7 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.fahad.wijha.core.guidance.GuidanceSnapshot
 import com.fahad.wijha.core.guidance.GuidanceTracker
+import com.fahad.wijha.core.guidance.RestoredTarget
+import com.fahad.wijha.core.guidance.isTargetStillSaved
+import com.fahad.wijha.core.guidance.resolveRestoredTarget
 import com.fahad.wijha.data.repository.LocationRepository
+import com.fahad.wijha.data.settings.SettingsRepository
 import com.fahad.wijha.data.source.CompassSource
 import com.fahad.wijha.data.source.LocationSource
 import com.fahad.wijha.service.GuidanceServiceStarter
@@ -14,11 +18,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @HiltViewModel
 class ArrowViewModel @Inject constructor(
     private val locationRepository: LocationRepository,
+    private val settingsRepository: SettingsRepository,
     private val guidanceService: GuidanceServiceStarter,
     locationSource: LocationSource,
     compassSource: CompassSource,
@@ -31,6 +37,7 @@ class ArrowViewModel @Inject constructor(
     val uiState: StateFlow<ArrowUiState> = _uiState.asStateFlow()
 
     init {
+        restoreActiveTarget()
         viewModelScope.launch {
             combine(
                 locationRepository.selectedTarget,
@@ -52,6 +59,39 @@ class ArrowViewModel @Inject constructor(
 
     fun stopGuidance() {
         locationRepository.clearTarget()
+        viewModelScope.launch { settingsRepository.setActiveTargetId(null) }
+    }
+
+    /**
+     * On the first saved-locations emission, bring back the stored target if it still exists, and
+     * from then on clear guidance as soon as the active target is deleted. Never starts the
+     * foreground service by itself: that only happens when guidance is selected in the app.
+     */
+    private fun restoreActiveTarget() {
+        viewModelScope.launch {
+            var firstEmission = true
+            locationRepository.observeLocations().collect { locations ->
+                if (firstEmission) {
+                    firstEmission = false
+                    when (val restored = resolveRestoredTarget(settingsRepository.activeTargetId.first(), locations)) {
+                        is RestoredTarget.Restore -> locationRepository.selectTarget(restored.location)
+                        RestoredTarget.Clear -> {
+                            settingsRepository.setActiveTargetId(null)
+                            locationRepository.clearTarget()
+                        }
+
+                        RestoredTarget.None -> Unit
+                    }
+                    return@collect
+                }
+
+                val target = locationRepository.selectedTarget.value
+                if (!isTargetStillSaved(target, locations)) {
+                    locationRepository.clearTarget()
+                    settingsRepository.setActiveTargetId(null)
+                }
+            }
+        }
     }
 
     private fun syncService(hasTarget: Boolean) {
