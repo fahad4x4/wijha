@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -314,4 +315,18 @@ private class FakeLocationRepository : LocationRepository {
     override fun selectTarget(location: SavedLocation) {
         selected.value = location
     }
+
+    override fun observeLocations(): Flow<List<SavedLocation>> = selected.map { emptyList() }
+
+    override suspend fun getLocation(id: Long): SavedLocation? = error("not used")
+
+    override suspend fun addLocation(location: SavedLocation): Long = error("not used")
+
+    override suspend fun addLocations(locations: List<SavedLocation>): List<Long> = error("not used")
+
+    override suspend fun updateLocation(location: SavedLocation) = error("not used")
+
+    override suspend fun deleteLocation(id: Long) = error("not used")
+
+    override suspend fun deleteAllLocations() = error("not used")
 }
