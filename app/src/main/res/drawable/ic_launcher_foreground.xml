@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Foreground layer, all artwork inside the 66% safe zone (18..90 of 108).
-     Ring: ringTrack #C8BBA8, needle: accent #A33B2F, pivot: primary #7A5628. -->
+<!-- Foreground layer: destination pin in the primary token #7A5628 with the needle cut in the
+     surface token #F2E4C4. The 0.9 scale keeps the whole pin inside the 66% safe zone so circular
+     and squircle masks never clip the tip. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- outer ring, centred, stroke inside the safe zone -->
-    <path
-        android:strokeColor="#C8BBA8"
-        android:strokeWidth="4"
-        android:fillColor="#00000000"
-        android:pathData="M54,24a30,30 0 1,0 0.01,0z" />
-    <!-- needle pointing north east from the pivot -->
-    <path
-        android:fillColor="#A33B2F"
-        android:pathData="M73,35L60.5,62.5L54,57.5L47.5,62.5Z" />
-    <!-- pivot dot at the needle base -->
-    <path
-        android:fillColor="#7A5628"
-        android:pathData="M54,60m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <group
+        android:pivotX="54"
+        android:pivotY="55"
+        android:scaleX="0.9"
+        android:scaleY="0.9">
+        <path
+            android:fillColor="#7A5628"
+            android:pathData="M54,18C36,18 26,32 26,48C26,68 54,92 54,92C54,92 82,68 82,48C82,32 72,18 54,18Z" />
+        <path
+            android:fillColor="#F2E4C4"
+            android:pathData="M54,28L66,58L54,51L42,58Z" />
+    </group>
 </vector>
