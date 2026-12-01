@@ -12,16 +12,16 @@ class TextDirectionTest {
 
     @Test
     fun `value is wrapped in marks at both ends`() {
-        assertEquals("\u200E25.392771\u200E", leftToRight("25.392771"))
+        assertEquals("\u200E11.111111\u200E", leftToRight("11.111111"))
     }
 
     @Test
     fun `wrapping adds no other characters`() {
-        val wrapped = leftToRight("45.884186")
+        val wrapped = leftToRight("22.222222")
 
         assertEquals(LEFT_TO_RIGHT_MARK, wrapped.substring(0, 1))
         assertEquals(LEFT_TO_RIGHT_MARK, wrapped.takeLast(1))
-        assertEquals("45.884186", wrapped.removeSurrounding(LEFT_TO_RIGHT_MARK))
+        assertEquals("22.222222", wrapped.removeSurrounding(LEFT_TO_RIGHT_MARK))
     }
 
     @Test
@@ -29,12 +29,12 @@ class TextDirectionTest {
         val line = String.format(
             Locale.ROOT,
             arabicTemplate,
-            leftToRight("25.392771"),
-            leftToRight("45.884186"),
+            leftToRight("11.111111"),
+            leftToRight("22.222222"),
         )
 
         assertTrue("missing marks: $line", line.contains(LEFT_TO_RIGHT_MARK))
-        assertTrue("latitude not first: $line", line.indexOf("25.392771") < line.indexOf("45.884186"))
+        assertTrue("latitude not first: $line", line.indexOf("11.111111") < line.indexOf("22.222222"))
     }
 
     @Test
@@ -42,13 +42,13 @@ class TextDirectionTest {
         val line = String.format(
             Locale.ROOT,
             arabicTemplate,
-            leftToRight("25.392771"),
-            leftToRight("45.884186"),
+            leftToRight("11.111111"),
+            leftToRight("22.222222"),
         )
 
         assertEquals(4, line.count { it.toString() == LEFT_TO_RIGHT_MARK })
-        assertTrue(line.contains("${LEFT_TO_RIGHT_MARK}25.392771"))
-        assertTrue(line.contains("${LEFT_TO_RIGHT_MARK}45.884186"))
+        assertTrue(line.contains("${LEFT_TO_RIGHT_MARK}11.111111"))
+        assertTrue(line.contains("${LEFT_TO_RIGHT_MARK}22.222222"))
     }
 
     @Test
@@ -56,11 +56,11 @@ class TextDirectionTest {
         val line = String.format(
             Locale.ROOT,
             englishTemplate,
-            leftToRight("25.392771"),
-            leftToRight("45.884186"),
+            leftToRight("11.111111"),
+            leftToRight("22.222222"),
         )
 
-        assertTrue(line.indexOf("25.392771") < line.indexOf("45.884186"))
+        assertTrue(line.indexOf("11.111111") < line.indexOf("22.222222"))
         assertEquals(4, line.count { it.toString() == LEFT_TO_RIGHT_MARK })
     }
 
@@ -82,8 +82,8 @@ class TextDirectionTest {
         val line = String.format(
             Locale.ROOT,
             arabicTemplate,
-            leftToRight("25.392771"),
-            leftToRight("45.884186"),
+            leftToRight("11.111111"),
+            leftToRight("22.222222"),
         )
 
         assertTrue(line.contains("$LEFT_TO_RIGHT_MARK، $LEFT_TO_RIGHT_MARK"))

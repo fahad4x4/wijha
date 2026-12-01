@@ -31,7 +31,7 @@ class LocationFormValidationTest {
 
     @Test
     fun `arabic names and types are kept as written`() {
-        val result = validateLocationForm("مزرعة الرملية", "دهنة", "25.292389", "45.873024")
+        val result = validateLocationForm("مزرعة الرملية", "دهنة", "33.333333", "44.444444")
 
         val location = (result as LocationFormResult.Valid).location
         assertEquals("مزرعة الرملية", location.name)
