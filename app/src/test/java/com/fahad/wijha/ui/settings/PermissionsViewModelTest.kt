@@ -43,10 +43,17 @@ class PermissionsViewModelTest {
     }
 
     @Test
-    fun `state starts from the checker`() = runTest {
+    fun `state starts from the reader`() = runTest {
         val viewModel = PermissionsViewModel(FakePermissionReader(preciseOnly))
 
-        assertEquals(preciseOnly, viewModel.state.value)
+        assertEquals(preciseOnly, viewModel.state.value.permissions)
+        assertTrue(viewModel.state.value.hasLoaded)
+    }
+
+    @Test
+    fun `nothing is shown as granted before the first read`() {
+        assertEquals(false, PermissionsUiState().hasLoaded)
+        assertFalse(PermissionsUiState().permissions.preciseLocationGranted)
     }
 
     @Test
@@ -55,13 +62,13 @@ class PermissionsViewModelTest {
         val viewModel = PermissionsViewModel(reader)
 
         viewModel.state.test {
-            assertFalse(awaitItem().preciseLocationGranted)
+            assertFalse(awaitItem().permissions.preciseLocationGranted)
 
             reader.state = preciseOnly
             viewModel.refresh()
 
-            assertTrue(awaitItem().preciseLocationGranted)
-            assertFalse(viewModel.state.value.backgroundLocationGranted)
+            assertTrue(awaitItem().permissions.preciseLocationGranted)
+            assertFalse(viewModel.state.value.permissions.backgroundLocationGranted)
         }
     }
 
@@ -73,8 +80,19 @@ class PermissionsViewModelTest {
         reader.state = bothGranted
         viewModel.refresh()
 
-        assertTrue(viewModel.state.value.preciseLocationGranted)
-        assertTrue(viewModel.state.value.backgroundLocationGranted)
+        assertEquals(bothGranted, viewModel.state.value.permissions)
+    }
+
+    @Test
+    fun `refresh follows a revoked permission back to denied`() = runTest {
+        val reader = FakePermissionReader(bothGranted)
+        val viewModel = PermissionsViewModel(reader)
+
+        reader.state = denied
+        viewModel.refresh()
+
+        assertEquals(denied, viewModel.state.value.permissions)
+        assertTrue(viewModel.state.value.hasLoaded)
     }
 
     @Test

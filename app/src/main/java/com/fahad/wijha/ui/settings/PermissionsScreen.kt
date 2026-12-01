@@ -24,7 +24,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fahad.wijha.R
-import com.fahad.wijha.core.permissions.LocationPermissionState
 
 @Composable
 fun PermissionsScreen(
@@ -56,7 +55,7 @@ fun PermissionsScreen(
 
 @Composable
 fun PermissionsContent(
-    state: LocationPermissionState,
+    state: PermissionsUiState,
     onRequestPreciseLocation: () -> Unit,
     onOpenAppSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -77,10 +76,12 @@ fun PermissionsContent(
             text = stringResource(R.string.permissions_precise_explanation),
             style = MaterialTheme.typography.bodyMedium,
         )
-        PermissionStatus(
-            label = stringResource(R.string.permissions_precise_title),
-            granted = state.preciseLocationGranted,
-        )
+        if (state.hasLoaded) {
+            PermissionStatus(
+                label = stringResource(R.string.permissions_precise_title),
+                granted = state.permissions.preciseLocationGranted,
+            )
+        }
         Spacer(modifier = Modifier.height(8.dp))
         Button(onClick = onRequestPreciseLocation, modifier = Modifier.fillMaxWidth()) {
             Text(text = stringResource(R.string.permissions_request_precise))
@@ -94,11 +95,13 @@ fun PermissionsContent(
             text = stringResource(R.string.permissions_background_explanation),
             style = MaterialTheme.typography.bodyMedium,
         )
-        PermissionStatus(
-            label = stringResource(R.string.permissions_background_title),
-            granted = state.backgroundLocationGranted,
-        )
-        if (!state.canRequestBackground) {
+        if (state.hasLoaded) {
+            PermissionStatus(
+                label = stringResource(R.string.permissions_background_title),
+                granted = state.permissions.backgroundLocationGranted,
+            )
+        }
+        if (!state.permissions.canRequestBackground) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.permissions_background_needs_precise),
@@ -109,7 +112,7 @@ fun PermissionsContent(
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedButton(
             onClick = onOpenAppSettings,
-            enabled = state.canRequestBackground,
+            enabled = state.permissions.canRequestBackground,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(text = stringResource(R.string.permissions_open_app_settings))
