@@ -55,7 +55,7 @@ fun ArrowScreen(
         verticalArrangement = Arrangement.Top,
     ) {
         Spacer(modifier = Modifier.height(WijhaSpacing.M.dp))
-        HeadingCard(state = state, onOpenLocations = onOpenLocations)
+        HeadingCard(state = state)
 
         Spacer(modifier = Modifier.height(WijhaSpacing.L.dp))
         CompassDial(angleDegrees = state.arrowAngleDegrees)
@@ -102,7 +102,7 @@ fun ArrowScreen(
 }
 
 @Composable
-private fun HeadingCard(state: ArrowUiState, onOpenLocations: () -> Unit) {
+private fun HeadingCard(state: ArrowUiState) {
     WijhaCard {
         Text(
             text = state.target?.name ?: stringResource(R.string.arrow_no_target),
@@ -143,12 +143,6 @@ private fun HeadingCard(state: ArrowUiState, onOpenLocations: () -> Unit) {
                     leftToRight(state.remainingPercent.toString()),
                 ),
                 fraction = state.remainingFraction,
-            )
-        }
-        if (state.target == null) {
-            WijhaTextButton(
-                text = stringResource(R.string.arrow_open_locations),
-                onClick = onOpenLocations,
             )
         }
     }
