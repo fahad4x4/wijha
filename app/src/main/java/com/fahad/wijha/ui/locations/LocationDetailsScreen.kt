@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fahad.wijha.R
+import com.fahad.wijha.ui.format.leftToRight
 
 @Composable
 fun LocationDetailsScreen(
@@ -52,8 +53,8 @@ fun LocationDetailsScreen(
         Text(
             text = stringResource(
                 R.string.locations_coordinates,
-                location.latitude,
-                location.longitude,
+                leftToRight(location.latitude.toString()),
+                leftToRight(location.longitude.toString()),
             ),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

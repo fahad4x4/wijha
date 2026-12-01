@@ -28,6 +28,7 @@ import com.fahad.wijha.core.model.ImportErrorReason
 import com.fahad.wijha.core.model.ImportResult
 import com.fahad.wijha.core.model.LocationField
 import com.fahad.wijha.core.model.SavedLocation
+import com.fahad.wijha.ui.format.leftToRight
 import com.fahad.wijha.ui.theme.WijhaTheme
 
 @Composable
@@ -111,8 +112,8 @@ private fun LocationRow(location: SavedLocation, onClick: () -> Unit) {
         Text(
             text = "${location.type} • " + stringResource(
                 R.string.locations_coordinates,
-                location.latitude,
-                location.longitude,
+                leftToRight(location.latitude.toString()),
+                leftToRight(location.longitude.toString()),
             ),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
