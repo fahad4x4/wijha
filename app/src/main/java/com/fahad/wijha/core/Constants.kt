@@ -6,6 +6,9 @@ const val EARTH_MEAN_RADIUS_METERS: Double = 6_371_008.8
 /** Distance below which the user is treated as arrived, in meters. */
 const val ARRIVAL_RADIUS_METERS: Double = 20.0
 
+/** Two saved locations closer than this, in meters, are treated as the same place. */
+const val DUPLICATE_RADIUS_METERS: Double = 100.0
+
 /** Accuracy in meters above which a position fix is not trusted. */
 const val ACCURACY_DISCARD_THRESHOLD_METERS: Double = 30.0
 
