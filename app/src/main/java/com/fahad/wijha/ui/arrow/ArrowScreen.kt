@@ -32,6 +32,7 @@ private const val METERS_PER_KILOMETER = 1000.0
 fun ArrowScreen(
     state: ArrowUiState,
     onSetTargetHere: () -> Unit,
+    onOpenLocations: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -68,6 +69,9 @@ fun ArrowScreen(
         Spacer(modifier = Modifier.height(32.dp))
         TextButton(onClick = onSetTargetHere, enabled = state.hasPosition) {
             Text(text = stringResource(R.string.arrow_set_target_here))
+        }
+        TextButton(onClick = onOpenLocations) {
+            Text(text = stringResource(R.string.arrow_open_locations))
         }
     }
 }
@@ -155,6 +159,7 @@ private fun ArrowScreenPreview() {
                 accuracyMeters = 8.0,
             ),
             onSetTargetHere = {},
+            onOpenLocations = {},
         )
     }
 }

@@ -22,4 +22,29 @@
     <string name="location_permission_title">Location permission needed</string>
     <string name="location_permission_message">Wijha needs your location to point the arrow at the destination.</string>
     <string name="location_permission_action">Grant permission</string>
+
+    <string name="arrow_open_locations">Locations</string>
+
+    <string name="locations_title">Locations</string>
+    <string name="locations_empty">No saved locations yet</string>
+    <string name="locations_import">Import</string>
+    <string name="locations_export">Export</string>
+    <string name="locations_import_result">Added %1$d, skipped %2$d, errors %3$d</string>
+    <string name="locations_import_malformed">The file is not a valid locations file</string>
+    <string name="locations_export_saved">File exported</string>
+    <string name="locations_export_failed">Could not save the file</string>
+    <string name="locations_import_error_with_field">Row %1$d • %2$s • %3$s</string>
+    <string name="locations_import_error_without_field">Row %1$d • %2$s</string>
+    <string name="locations_coordinates">%1$s, %2$s</string>
+
+    <string name="field_name">name</string>
+    <string name="field_type">type</string>
+    <string name="field_latitude">latitude</string>
+    <string name="field_longitude">longitude</string>
+
+    <string name="reason_missing_field">missing</string>
+    <string name="reason_not_a_number">not a number</string>
+    <string name="reason_not_finite">not finite</string>
+    <string name="reason_out_of_range">out of range</string>
+    <string name="reason_malformed_file">malformed file</string>
 </resources>

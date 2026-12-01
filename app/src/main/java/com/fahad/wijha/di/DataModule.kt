@@ -2,6 +2,8 @@ package com.fahad.wijha.di
 
 import android.content.Context
 import androidx.room.Room
+import com.fahad.wijha.data.document.DocumentStore
+import com.fahad.wijha.data.document.SafDocumentStore
 import com.fahad.wijha.data.local.LocationDao
 import com.fahad.wijha.data.local.WijhaDatabase
 import com.fahad.wijha.data.repository.LocationRepository
@@ -32,6 +34,9 @@ abstract class DataModule {
 
     @Binds
     abstract fun bindLocationRepository(implementation: RoomLocationRepository): LocationRepository
+
+    @Binds
+    abstract fun bindDocumentStore(implementation: SafDocumentStore): DocumentStore
 
     companion object {
         @Provides

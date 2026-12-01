@@ -38,7 +38,10 @@ private val LOCATION_PERMISSIONS = arrayOf(
 )
 
 @Composable
-fun ArrowRoute(modifier: Modifier = Modifier) {
+fun ArrowRoute(
+    onOpenLocations: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     var permissionGranted by remember { mutableStateOf(context.hasLocationPermission()) }
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -54,7 +57,7 @@ fun ArrowRoute(modifier: Modifier = Modifier) {
     }
 
     if (permissionGranted) {
-        ArrowContent(modifier = modifier)
+        ArrowContent(onOpenLocations = onOpenLocations, modifier = modifier)
     } else {
         LocationPermissionRequired(
             onRequestPermission = { permissionLauncher.launch(LOCATION_PERMISSIONS) },
@@ -65,6 +68,7 @@ fun ArrowRoute(modifier: Modifier = Modifier) {
 
 @Composable
 private fun ArrowContent(
+    onOpenLocations: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ArrowViewModel = hiltViewModel(),
 ) {
@@ -75,6 +79,7 @@ private fun ArrowContent(
     ArrowScreen(
         state = state,
         onSetTargetHere = { viewModel.setTargetAtCurrentPosition(targetName, targetType) },
+        onOpenLocations = onOpenLocations,
         modifier = modifier,
     )
 }

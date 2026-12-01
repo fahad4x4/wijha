@@ -22,4 +22,29 @@
     <string name="location_permission_title">إذن الموقع مطلوب</string>
     <string name="location_permission_message">يحتاج تطبيق وجهة إلى موقعك ليشير السهم إلى الهدف.</string>
     <string name="location_permission_action">منح الإذن</string>
+
+    <string name="arrow_open_locations">المواقع</string>
+
+    <string name="locations_title">المواقع</string>
+    <string name="locations_empty">لا توجد مواقع محفوظة بعد</string>
+    <string name="locations_import">استيراد</string>
+    <string name="locations_export">تصدير</string>
+    <string name="locations_import_result">أضيف %1$d، تخطي %2$d، أخطاء %3$d</string>
+    <string name="locations_import_malformed">الملف ليس ملف مواقع صالحاً</string>
+    <string name="locations_export_saved">تم تصدير الملف</string>
+    <string name="locations_export_failed">تعذر حفظ الملف</string>
+    <string name="locations_import_error_with_field">الصف %1$d • %2$s • %3$s</string>
+    <string name="locations_import_error_without_field">الصف %1$d • %2$s</string>
+    <string name="locations_coordinates">%1$s، %2$s</string>
+
+    <string name="field_name">الاسم</string>
+    <string name="field_type">النوع</string>
+    <string name="field_latitude">خط العرض</string>
+    <string name="field_longitude">خط الطول</string>
+
+    <string name="reason_missing_field">مفقود</string>
+    <string name="reason_not_a_number">ليس رقماً</string>
+    <string name="reason_not_finite">قيمة غير منتهية</string>
+    <string name="reason_out_of_range">خارج النطاق</string>
+    <string name="reason_malformed_file">ملف غير صالح</string>
 </resources>

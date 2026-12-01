@@ -1,0 +1,35 @@
+package com.fahad.wijha.ui.locations
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
+private const val JSON_MIME_TYPE = "application/json"
+const val EXPORT_FILE_NAME = "wijha_locations.json"
+
+@Composable
+fun LocationsRoute(
+    modifier: Modifier = Modifier,
+    viewModel: LocationsViewModel = hiltViewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val importLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri -> uri?.let(viewModel::importFrom) }
+
+    val exportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument(JSON_MIME_TYPE),
+    ) { uri -> uri?.let(viewModel::exportTo) }
+
+    LocationsScreen(
+        state = state,
+        onImportClick = { importLauncher.launch(arrayOf(JSON_MIME_TYPE)) },
+        onExportClick = { exportLauncher.launch(EXPORT_FILE_NAME) },
+        modifier = modifier,
+    )
+}

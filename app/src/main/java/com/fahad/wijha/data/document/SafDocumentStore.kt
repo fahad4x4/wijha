@@ -13,11 +13,11 @@ private const val WRITE_MODE_TRUNCATE = "wt"
 
 /** Reads and writes the locations file through the Storage Access Framework. */
 @Singleton
-class LocationDocumentStore @Inject constructor(
+class SafDocumentStore @Inject constructor(
     @ApplicationContext private val context: Context,
-) {
+) : DocumentStore {
 
-    suspend fun readText(uri: Uri): String? = withContext(Dispatchers.IO) {
+    override suspend fun readText(uri: Uri): String? = withContext(Dispatchers.IO) {
         runCatching {
             context.contentResolver.openInputStream(uri)?.use { stream ->
                 stream.readBytes().toString(StandardCharsets.UTF_8)
@@ -25,7 +25,7 @@ class LocationDocumentStore @Inject constructor(
         }.getOrNull()
     }
 
-    suspend fun writeText(uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
+    override suspend fun writeText(uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
         runCatching {
             context.contentResolver.openOutputStream(uri, WRITE_MODE_TRUNCATE)?.use { stream ->
                 stream.write(text.toByteArray(StandardCharsets.UTF_8))

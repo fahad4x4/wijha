@@ -7,9 +7,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.fahad.wijha.ui.arrow.ArrowRoute
+import com.fahad.wijha.ui.locations.LocationsRoute
 
 object WijhaDestinations {
     const val ARROW = "arrow"
+    const val LOCATIONS = "locations"
 }
 
 @Composable
@@ -23,7 +25,12 @@ fun WijhaNavHost(
         modifier = modifier,
     ) {
         composable(WijhaDestinations.ARROW) {
-            ArrowRoute()
+            ArrowRoute(
+                onOpenLocations = { navController.navigate(WijhaDestinations.LOCATIONS) },
+            )
+        }
+        composable(WijhaDestinations.LOCATIONS) {
+            LocationsRoute()
         }
     }
 }
