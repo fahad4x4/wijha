@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.fahad.wijha.core.guidance.ArrivalNotifier
 import com.fahad.wijha.core.guidance.GuidanceTracker
 import com.fahad.wijha.data.repository.LocationRepository
 import com.fahad.wijha.data.source.CompassSource
@@ -41,6 +42,7 @@ class WijhaGuidanceService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val tracker = GuidanceTracker()
+    private val arrivalNotifier = ArrivalNotifier()
     private lateinit var guidanceNotification: GuidanceNotification
     private var updates: Job? = null
 
@@ -100,8 +102,16 @@ class WijhaGuidanceService : Service() {
                         return@collect
                     }
                     notify(snapshot)
+                    if (arrivalNotifier.shouldNotify(snapshot.target?.id, snapshot.arrived)) {
+                        notifyArrival(snapshot.target!!)
+                    }
                 }
         }
+    }
+
+    private fun notifyArrival(target: com.fahad.wijha.core.model.SavedLocation) {
+        val manager = getSystemService(android.app.NotificationManager::class.java) ?: return
+        manager.notify(ARRIVAL_NOTIFICATION_ID, guidanceNotification.buildArrival(target.name))
     }
 
     private fun notify(snapshot: com.fahad.wijha.core.guidance.GuidanceSnapshot) {
@@ -129,6 +139,8 @@ class WijhaGuidanceService : Service() {
             PackageManager.PERMISSION_GRANTED
 
     override fun onDestroy() {
+        getSystemService(android.app.NotificationManager::class.java)
+            ?.cancel(ARRIVAL_NOTIFICATION_ID)
         updates?.cancel()
         scope.cancel()
         super.onDestroy()

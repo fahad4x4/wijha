@@ -56,6 +56,10 @@
     <string name="notification_channel_description">Keeps Wijha guiding while the phone is locked</string>
     <string name="notification_title">Heading to %1$s</string>
     <string name="notification_body">%1$s · %2$s</string>
+    <string name="notification_arrival_channel_name">Arrival</string>
+    <string name="notification_arrival_channel_description">Vibrates once when you reach the destination</string>
+    <string name="notification_arrival_title">You have arrived</string>
+    <string name="notification_arrival_body">You reached %1$s</string>
     <string name="notification_arrived">You have arrived</string>
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>

@@ -13,7 +13,11 @@ import com.fahad.wijha.core.geo.TurnInstruction
 import com.fahad.wijha.core.guidance.GuidanceSnapshot
 
 private const val CHANNEL_ID = "wijha_guidance"
+private const val ARRIVAL_CHANNEL_ID = "wijha_arrival"
 const val GUIDANCE_NOTIFICATION_ID = 1001
+const val ARRIVAL_NOTIFICATION_ID = 1002
+
+private val ARRIVAL_VIBRATION = longArrayOf(0, 300, 200, 300)
 
 /** Builds the ongoing guidance notification and its channel. */
 class GuidanceNotification(private val context: Context) {
@@ -30,6 +34,44 @@ class GuidanceNotification(private val context: Context) {
             setShowBadge(false)
         }
         manager?.createNotificationChannel(channel)
+
+        val arrivalChannel = NotificationChannel(
+            ARRIVAL_CHANNEL_ID,
+            context.getString(R.string.notification_arrival_channel_name),
+            NotificationManager.IMPORTANCE_DEFAULT,
+        ).apply {
+            description = context.getString(R.string.notification_arrival_channel_description)
+            setSound(null, null)
+            enableVibration(true)
+            vibrationPattern = ARRIVAL_VIBRATION
+            setShowBadge(true)
+        }
+        manager?.createNotificationChannel(arrivalChannel)
+    }
+
+    /** Second notification, posted once per arrival: vibration only, no sound. */
+    fun buildArrival(targetName: String): Notification {
+        val openApp = PendingIntent.getActivity(
+            context,
+            1,
+            Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        return NotificationCompat.Builder(context, ARRIVAL_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.notification_arrival_title))
+            .setContentText(context.getString(R.string.notification_arrival_body, targetName))
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(true)
+            .setContentIntent(openApp)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setVibrate(ARRIVAL_VIBRATION)
+            .build()
     }
 
     fun build(snapshot: GuidanceSnapshot): Notification {

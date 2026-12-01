@@ -56,6 +56,10 @@
     <string name="notification_channel_description">يُبقي وجهة توجّهك والهاتف مقفل</string>
     <string name="notification_title">في الطريق إلى %1$s</string>
     <string name="notification_body">%1$s · %2$s</string>
+    <string name="notification_arrival_channel_name">الوصول</string>
+    <string name="notification_arrival_channel_description">اهتزازة واحدة عند وصولك إلى الهدف</string>
+    <string name="notification_arrival_title">وصلت</string>
+    <string name="notification_arrival_body">وصلت إلى %1$s</string>
     <string name="notification_arrived">وصلت</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_language">اللغة</string>
