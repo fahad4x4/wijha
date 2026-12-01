@@ -23,7 +23,8 @@ import com.fahad.wijha.R
 fun SettingsScreen(
     onOpenLanguage: () -> Unit,
     onOpenTheme: () -> Unit,
-    onOpenImportExport: () -> Unit,
+    onOpenImport: () -> Unit,
+    onOpenExport: () -> Unit,
     onOpenPermissions: () -> Unit,
     onOpenBattery: () -> Unit,
     onOpenAbout: () -> Unit,
@@ -44,8 +45,8 @@ fun SettingsScreen(
 
         SettingsEntry(stringResource(R.string.settings_language), onOpenLanguage)
         SettingsEntry(stringResource(R.string.settings_theme), onOpenTheme)
-        SettingsEntry(stringResource(R.string.settings_import), onOpenImportExport)
-        SettingsEntry(stringResource(R.string.settings_export), onOpenImportExport)
+        SettingsEntry(stringResource(R.string.settings_import), onOpenImport)
+        SettingsEntry(stringResource(R.string.settings_export), onOpenExport)
         SettingsEntry(stringResource(R.string.settings_permissions), onOpenPermissions)
         SettingsEntry(stringResource(R.string.settings_battery), onOpenBattery)
         SettingsEntry(stringResource(R.string.settings_about), onOpenAbout)

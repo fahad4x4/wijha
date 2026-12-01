@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.fahad.wijha.ui.arrow.ArrowRoute
 import com.fahad.wijha.ui.locations.LocationDetailsRoute
+import com.fahad.wijha.ui.locations.LocationsAction
 import com.fahad.wijha.ui.locations.LocationsRoute
 import com.fahad.wijha.ui.settings.AboutScreen
 import com.fahad.wijha.ui.settings.BatteryScreen
@@ -23,10 +24,13 @@ import com.fahad.wijha.ui.settings.SettingsScreen
 import com.fahad.wijha.ui.settings.ThemeScreen
 
 const val LOCATION_ID_ARGUMENT = "locationId"
+const val LOCATIONS_ACTION_ARGUMENT = "action"
+
+private const val LOCATIONS_ACTION_NONE = "none"
 
 object WijhaDestinations {
     const val ARROW = "arrow"
-    const val LOCATIONS = "locations"
+    const val LOCATIONS = "locations?$LOCATIONS_ACTION_ARGUMENT={$LOCATIONS_ACTION_ARGUMENT}"
     const val LOCATION_DETAILS = "location/{$LOCATION_ID_ARGUMENT}"
     const val SETTINGS = "settings"
     const val SETTINGS_LANGUAGE = "settings/language"
@@ -36,6 +40,9 @@ object WijhaDestinations {
     const val SETTINGS_ABOUT = "settings/about"
 
     fun locationDetails(locationId: Long): String = "location/$locationId"
+
+    fun locations(action: LocationsAction = LocationsAction.NONE): String =
+        "locations?$LOCATIONS_ACTION_ARGUMENT=${action.name.lowercase()}"
 }
 
 @Composable
@@ -50,16 +57,26 @@ fun WijhaNavHost(
     ) {
         composable(WijhaDestinations.ARROW) {
             ArrowRoute(
-                onOpenLocations = { navController.navigate(WijhaDestinations.LOCATIONS) },
+                onOpenLocations = { navController.navigate(WijhaDestinations.locations()) },
                 onOpenSettings = { navController.navigate(WijhaDestinations.SETTINGS) },
-                onOpenImportExport = { navController.navigate(WijhaDestinations.LOCATIONS) },
             )
         }
-        composable(WijhaDestinations.LOCATIONS) {
+        composable(
+            route = WijhaDestinations.LOCATIONS,
+            arguments = listOf(
+                navArgument(LOCATIONS_ACTION_ARGUMENT) {
+                    type = NavType.StringType
+                    defaultValue = LOCATIONS_ACTION_NONE
+                },
+            ),
+        ) { entry ->
             LocationsRoute(
                 onLocationClick = { locationId ->
                     navController.navigate(WijhaDestinations.locationDetails(locationId))
                 },
+                action = LocationsAction.fromRoute(
+                    entry.arguments?.getString(LOCATIONS_ACTION_ARGUMENT),
+                ),
             )
         }
         composable(
@@ -75,7 +92,12 @@ fun WijhaNavHost(
             SettingsScreen(
                 onOpenLanguage = { navController.navigate(WijhaDestinations.SETTINGS_LANGUAGE) },
                 onOpenTheme = { navController.navigate(WijhaDestinations.SETTINGS_THEME) },
-                onOpenImportExport = { navController.navigate(WijhaDestinations.LOCATIONS) },
+                onOpenImport = {
+                    navController.navigate(WijhaDestinations.locations(LocationsAction.IMPORT))
+                },
+                onOpenExport = {
+                    navController.navigate(WijhaDestinations.locations(LocationsAction.EXPORT))
+                },
                 onOpenPermissions = { navController.navigate(WijhaDestinations.SETTINGS_PERMISSIONS) },
                 onOpenBattery = { navController.navigate(WijhaDestinations.SETTINGS_BATTERY) },
                 onOpenAbout = { navController.navigate(WijhaDestinations.SETTINGS_ABOUT) },

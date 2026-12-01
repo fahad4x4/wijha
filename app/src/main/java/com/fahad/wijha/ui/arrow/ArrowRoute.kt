@@ -42,7 +42,6 @@ private val LOCATION_PERMISSIONS = arrayOf(
 fun ArrowRoute(
     onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenImportExport: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current

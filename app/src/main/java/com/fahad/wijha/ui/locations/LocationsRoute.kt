@@ -3,7 +3,12 @@ package com.fahad.wijha.ui.locations
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -15,6 +20,7 @@ const val EXPORT_FILE_NAME = "wijha_locations.json"
 fun LocationsRoute(
     onLocationClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
+    action: LocationsAction = LocationsAction.NONE,
     viewModel: LocationsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -26,6 +32,17 @@ fun LocationsRoute(
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(JSON_MIME_TYPE),
     ) { uri -> uri?.let(viewModel::exportTo) }
+
+    var actionHandled by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(action) {
+        if (actionHandled || action == LocationsAction.NONE) return@LaunchedEffect
+        actionHandled = true
+        when (action) {
+            LocationsAction.IMPORT -> importLauncher.launch(arrayOf(JSON_MIME_TYPE))
+            LocationsAction.EXPORT -> exportLauncher.launch(EXPORT_FILE_NAME)
+            LocationsAction.NONE -> Unit
+        }
+    }
 
     LocationsScreen(
         state = state,
