@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foreground layer, all artwork inside the 66% safe zone (18..90 of 108).
+     Ring: ringTrack #C8BBA8, needle: accent #A33B2F, pivot: primary #7A5628. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- outer ring, centred, stroke inside the safe zone -->
+    <path
+        android:strokeColor="#C8BBA8"
+        android:strokeWidth="4"
+        android:fillColor="#00000000"
+        android:pathData="M54,24a30,30 0 1,0 0.01,0z" />
+    <!-- needle pointing north east from the pivot -->
+    <path
+        android:fillColor="#A33B2F"
+        android:pathData="M73,35L60.5,62.5L54,57.5L47.5,62.5Z" />
+    <!-- pivot dot at the needle base -->
+    <path
+        android:fillColor="#7A5628"
+        android:pathData="M54,60m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+</vector>
