@@ -48,4 +48,25 @@
     <string name="reason_not_finite">قيمة غير منتهية</string>
     <string name="reason_out_of_range">خارج النطاق</string>
     <string name="reason_malformed_file">ملف غير صالح</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_theme">الثيم</string>
+    <string name="settings_import">استيراد المواقع</string>
+    <string name="settings_export">تصدير المواقع</string>
+    <string name="settings_permissions">الصلاحيات</string>
+    <string name="settings_battery">تحسين البطارية</string>
+    <string name="settings_about">عن التطبيق</string>
+    <string name="settings_open">فتح الإعدادات</string>
+    <string name="back">رجوع</string>
+
+    <string name="language_title">اللغة</string>
+    <string name="language_system">اتّباع لغة الجهاز</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">English</string>
+
+    <string name="theme_title">الثيم</string>
+    <string name="theme_system">اتّباع النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
 </resources>
