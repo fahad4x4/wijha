@@ -1,4 +1,4 @@
-package com.fahad.wijha.data.import
+package com.fahad.wijha.data.json
 
 import com.fahad.wijha.core.model.SavedLocation
 
