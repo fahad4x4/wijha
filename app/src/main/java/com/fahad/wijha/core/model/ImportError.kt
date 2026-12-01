@@ -7,6 +7,7 @@ enum class ImportErrorReason {
     NOT_A_NUMBER,
     NOT_FINITE,
     OUT_OF_RANGE,
+    MALFORMED_FILE,
 }
 
 /** One rejected entry from an imported JSON file. */
