@@ -4,8 +4,8 @@
 
     <string name="arrow_no_target">لا توجد وجهة محددة</string>
     <string name="arrow_waiting_for_fix">بانتظار قراءة الموقع…</string>
-    <string name="arrow_distance_meters">%1$d م</string>
-    <string name="arrow_distance_kilometers">%1$.1f كم</string>
+    <string name="arrow_distance_meters">%1$s م</string>
+    <string name="arrow_distance_kilometers">%1$s كم</string>
     <string name="arrow_accuracy">الدقة %1$d م</string>
     <string name="arrow_accuracy_weak">الإشارة ضعيفة، تُعرض آخر قراءة سليمة</string>
     <string name="arrow_arrived">وصلت</string>
@@ -115,6 +115,13 @@
     <string name="quick_save_nearby">يوجد موقع قريب منك باسم: %1$s</string>
     <string name="quick_save_open_edit">فتح صفحة التعديل</string>
     <string name="quick_save_open_existing">فتح هذا الموقع</string>
+    <string name="chevron" translatable="false">‹</string>
+    <string name="chevron_forward" translatable="false">›</string>
+    <string name="remaining_label">المتبقي</string>
+    <string name="remaining_percentage">%1$s٪</string>
+    <string name="all_types">الكل</string>
+    <string name="night_mode">الوضع الليلي</string>
+    <string name="day_mode">الوضع النهاري</string>
     <string name="delete_dialog_title">حذف الموقع</string>
     <string name="delete_dialog_message">حذف «%1$s»؟ لا يمكن التراجع عن هذا.</string>
     <string name="delete_dialog_confirm">حذف</string>

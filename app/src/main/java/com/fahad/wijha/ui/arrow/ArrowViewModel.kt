@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 @HiltViewModel
 class ArrowViewModel @Inject constructor(
@@ -36,6 +37,7 @@ class ArrowViewModel @Inject constructor(
     private var lastTrustedFix: PositionFix? = null
     private var lastTarget: SavedLocation? = null
     private var lastArrowAngleDegrees = 0.0
+    private var targetBaselineMeters: Double? = null
 
     private val _uiState = MutableStateFlow(ArrowUiState())
     val uiState: StateFlow<ArrowUiState> = _uiState.asStateFlow()
@@ -74,6 +76,7 @@ class ArrowViewModel @Inject constructor(
             lastTarget = target
             smoother.reset()
             lastArrowAngleDegrees = 0.0
+            targetBaselineMeters = null
         }
 
         if (isAccuracyWeak) {
@@ -87,6 +90,11 @@ class ArrowViewModel @Inject constructor(
 
         val fix = reading.fix
         val distanceMeters = haversineDistanceMeters(from = fix.coordinates, to = target.coordinates)
+        if (targetBaselineMeters == null || distanceMeters > targetBaselineMeters!!) {
+            targetBaselineMeters = distanceMeters
+        }
+        val baseline = targetBaselineMeters ?: distanceMeters
+        val remainingFraction = if (baseline <= 0.0) 0f else (distanceMeters / baseline).toFloat()
         val arrived = hasArrived(distanceMeters = distanceMeters, accuracyMeters = accuracyMeters)
         if (!arrived) {
             lastArrowAngleDegrees = arrowAngleFor(
@@ -105,6 +113,8 @@ class ArrowViewModel @Inject constructor(
             arrived = arrived,
             accuracyMeters = accuracyMeters,
             isAccuracyWeak = false,
+            remainingFraction = remainingFraction.coerceIn(0f, 1f),
+            remainingPercent = (remainingFraction.coerceIn(0f, 1f) * 100).roundToInt(),
         )
     }
 

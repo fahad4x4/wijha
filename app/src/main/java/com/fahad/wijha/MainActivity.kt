@@ -35,14 +35,18 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun WijhaApp(viewModel: AppSettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isDark = resolveDarkTheme(settings.theme, isSystemInDarkTheme())
 
     AppLanguage(language = settings.language) {
-        WijhaTheme(darkTheme = resolveDarkTheme(settings.theme, isSystemInDarkTheme())) {
+        WijhaTheme(darkTheme = isDark) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.background,
             ) {
-                WijhaNavHost()
+                WijhaNavHost(
+                    isNightMode = isDark,
+                    onToggleNightMode = { viewModel.toggleNightMode(isDark) },
+                )
             }
         }
     }

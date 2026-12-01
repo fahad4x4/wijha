@@ -12,4 +12,6 @@ data class ArrowUiState(
     val arrived: Boolean = false,
     val accuracyMeters: Double? = null,
     val isAccuracyWeak: Boolean = false,
+    val remainingFraction: Float = 1f,
+    val remainingPercent: Int = 100,
 )

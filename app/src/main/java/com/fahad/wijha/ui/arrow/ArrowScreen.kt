@@ -1,28 +1,35 @@
 package com.fahad.wijha.ui.arrow
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.fahad.wijha.R
+import com.fahad.wijha.core.design.WijhaSpacing
 import com.fahad.wijha.core.geo.TurnInstruction
 import com.fahad.wijha.core.model.SavedLocation
+import com.fahad.wijha.ui.components.CompassDial
+import com.fahad.wijha.ui.components.InstructionText
+import com.fahad.wijha.ui.components.PrimaryButton
+import com.fahad.wijha.ui.components.RemainingProgress
+import com.fahad.wijha.ui.components.SecondaryButton
+import com.fahad.wijha.ui.components.WijhaCard
+import com.fahad.wijha.ui.components.WijhaTextButton
+import com.fahad.wijha.ui.format.leftToRight
 import com.fahad.wijha.ui.theme.WijhaTheme
 import kotlin.math.roundToInt
 
@@ -34,110 +41,130 @@ fun ArrowScreen(
     onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
     onQuickSave: () -> Unit,
+    onToggleNightMode: () -> Unit,
+    isNightMode: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .safeDrawingPadding()
-            .padding(24.dp),
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = WijhaSpacing.M.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Top,
     ) {
-        val target = state.target
-        if (target == null) {
+        Spacer(modifier = Modifier.height(WijhaSpacing.M.dp))
+        HeadingCard(state = state, onOpenLocations = onOpenLocations)
+
+        Spacer(modifier = Modifier.height(WijhaSpacing.L.dp))
+        CompassDial(angleDegrees = state.arrowAngleDegrees)
+
+        if (state.arrived) {
+            Spacer(modifier = Modifier.height(WijhaSpacing.M.dp))
             Text(
-                text = stringResource(R.string.arrow_no_target),
-                style = MaterialTheme.typography.headlineSmall,
+                text = stringResource(R.string.arrow_arrived),
+                style = MaterialTheme.typography.headlineMedium,
+                color = WijhaTheme.colors.accent,
+                textAlign = TextAlign.Center,
             )
         } else {
-            TargetGuidance(state = state, target = target)
+            state.instruction?.let { instruction ->
+                Spacer(modifier = Modifier.height(WijhaSpacing.M.dp))
+                InstructionText(text = instructionText(instruction))
+            }
         }
 
+        Spacer(modifier = Modifier.height(WijhaSpacing.L.dp))
+        PrimaryButton(
+            text = stringResource(R.string.arrow_quick_save),
+            onClick = onQuickSave,
+            enabled = state.hasPosition,
+        )
+        Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
+        SecondaryButton(
+            text = stringResource(if (isNightMode) R.string.day_mode else R.string.night_mode),
+            onClick = onToggleNightMode,
+        )
+        Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
+        WijhaTextButton(
+            text = stringResource(R.string.arrow_open_locations),
+            onClick = onOpenLocations,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        WijhaTextButton(
+            text = stringResource(R.string.settings_title),
+            onClick = onOpenSettings,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(modifier = Modifier.height(WijhaSpacing.M.dp))
+    }
+}
+
+@Composable
+private fun HeadingCard(state: ArrowUiState, onOpenLocations: () -> Unit) {
+    WijhaCard {
+        Text(
+            text = state.target?.name ?: stringResource(R.string.arrow_no_target),
+            style = MaterialTheme.typography.titleMedium,
+            color = WijhaTheme.colors.textSecondary,
+            maxLines = 1,
+        )
+        Spacer(modifier = Modifier.height(WijhaSpacing.XXS.dp))
+        if (state.distanceMeters != null) {
+            Text(
+                text = distanceText(state.distanceMeters),
+                style = MaterialTheme.typography.displayLarge,
+                color = WijhaTheme.colors.textPrimary,
+            )
+        } else {
+            Text(
+                text = stringResource(R.string.arrow_waiting_for_fix),
+                style = MaterialTheme.typography.titleMedium,
+                color = WijhaTheme.colors.textPrimary,
+            )
+        }
         state.accuracyMeters?.let { accuracyMeters ->
-            Spacer(modifier = Modifier.height(12.dp))
             Text(
                 text = if (state.isAccuracyWeak) {
                     stringResource(R.string.arrow_accuracy_weak)
                 } else {
                     stringResource(R.string.arrow_accuracy, accuracyMeters.roundToInt())
                 },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall,
+                color = WijhaTheme.colors.textSecondary,
             )
         }
-
-        Spacer(modifier = Modifier.height(32.dp))
-        TextButton(onClick = onQuickSave) {
-            Text(text = stringResource(R.string.arrow_quick_save))
-        }
-        TextButton(onClick = onOpenLocations) {
-            Text(text = stringResource(R.string.arrow_open_locations))
-        }
-        TextButton(onClick = onOpenSettings) {
-            Text(text = stringResource(R.string.settings_title))
-        }
-    }
-}
-
-@Composable
-private fun TargetGuidance(state: ArrowUiState, target: SavedLocation) {
-    Text(text = target.name, style = MaterialTheme.typography.titleLarge)
-
-    Spacer(modifier = Modifier.height(16.dp))
-    Text(
-        text = state.distanceMeters?.let { distanceMeters -> distanceText(distanceMeters) }
-            ?: stringResource(R.string.arrow_waiting_for_fix),
-        style = MaterialTheme.typography.displaySmall,
-    )
-
-    Spacer(modifier = Modifier.height(24.dp))
-    DirectionArrow(
-        angleDegrees = state.arrowAngleDegrees,
-        modifier = Modifier.size(160.dp),
-    )
-
-    if (state.arrived) {
-        Spacer(modifier = Modifier.height(24.dp))
-        Text(
-            text = stringResource(R.string.arrow_arrived),
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
-        )
-    } else {
-        state.instruction?.let { instruction ->
-            Spacer(modifier = Modifier.height(24.dp))
-            Text(
-                text = instructionText(instruction),
-                style = MaterialTheme.typography.headlineSmall,
+        if (state.target != null && !state.arrived) {
+            RemainingProgress(
+                label = stringResource(R.string.remaining_label),
+                percentageText = stringResource(
+                    R.string.remaining_percentage,
+                    leftToRight(state.remainingPercent.toString()),
+                ),
+                fraction = state.remainingFraction,
             )
         }
-    }
-}
-
-@Composable
-private fun DirectionArrow(angleDegrees: Float, modifier: Modifier = Modifier) {
-    val color = MaterialTheme.colorScheme.primary
-    Canvas(modifier = modifier.rotate(angleDegrees)) {
-        val arrow = Path().apply {
-            moveTo(size.width / 2f, 0f)
-            lineTo(size.width, size.height)
-            lineTo(size.width / 2f, size.height * 0.75f)
-            lineTo(0f, size.height)
-            close()
+        if (state.target == null) {
+            WijhaTextButton(
+                text = stringResource(R.string.arrow_open_locations),
+                onClick = onOpenLocations,
+            )
         }
-        drawPath(path = arrow, color = color)
     }
 }
 
 @Composable
 private fun distanceText(distanceMeters: Double): String =
     if (distanceMeters < METERS_PER_KILOMETER) {
-        stringResource(R.string.arrow_distance_meters, distanceMeters.roundToInt())
+        stringResource(
+            R.string.arrow_distance_meters,
+            leftToRight(distanceMeters.roundToInt().toString()),
+        )
     } else {
         stringResource(
             R.string.arrow_distance_kilometers,
-            (distanceMeters / METERS_PER_KILOMETER).toFloat(),
+            leftToRight(String.format("%.1f", distanceMeters / METERS_PER_KILOMETER)),
         )
     }
 
@@ -147,24 +174,4 @@ private fun instructionText(instruction: TurnInstruction): String = when (instru
     TurnInstruction.TURN_LEFT -> stringResource(R.string.instruction_turn_left)
     TurnInstruction.TURN_RIGHT -> stringResource(R.string.instruction_turn_right)
     TurnInstruction.TURN_AROUND -> stringResource(R.string.instruction_turn_around)
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ArrowScreenPreview() {
-    WijhaTheme {
-        ArrowScreen(
-            state = ArrowUiState(
-                target = SavedLocation("خيمة", "تخييم", 24.7743, 46.7386),
-                hasPosition = true,
-                distanceMeters = 450.0,
-                arrowAngleDegrees = 35f,
-                instruction = TurnInstruction.TURN_RIGHT,
-                accuracyMeters = 8.0,
-            ),
-            onOpenLocations = {},
-            onOpenSettings = {},
-            onQuickSave = {},
-        )
-    }
 }

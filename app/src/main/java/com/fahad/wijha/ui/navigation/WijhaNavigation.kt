@@ -59,6 +59,8 @@ object WijhaDestinations {
 @Composable
 fun WijhaNavHost(
     modifier: Modifier = Modifier,
+    isNightMode: Boolean = false,
+    onToggleNightMode: () -> Unit = {},
     navController: NavHostController = rememberNavController(),
 ) {
     NavHost(
@@ -71,6 +73,8 @@ fun WijhaNavHost(
                 onOpenLocations = { navController.navigate(WijhaDestinations.locations()) },
                 onOpenSettings = { navController.navigate(WijhaDestinations.SETTINGS) },
                 onQuickSave = { navController.navigate(WijhaDestinations.QUICK_SAVE) },
+                onToggleNightMode = onToggleNightMode,
+                isNightMode = isNightMode,
             )
         }
         composable(
@@ -95,6 +99,7 @@ fun WijhaNavHost(
                 ),
                 showSavedConfirmation = savedNotice,
                 onSavedConfirmationShown = { entry.savedStateHandle[LOCATION_SAVED_RESULT] = false },
+                isNightMode = isNightMode,
             )
         }
         composable(

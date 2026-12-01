@@ -11,6 +11,9 @@ data class LocationsUiState(
 ) {
     val isEmpty: Boolean
         get() = groups.isEmpty()
+
+    val types: List<String>
+        get() = groups.map { group -> group.type }
 }
 
 enum class ExportOutcome { SAVED, FAILED }

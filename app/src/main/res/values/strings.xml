@@ -4,8 +4,8 @@
 
     <string name="arrow_no_target">No destination selected</string>
     <string name="arrow_waiting_for_fix">Waiting for a location fix…</string>
-    <string name="arrow_distance_meters">%1$d m</string>
-    <string name="arrow_distance_kilometers">%1$.1f km</string>
+    <string name="arrow_distance_meters">%1$s m</string>
+    <string name="arrow_distance_kilometers">%1$s km</string>
     <string name="arrow_accuracy">Accuracy %1$d m</string>
     <string name="arrow_accuracy_weak">Weak signal, showing the last good reading</string>
     <string name="arrow_arrived">You have arrived</string>
@@ -115,6 +115,13 @@
     <string name="quick_save_nearby">A nearby location already exists: %1$s</string>
     <string name="quick_save_open_edit">Open the edit screen</string>
     <string name="quick_save_open_existing">Open that location</string>
+    <string name="chevron" translatable="false">‹</string>
+    <string name="chevron_forward" translatable="false">›</string>
+    <string name="remaining_label">Remaining</string>
+    <string name="remaining_percentage">%1$s%%</string>
+    <string name="all_types">All</string>
+    <string name="night_mode">Night mode</string>
+    <string name="day_mode">Day mode</string>
     <string name="delete_dialog_title">Delete location</string>
     <string name="delete_dialog_message">Delete «%1$s»? This cannot be undone.</string>
     <string name="delete_dialog_confirm">Delete</string>

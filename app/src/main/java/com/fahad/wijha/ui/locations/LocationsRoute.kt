@@ -23,6 +23,7 @@ fun LocationsRoute(
     modifier: Modifier = Modifier,
     action: LocationsAction = LocationsAction.NONE,
     showSavedConfirmation: Boolean = false,
+    isNightMode: Boolean = false,
     onSavedConfirmationShown: () -> Unit = {},
     viewModel: LocationsViewModel = hiltViewModel(),
 ) {
@@ -58,6 +59,7 @@ fun LocationsRoute(
         onAddClick = onAddClick,
         onLocationClick = { location -> location.id?.let(onLocationClick) },
         showSavedConfirmation = showSavedConfirmation,
+        isNightMode = isNightMode,
         modifier = modifier,
     )
 }

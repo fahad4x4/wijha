@@ -43,6 +43,8 @@ fun ArrowRoute(
     onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
     onQuickSave: () -> Unit,
+    onToggleNightMode: () -> Unit,
+    isNightMode: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -64,6 +66,8 @@ fun ArrowRoute(
             onOpenLocations = onOpenLocations,
             onOpenSettings = onOpenSettings,
             onQuickSave = onQuickSave,
+            onToggleNightMode = onToggleNightMode,
+            isNightMode = isNightMode,
             modifier = modifier,
         )
     } else {
@@ -80,6 +84,8 @@ private fun ArrowContent(
     onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
     onQuickSave: () -> Unit,
+    onToggleNightMode: () -> Unit,
+    isNightMode: Boolean,
     modifier: Modifier = Modifier,
     viewModel: ArrowViewModel = hiltViewModel(),
 ) {
@@ -90,6 +96,8 @@ private fun ArrowContent(
         onOpenLocations = onOpenLocations,
         onOpenSettings = onOpenSettings,
         onQuickSave = onQuickSave,
+        onToggleNightMode = onToggleNightMode,
+        isNightMode = isNightMode,
         modifier = modifier,
     )
 }

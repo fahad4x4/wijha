@@ -1,9 +1,8 @@
 package com.fahad.wijha.ui.locations
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,24 +11,30 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.fahad.wijha.R
+import com.fahad.wijha.core.design.WijhaSpacing
 import com.fahad.wijha.core.model.ImportError
 import com.fahad.wijha.core.model.ImportErrorReason
 import com.fahad.wijha.core.model.ImportResult
 import com.fahad.wijha.core.model.LocationField
 import com.fahad.wijha.core.model.SavedLocation
+import com.fahad.wijha.ui.components.FilterChipRow
+import com.fahad.wijha.ui.components.ListRow
+import com.fahad.wijha.ui.components.SecondaryButton
+import com.fahad.wijha.ui.components.PrimaryButton
+import com.fahad.wijha.ui.components.SectionHeader
+import com.fahad.wijha.ui.components.WijhaActionChip
+import com.fahad.wijha.ui.components.WijhaCard
+import com.fahad.wijha.ui.components.WijhaTopBar
 import com.fahad.wijha.ui.format.leftToRight
 import com.fahad.wijha.ui.theme.WijhaTheme
+import com.fahad.wijha.ui.theme.categoryColorForTheme
 
 @Composable
 fun LocationsScreen(
@@ -40,113 +45,126 @@ fun LocationsScreen(
     onLocationClick: (SavedLocation) -> Unit,
     showSavedConfirmation: Boolean = false,
     modifier: Modifier = Modifier,
+    onSelectType: (String?) -> Unit = {},
+    selectedType: String? = null,
+    isNightMode: Boolean = false,
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .safeDrawingPadding()
-            .padding(horizontal = 16.dp),
+            .safeDrawingPadding(),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+        WijhaTopBar(
+            title = stringResource(R.string.locations_title),
+            trailing = {
+                WijhaActionChip(
+                    text = stringResource(R.string.locations_import),
+                    onClick = onImportClick,
+                )
+            },
+        )
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = WijhaSpacing.M.dp,
+                end = WijhaSpacing.M.dp,
+                top = WijhaSpacing.S.dp,
+                bottom = WijhaSpacing.XL.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(WijhaSpacing.XS.dp),
         ) {
-            Text(
-                text = stringResource(R.string.locations_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
-            Row {
-                TextButton(onClick = onAddClick) {
-                    Text(text = stringResource(R.string.list_add_location))
-                }
-                TextButton(onClick = onImportClick) {
-                    Text(text = stringResource(R.string.locations_import))
-                }
-                TextButton(onClick = onExportClick) {
-                    Text(text = stringResource(R.string.locations_export))
-                }
-            }
-        }
-
-        if (showSavedConfirmation) {
-            Text(
-                text = stringResource(R.string.location_saved),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(bottom = 8.dp),
-            )
-        }
-
-        ImportStatus(state = state)
-
-        HorizontalDivider()
-
-        if (state.isEmpty) {
-            Text(
-                text = stringResource(R.string.locations_empty),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(vertical = 24.dp),
-            )
-        } else {
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                state.groups.forEach { group ->
-                    item(key = "type-${group.type}") {
+            item(key = "filters") {
+                if (state.isEmpty) {
+                    WijhaCard {
                         Text(
-                            text = group.type,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
+                            text = stringResource(R.string.locations_empty),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = WijhaTheme.colors.textSecondary,
                         )
                     }
-                    items(items = group.locations, key = { location -> location.id ?: location.hashCode() }) { location ->
-                        LocationRow(
-                            location = location,
+                } else {
+                    FilterChipRow(
+                        allLabel = stringResource(R.string.all_types),
+                        types = state.types,
+                        selectedType = selectedType,
+                        onSelect = onSelectType,
+                    )
+                }
+            }
+
+            if (showSavedConfirmation) {
+                item(key = "saved") {
+                    Text(
+                        text = stringResource(R.string.location_saved),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = WijhaTheme.colors.primary,
+                    )
+                }
+            }
+
+            item(key = "import_status") {
+                ImportStatus(state = state)
+            }
+
+            state.groups.forEach { group ->
+                item(key = "type-${group.type}") {
+                    SectionHeader(
+                        title = group.type,
+                        tagColor = categoryColorForTheme(group.type, isNightMode),
+                    )
+                }
+                items(
+                    items = group.locations,
+                    key = { location -> location.id ?: location.hashCode() },
+                ) { location ->
+                    WijhaCard(onClick = { onLocationClick(location) }) {
+                        ListRow(
+                            title = location.name,
+                            subtitle = stringResource(
+                                R.string.locations_coordinates,
+                                leftToRight(location.latitude.toString()),
+                                leftToRight(location.longitude.toString()),
+                            ),
+                            tag = location.type,
+                            tagColor = categoryColorForTheme(location.type, isNightMode),
                             onClick = { onLocationClick(location) },
                         )
-                        HorizontalDivider()
                     }
+                }
+            }
+
+            item(key = "actions") {
+                Column(
+                    modifier = Modifier.padding(top = WijhaSpacing.M.dp),
+                    verticalArrangement = Arrangement.spacedBy(WijhaSpacing.XS.dp),
+                ) {
+                    PrimaryButton(
+                        text = stringResource(R.string.list_add_location),
+                        onClick = onAddClick,
+                    )
+                    SecondaryButton(
+                        text = stringResource(R.string.locations_export),
+                        onClick = onExportClick,
+                    )
                 }
             }
         }
     }
 }
-
-@Composable
-private fun LocationRow(location: SavedLocation, onClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 12.dp),
-    ) {
-        Text(text = location.name, style = MaterialTheme.typography.bodyLarge)
-        Text(
-            text = "${location.type} • " + stringResource(
-                R.string.locations_coordinates,
-                leftToRight(location.latitude.toString()),
-                leftToRight(location.longitude.toString()),
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
 @Composable
 private fun ImportStatus(state: LocationsUiState) {
     state.importFileError?.let { reason ->
+        Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
         Text(
             text = stringResource(R.string.locations_import_malformed) + " (" + reasonText(reason) + ")",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.padding(bottom = 8.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = WijhaTheme.colors.accent,
         )
     }
 
     state.importResult?.let { result ->
+        Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
         Text(
             text = stringResource(
                 R.string.locations_import_result,
@@ -154,20 +172,21 @@ private fun ImportStatus(state: LocationsUiState) {
                 result.skippedCount,
                 result.errorCount,
             ),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(bottom = 4.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = WijhaTheme.colors.textSecondary,
         )
         result.errors.forEach { error -> ImportErrorLine(error = error) }
     }
 
     state.exportOutcome?.let { outcome ->
+        Spacer(modifier = Modifier.height(WijhaSpacing.XS.dp))
         Text(
             text = stringResource(
                 if (outcome == ExportOutcome.SAVED) R.string.locations_export_saved
                 else R.string.locations_export_failed,
             ),
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(bottom = 8.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = WijhaTheme.colors.textSecondary,
         )
     }
 }
@@ -182,7 +201,7 @@ private fun ImportErrorLine(error: ImportError) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.error,
+        color = WijhaTheme.colors.accent,
     )
 }
 
@@ -206,29 +225,3 @@ private fun reasonText(reason: ImportErrorReason): String = stringResource(
         ImportErrorReason.MALFORMED_FILE -> R.string.reason_malformed_file
     },
 )
-
-@Preview(showBackground = true)
-@Composable
-private fun LocationsScreenPreview() {
-    WijhaTheme {
-        LocationsScreen(
-            state = LocationsUiState(
-                groups = listOf(
-                    LocationGroup(
-                        type = "بير",
-                        locations = listOf(SavedLocation("بير الشمالي", "بير", 24.7136, 46.6753, 1)),
-                    ),
-                    LocationGroup(
-                        type = "تخييم",
-                        locations = listOf(SavedLocation("خيمة", "تخييم", 24.7743, 46.7386, 2)),
-                    ),
-                ),
-                importResult = ImportResult(addedCount = 3, errors = emptyList(), skippedCount = 1),
-            ),
-            onImportClick = {},
-            onExportClick = {},
-            onAddClick = {},
-            onLocationClick = {},
-        )
-    }
-}

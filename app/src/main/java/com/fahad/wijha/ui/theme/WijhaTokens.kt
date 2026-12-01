@@ -6,6 +6,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.fahad.wijha.core.design.Palette
+import com.fahad.wijha.core.design.WijhaPalettes
+import com.fahad.wijha.core.design.categoryColorFor
 import com.fahad.wijha.core.design.WijhaSpacing
 
 /** Compose colours for one palette. This is the only place raw palette values become colours. */
@@ -48,6 +50,12 @@ data class WijhaDimens(
     val l: Dp = WijhaSpacing.L.dp,
     val xl: Dp = WijhaSpacing.XL.dp,
 )
+
+/** Category tag colour for a saved type, resolved against the active palette. */
+fun categoryColorForTheme(type: String, isDark: Boolean): Color {
+    val palette = if (isDark) WijhaPalettes.Dark else WijhaPalettes.Light
+    return Color(categoryColorFor(type, palette))
+}
 
 val LocalWijhaColors = staticCompositionLocalOf { com.fahad.wijha.core.design.WijhaPalettes.Light.toWijhaColors() }
 
