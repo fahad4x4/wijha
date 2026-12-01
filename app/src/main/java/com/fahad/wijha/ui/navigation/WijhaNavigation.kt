@@ -3,15 +3,23 @@ package com.fahad.wijha.ui.navigation
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.fahad.wijha.ui.arrow.ArrowRoute
+import com.fahad.wijha.ui.locations.LocationDetailsRoute
 import com.fahad.wijha.ui.locations.LocationsRoute
+
+const val LOCATION_ID_ARGUMENT = "locationId"
 
 object WijhaDestinations {
     const val ARROW = "arrow"
     const val LOCATIONS = "locations"
+    const val LOCATION_DETAILS = "location/{$LOCATION_ID_ARGUMENT}"
+
+    fun locationDetails(locationId: Long): String = "location/$locationId"
 }
 
 @Composable
@@ -30,7 +38,20 @@ fun WijhaNavHost(
             )
         }
         composable(WijhaDestinations.LOCATIONS) {
-            LocationsRoute()
+            LocationsRoute(
+                onLocationClick = { locationId ->
+                    navController.navigate(WijhaDestinations.locationDetails(locationId))
+                },
+            )
+        }
+        composable(
+            route = WijhaDestinations.LOCATION_DETAILS,
+            arguments = listOf(navArgument(LOCATION_ID_ARGUMENT) { type = NavType.LongType }),
+        ) {
+            LocationDetailsRoute(
+                onOpenArrow = { navController.popBackStack(WijhaDestinations.ARROW, inclusive = false) },
+                onBack = { navController.popBackStack() },
+            )
         }
     }
 }

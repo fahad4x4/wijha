@@ -37,6 +37,10 @@
     <string name="locations_import_error_without_field">Row %1$d • %2$s</string>
     <string name="locations_coordinates">%1$s, %2$s</string>
 
+    <string name="location_details_route_here">Route here</string>
+    <string name="location_details_delete">Delete</string>
+    <string name="location_details_missing">Location not found</string>
+
     <string name="field_name">name</string>
     <string name="field_type">type</string>
     <string name="field_latitude">latitude</string>

@@ -1,5 +1,6 @@
 package com.fahad.wijha.ui.locations
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +35,7 @@ fun LocationsScreen(
     state: LocationsUiState,
     onImportClick: () -> Unit,
     onExportClick: () -> Unit,
+    onLocationClick: (SavedLocation) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -85,7 +87,10 @@ fun LocationsScreen(
                         )
                     }
                     items(items = group.locations, key = { location -> location.id ?: location.hashCode() }) { location ->
-                        LocationRow(location = location)
+                        LocationRow(
+                            location = location,
+                            onClick = { onLocationClick(location) },
+                        )
                         HorizontalDivider()
                     }
                 }
@@ -95,8 +100,13 @@ fun LocationsScreen(
 }
 
 @Composable
-private fun LocationRow(location: SavedLocation) {
-    Column(modifier = Modifier.padding(vertical = 12.dp)) {
+private fun LocationRow(location: SavedLocation, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+    ) {
         Text(text = location.name, style = MaterialTheme.typography.bodyLarge)
         Text(
             text = "${location.type} • " + stringResource(
@@ -202,6 +212,7 @@ private fun LocationsScreenPreview() {
             ),
             onImportClick = {},
             onExportClick = {},
+            onLocationClick = {},
         )
     }
 }

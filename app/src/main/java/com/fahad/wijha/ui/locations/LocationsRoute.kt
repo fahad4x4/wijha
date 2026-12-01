@@ -13,6 +13,7 @@ const val EXPORT_FILE_NAME = "wijha_locations.json"
 
 @Composable
 fun LocationsRoute(
+    onLocationClick: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: LocationsViewModel = hiltViewModel(),
 ) {
@@ -30,6 +31,7 @@ fun LocationsRoute(
         state = state,
         onImportClick = { importLauncher.launch(arrayOf(JSON_MIME_TYPE)) },
         onExportClick = { exportLauncher.launch(EXPORT_FILE_NAME) },
+        onLocationClick = { location -> location.id?.let(onLocationClick) },
         modifier = modifier,
     )
 }

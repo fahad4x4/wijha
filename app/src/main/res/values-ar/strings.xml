@@ -37,6 +37,10 @@
     <string name="locations_import_error_without_field">الصف %1$d • %2$s</string>
     <string name="locations_coordinates">%1$s، %2$s</string>
 
+    <string name="location_details_route_here">توجيه إلى هنا</string>
+    <string name="location_details_delete">حذف</string>
+    <string name="location_details_missing">الموقع غير موجود</string>
+
     <string name="field_name">الاسم</string>
     <string name="field_type">النوع</string>
     <string name="field_latitude">خط العرض</string>
