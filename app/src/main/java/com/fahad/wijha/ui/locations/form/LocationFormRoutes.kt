@@ -1,5 +1,9 @@
 package com.fahad.wijha.ui.locations.form
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,5 +70,26 @@ fun EditLocationRoute(
         onLongitudeChange = viewModel::onLongitudeChange,
         onSave = viewModel::save,
         modifier = modifier,
+        actions = {
+            if (state.isEditing) {
+                TextButton(
+                    onClick = viewModel::requestDelete,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = stringResource(R.string.location_details_delete),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+        },
     )
+
+    state.deleteCandidateName?.let { name ->
+        DeleteLocationDialog(
+            locationName = name,
+            onConfirm = viewModel::confirmDelete,
+            onDismiss = viewModel::cancelDelete,
+        )
+    }
 }

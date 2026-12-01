@@ -37,7 +37,9 @@ fun LocationDetailsRoute(
         state = state,
         onRouteHere = viewModel::routeToLocation,
         onEdit = onEdit,
-        onDelete = viewModel::deleteLocation,
+        onDelete = viewModel::requestDelete,
+        onConfirmDelete = viewModel::confirmDelete,
+        onCancelDelete = viewModel::cancelDelete,
         modifier = modifier,
     )
 }

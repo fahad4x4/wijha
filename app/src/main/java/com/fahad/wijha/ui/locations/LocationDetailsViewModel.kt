@@ -41,10 +41,19 @@ class LocationDetailsViewModel @Inject constructor(
         _uiState.update { it.copy(exit = DetailsExit.TO_ARROW) }
     }
 
-    fun deleteLocation() {
+    fun requestDelete() {
+        val name = _uiState.value.location?.name ?: return
+        _uiState.update { it.copy(deleteCandidateName = name) }
+    }
+
+    fun cancelDelete() {
+        _uiState.update { it.copy(deleteCandidateName = null) }
+    }
+
+    fun confirmDelete() {
         viewModelScope.launch {
             locationRepository.deleteLocation(locationId)
-            _uiState.update { it.copy(exit = DetailsExit.BACK) }
+            _uiState.update { it.copy(deleteCandidateName = null, exit = DetailsExit.BACK) }
         }
     }
 

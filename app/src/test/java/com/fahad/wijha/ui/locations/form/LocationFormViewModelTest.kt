@@ -233,6 +233,59 @@ class LocationFormViewModelTest {
     }
 
     @Test
+    fun `delete asks for confirmation and changes nothing yet`() = runTest {
+        val viewModel = editViewModel(1L)
+
+        viewModel.state.test {
+            awaitState { it.loaded }
+            viewModel.requestDelete()
+
+            val state = awaitState { it.deleteCandidateName != null }
+            assertEquals("بير الرمالية", state.deleteCandidateName)
+            assertNull(state.exit)
+            assertEquals(2, repository.stored.value.size)
+        }
+    }
+
+    @Test
+    fun `cancelling the confirmation keeps the location`() = runTest {
+        val viewModel = editViewModel(1L)
+
+        viewModel.requestDelete()
+        viewModel.cancelDelete()
+
+        assertNull(viewModel.state.value.deleteCandidateName)
+        assertEquals(2, repository.stored.value.size)
+        assertNull(viewModel.state.value.exit)
+    }
+
+    @Test
+    fun `confirming the deletion removes the location`() = runTest {
+        val viewModel = editViewModel(1L)
+
+        viewModel.state.test {
+            awaitState { it.loaded }
+            viewModel.requestDelete()
+            viewModel.confirmDelete()
+
+            val state = awaitState { it.exit != null }
+            assertEquals(FormExit.DELETED, state.exit)
+            assertEquals("بير الرمالية", state.deletedName)
+            assertEquals(1, repository.stored.value.size)
+            assertEquals("خيمة الشمال", repository.stored.value.single().name)
+        }
+    }
+
+    @Test
+    fun `deleting is not offered for a new location`() = runTest {
+        val viewModel = addViewModel()
+
+        viewModel.requestDelete()
+
+        assertNull(viewModel.state.value.deleteCandidateName)
+    }
+
+    @Test
     fun `editing a missing location leaves the form empty`() = runTest {
         val viewModel = editViewModel(99L)
 

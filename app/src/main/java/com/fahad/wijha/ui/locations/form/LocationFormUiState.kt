@@ -22,6 +22,7 @@ data class LocationFormUiState(
     val isEditing: Boolean = false,
     val locationId: Long? = null,
     val exit: FormExit? = null,
+    val deleteCandidateName: String? = null,
     val deletedName: String? = null,
 ) {
     val hasText: Boolean

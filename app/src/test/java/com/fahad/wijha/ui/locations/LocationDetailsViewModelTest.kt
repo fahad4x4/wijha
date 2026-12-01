@@ -87,14 +87,41 @@ class LocationDetailsViewModelTest {
     }
 
     @Test
-    fun `deleting removes the location and asks to go back`() = runTest {
+    fun `delete asks for confirmation before removing anything`() = runTest {
         repository.locations.value = listOf(camp)
         val viewModel = viewModel()
 
-        viewModel.deleteLocation()
+        viewModel.requestDelete()
+
+        assertEquals("خيمة", viewModel.uiState.value.deleteCandidateName)
+        assertEquals(listOf(camp), repository.locations.value)
+        assertNull(viewModel.uiState.value.exit)
+    }
+
+    @Test
+    fun `cancelling the confirmation keeps the location`() = runTest {
+        repository.locations.value = listOf(camp)
+        val viewModel = viewModel()
+        viewModel.requestDelete()
+
+        viewModel.cancelDelete()
+
+        assertNull(viewModel.uiState.value.deleteCandidateName)
+        assertEquals(listOf(camp), repository.locations.value)
+        assertNull(viewModel.uiState.value.exit)
+    }
+
+    @Test
+    fun `confirming the deletion removes the location and asks to go back`() = runTest {
+        repository.locations.value = listOf(camp)
+        val viewModel = viewModel()
+        viewModel.requestDelete()
+
+        viewModel.confirmDelete()
 
         assertEquals(emptyList<SavedLocation>(), repository.locations.value)
         assertEquals(DetailsExit.BACK, viewModel.uiState.value.exit)
+        assertNull(viewModel.uiState.value.deleteCandidateName)
     }
 
     @Test

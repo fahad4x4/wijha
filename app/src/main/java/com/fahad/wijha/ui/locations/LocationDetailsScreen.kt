@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.fahad.wijha.R
+import com.fahad.wijha.ui.locations.form.DeleteLocationDialog
 import com.fahad.wijha.ui.format.leftToRight
 
 @Composable
@@ -26,6 +27,8 @@ fun LocationDetailsScreen(
     onRouteHere: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onConfirmDelete: () -> Unit,
+    onCancelDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val location = state.location
@@ -75,5 +78,13 @@ fun LocationDetailsScreen(
                 color = MaterialTheme.colorScheme.error,
             )
         }
+    }
+
+    state.deleteCandidateName?.let { name ->
+        DeleteLocationDialog(
+            locationName = name,
+            onConfirm = onConfirmDelete,
+            onDismiss = onCancelDelete,
+        )
     }
 }

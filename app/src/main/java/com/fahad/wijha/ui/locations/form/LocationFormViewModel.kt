@@ -51,6 +51,23 @@ abstract class LocationFormViewModel(
 
     fun consumeExit() = updateState { it.copy(exit = null) }
 
+    fun requestDelete() {
+        val current = _state.value
+        if (current.locationId == null || current.name.isBlank()) return
+        updateState { it.copy(deleteCandidateName = current.name) }
+    }
+
+    fun cancelDelete() = updateState { it.copy(deleteCandidateName = null) }
+
+    fun confirmDelete() {
+        val id = _state.value.locationId ?: return
+        val name = _state.value.name
+        viewModelScope.launch {
+            locationRepository.deleteLocation(id)
+            updateState { it.copy(deleteCandidateName = null, deletedName = name, exit = FormExit.DELETED) }
+        }
+    }
+
     fun save() {
         val current = _state.value
         val validation = validateLocationForm(
