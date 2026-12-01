@@ -15,6 +15,12 @@ const val MOVEMENT_HEADING_MIN_SPEED_MPS: Double = 3.0
 /** Relative angle in degrees below which the arrow is treated as pointing straight ahead. */
 const val ARROW_DEAD_ZONE_DEGREES: Double = 3.0
 
+/** Relative angle at or below which the instruction reads straight ahead. */
+const val INSTRUCTION_STRAIGHT_MAX_DEGREES: Double = 20.0
+
+/** Relative angle at or above which the instruction tells the user to turn around. */
+const val INSTRUCTION_TURN_AROUND_MIN_DEGREES: Double = 150.0
+
 /** Default number of samples the arrow smoothing averages over. */
 const val DEFAULT_ANGLE_WINDOW_SIZE: Int = 5
 
