@@ -82,4 +82,6 @@
     <string name="battery_status_exempt">Wijha is excluded from battery optimization.</string>
     <string name="battery_status_optimized">Wijha is still subject to battery optimization.</string>
     <string name="battery_open_settings">Open battery optimization settings</string>
+    <string name="about_description">Wijha points a permanent arrow at a saved place and shows the straight-line distance left to it. It works fully offline, with no maps and no routing services, so it keeps working where there is no signal.</string>
+    <string name="about_version">Version %1$s (build %2$s)</string>
 </resources>

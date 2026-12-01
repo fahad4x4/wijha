@@ -15,6 +15,7 @@ import androidx.navigation.navArgument
 import com.fahad.wijha.ui.arrow.ArrowRoute
 import com.fahad.wijha.ui.locations.LocationDetailsRoute
 import com.fahad.wijha.ui.locations.LocationsRoute
+import com.fahad.wijha.ui.settings.AboutScreen
 import com.fahad.wijha.ui.settings.BatteryScreen
 import com.fahad.wijha.ui.settings.LanguageScreen
 import com.fahad.wijha.ui.settings.PermissionsScreen
@@ -32,6 +33,7 @@ object WijhaDestinations {
     const val SETTINGS_THEME = "settings/theme"
     const val SETTINGS_PERMISSIONS = "settings/permissions"
     const val SETTINGS_BATTERY = "settings/battery"
+    const val SETTINGS_ABOUT = "settings/about"
 
     fun locationDetails(locationId: Long): String = "location/$locationId"
 }
@@ -76,7 +78,7 @@ fun WijhaNavHost(
                 onOpenImportExport = { navController.navigate(WijhaDestinations.LOCATIONS) },
                 onOpenPermissions = { navController.navigate(WijhaDestinations.SETTINGS_PERMISSIONS) },
                 onOpenBattery = { navController.navigate(WijhaDestinations.SETTINGS_BATTERY) },
-                onOpenAbout = {},
+                onOpenAbout = { navController.navigate(WijhaDestinations.SETTINGS_ABOUT) },
             )
         }
         composable(WijhaDestinations.SETTINGS_LANGUAGE) {
@@ -84,6 +86,9 @@ fun WijhaNavHost(
         }
         composable(WijhaDestinations.SETTINGS_THEME) {
             ThemeScreen()
+        }
+        composable(WijhaDestinations.SETTINGS_ABOUT) {
+            AboutScreen()
         }
         composable(WijhaDestinations.SETTINGS_BATTERY) {
             val context = LocalContext.current

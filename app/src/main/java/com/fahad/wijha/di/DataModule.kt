@@ -7,6 +7,8 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
 import com.fahad.wijha.data.document.DocumentStore
 import com.fahad.wijha.data.document.SafDocumentStore
+import com.fahad.wijha.data.appinfo.AppInfoReader
+import com.fahad.wijha.data.appinfo.PackageManagerAppInfoReader
 import com.fahad.wijha.data.battery.BatteryOptimizationReader
 import com.fahad.wijha.data.battery.PowerManagerBatteryOptimizationReader
 import com.fahad.wijha.data.local.LocationDao
@@ -62,6 +64,9 @@ abstract class DataModule {
     abstract fun bindBatteryOptimizationReader(
         implementation: PowerManagerBatteryOptimizationReader,
     ): BatteryOptimizationReader
+
+    @Binds
+    abstract fun bindAppInfoReader(implementation: PackageManagerAppInfoReader): AppInfoReader
 
     companion object {
         @Provides
