@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- شعار وجهة: سهم بوجهين، أزرق وذهبي -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF6B9ED4"
+        android:pathData="M24,4 L41,40 L24,31 Z" />
+    <path
+        android:fillColor="#FFD9AA63"
+        android:pathData="M24,4 L7,40 L24,31 Z" />
+</vector>

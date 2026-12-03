@@ -56,16 +56,28 @@ class ContrastTest {
     @Test
     fun `light secondary text keeps the approved measured ratio`() {
         assertEquals(
-            3.66,
+            4.68,
             contrastRatio(WijhaPalettes.Light.textSecondary, WijhaPalettes.Light.background),
             0.05,
         )
     }
 
     @Test
-    fun `accent text on background passes AA in both palettes`() {
-        assertTrue(meetsTextContrast(WijhaPalettes.Light.accent, WijhaPalettes.Light.background))
-        assertTrue(meetsTextContrast(WijhaPalettes.Dark.accent, WijhaPalettes.Dark.background))
+    fun `ink on the gold action passes AA in both palettes`() {
+        assertTrue(meetsTextContrast(WijhaPalettes.Light.onAccent, WijhaPalettes.Light.accent))
+        assertTrue(meetsTextContrast(WijhaPalettes.Dark.onAccent, WijhaPalettes.Dark.accent))
+    }
+
+    @Test
+    fun `danger text on background passes AA in both palettes`() {
+        assertTrue(meetsTextContrast(WijhaPalettes.Light.danger, WijhaPalettes.Light.background))
+        assertTrue(meetsTextContrast(WijhaPalettes.Dark.danger, WijhaPalettes.Dark.background))
+    }
+
+    @Test
+    fun `primary links read on the background in both palettes`() {
+        assertTrue(meetsTextContrast(WijhaPalettes.Light.primary, WijhaPalettes.Light.background))
+        assertTrue(meetsTextContrast(WijhaPalettes.Dark.primary, WijhaPalettes.Dark.background))
     }
 
     @Test

@@ -7,9 +7,9 @@ package com.fahad.wijha.core.design
  */
 object WijhaNeedleColors {
     const val BODY: Long = 0xFFD9DDE2
-    const val OUTLINE: Long = 0xFF111A26
-    const val RED_FACE: Long = 0xFFA33B2F
-    const val LIGHT_FACE: Long = 0xFFE5E8EB
+    const val OUTLINE: Long = 0xFF0F1926
+    const val SHADED_FACE: Long = 0xFF5C8CC6
+    const val LIT_FACE: Long = 0xFFCBE0F5
     const val PIVOT_FILL: Long = 0xFF26384A
     const val PIVOT_STROKE: Long = 0xFFF1EEE7
 }

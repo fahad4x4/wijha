@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وجهة — ملاحة ذكية .. في كل مكان</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            wijha: {
+              dark: '#0F1926',
+              card: '#182436',
+              cardHover: '#1F2E45',
+              border: '#25354D',
+              gold: '#D9AA63',
+              goldDark: '#B88942',
+              blue: '#6B9ED4',
+              blueDeep: '#4B7DB8',
+              lightBg: '#F4F4F6',
+              showcase: '#EDE3D9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #EDE3D9;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(217, 170, 99, 0.16) 0%, transparent 50%);
+      min-height: 100vh;
+    }
+
+    /* Hide scrollbar inside phone frame while allowing scroll */
+    .phone-scroll::-webkit-scrollbar {
+      width: 0px;
+      height: 0px;
+    }
+    .phone-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Realistic smartphone chassis */
+    .phone-chassis {
+      border-radius: 44px;
+      box-shadow:
+        0 28px 65px -15px rgba(15, 25, 38, 0.38),
+        0 0 0 3px #1E242B,
+        0 0 0 6px #3B434E,
+        inset 0 0 0 2px #090D14;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    /* Subtle pulse for radar rings */
+    @keyframes radarPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.045);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes floatArrow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .radar-ring-1 { animation: radarPulse 4s ease-in-out infinite; }
+    .radar-ring-2 { animation: radarPulse 4s ease-in-out 1.3s infinite; }
+    .sparkle-1 { animation: twinkle 3s ease-in-out infinite; }
+    .sparkle-2 { animation: twinkle 3.6s ease-in-out 0.8s infinite; }
+    .sparkle-3 { animation: twinkle 2.8s ease-in-out 1.5s infinite; }
+    .float-arrow { animation: floatArrow 3.5s ease-in-out infinite; }
+
+    /* Screen fade transition */
+    .screen-enter {
+      animation: screenFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes screenFadeIn {
+      from {
+        opacity: 0.35;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased selection:bg-amber-200 selection:text-slate-900 relative overflow-x-hidden pb-12">
+
+  <!-- Decorative bottom-left organic corner shapes matching the showcase poster -->
+  <div class="pointer-events-none fixed bottom-0 left-0 z-0 opacity-90 hidden sm:block">
+    <svg width="240" height="170" viewBox="0 0 240 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-20 20C55 32 105 90 125 180H-20V20Z" fill="#6B9ED4"/>
+      <path d="M45 118C105 112 165 135 205 180H35L45 118Z" fill="#D9AA63"/>
+      <path d="M-20 82C45 92 102 128 135 180H-20V82Z" fill="#0F1926"/>
+    </svg>
+  </div>
+
+  <!-- Top Showcase Brand Header -->
+  <header class="relative z-10 max-w-6xl mx-auto pt-7 pb-4 px-4 flex flex-col items-center text-center">
+    <div class="flex items-center justify-center gap-3.5 mb-1.5">
+      <!-- Brand Typography "وجهة" -->
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-[#0F1926] select-none">وجهة</h1>
+      <!-- Custom Two-Tone Geometric Compass Arrow Mark -->
+      <svg class="w-11 h-11 sm:w-12 sm:h-12 drop-shadow-sm" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Main Deep Navy Dart -->
+        <path d="M12 31L54 11L41 55L32 36L12 31Z" fill="#132235" stroke="#132235" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Warm Gold Lower Wing Accent -->
+        <path d="M18 37L34 40L39 55L18 37Z" fill="#D9AA63"/>
+      </svg>
+    </div>
+
+    <!-- Subtitle with flanking lines -->
+    <div class="flex items-center justify-center gap-3 w-full max-w-md mt-1">
+      <span class="h-[1px] flex-1 bg-[#0F1926]/25"></span>
+      <p class="text-sm sm:text-base font-bold text-[#1E293B] whitespace-nowrap">ملاحة ذكية .. في كل مكان</p>
+      <span class="h-[1px] flex-1 bg-[#0F1926]/25"></span>
+    </div>
+
+    <!-- Interactive Prototype Controls & Screen Switcher Bar -->
+    <div class="mt-5 flex flex-wrap items-center justify-center gap-2 bg-white/75 backdrop-blur-md p-2 rounded-2xl shadow-sm border border-[#0F1926]/10 max-w-full">
+      <div class="flex flex-wrap items-center justify-center gap-1.5" id="screenSwitcherTabs">
+        <button onclick="switchToScreen('active-nav')" data-tab="active-nav" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          ١. الملاحة النشطة
+        </button>
+        <button onclick="switchToScreen('home')" data-tab="home" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          ٢. الرئيسية
+        </button>
+        <button onclick="switchToScreen('locations')" data-tab="locations" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          ٣. مواقعي
+        </button>
+        <button onclick="switchToScreen('details')" data-tab="details" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          ٤. تفاصيل الموقع
+        </button>
+        <button onclick="switchToScreen('settings')" data-tab="settings" class="nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+          ٥. الإعدادات
+        </button>
+      </div>
+
+      <div class="h-5 w-[1px] bg-slate-300 hidden md:block mx-1"></div>
+
+      <!-- View Mode Toggle: Single Interactive Phone vs All 5 Screens Showcase -->
+      <button id="toggleShowcaseBtn" onclick="toggleShowcaseMode()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0F1926] text-[#D9AA63] hover:bg-[#19283C] transition-all flex items-center gap-1.5 shadow-sm cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="4" height="16" rx="1"/>
+          <rect x="10" y="4" width="4" height="16" rx="1"/>
+          <rect x="17" y="4" width="4" height="16" rx="1"/>
+        </svg>
+        <span id="toggleShowcaseText">عرض جميع الشاشات (5)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace Area -->
+  <main class="relative z-10 max-w-[1440px] mx-auto px-4 pt-3 pb-8">
+
+    <!-- SINGLE INTERACTIVE PHONE SIMULATOR VIEW -->
+    <div id="singlePhoneContainer" class="flex flex-col lg:flex-row items-center justify-center gap-8">
+
+      <!-- Left Helper Panel (Desktop Interactive Simulator Controls) -->
+      <div class="hidden xl:flex flex-col gap-4 w-72 bg-white/80 backdrop-blur-md p-5 rounded-3xl border border-[#0F1926]/10 shadow-sm">
+        <div class="flex items-center gap-2 text-[#0F1926]">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <h2 class="font-extrabold text-base">محاكي المستشعرات الحية</h2>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          جرّب تدوير البوصلة أو محاكاة الاقتراب من الوجهة لمشاهدة استجابة شاشة الملاحة النشطة مباشرة داخل الهاتف.
+        </p>
+
+        <!-- Compass Heading Slider -->
+        <div class="bg-[#F4F4F6] p-3.5 rounded-2xl">
+          <div class="flex justify-between items-center mb-1.5">
+            <label for="headingSlider" class="text-xs font-bold text-slate-700">اتجاه البوصلة</label>
+            <span id="headingDegreeLabel" class="text-xs font-extrabold text-[#B88942]" dir="ltr">0° N</span>
+          </div>
+          <input id="headingSlider" type="range" min="-180" max="180" value="0" oninput="updateCompassHeading(this.value)"
+            class="w-full accent-[#D9AA63] cursor-pointer h-1.5 bg-slate-300 rounded-lg" />
+          <div class="flex justify-between text-[10px] text-slate-500 mt-1 font-semibold">
+            <span>يسار</span>
+            <span>مباشر</span>
+            <span>يمين</span>
+          </div>
+        </div>
+
+        <!-- Distance Simulation -->
+        <div class="bg-[#F4F4F6] p-3.5 rounded-2xl">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-bold text-slate-700">محاكاة المسافة</span>
+            <span id="simDistanceBadge" class="text-xs font-extrabold text-[#0F1926]">181.6 كم</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="simulateStepCloser()" class="py-2 px-2.5 bg-[#0F1926] text-white rounded-xl text-xs font-bold hover:bg-[#1C2D42] transition cursor-pointer">
+              اقترب 15 كم
+            </button>
+            <button onclick="resetNavigationSim()" class="py-2 px-2.5 bg-white text-slate-700 border border-slate-200 rounded-xl text-xs font-bold hover:bg-slate-50 transition cursor-pointer">
+              إعادة ضبط
+            </button>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-slate-500 bg-amber-50/90 border border-amber-200/70 p-3 rounded-2xl leading-relaxed">
+          💡 <strong>تلميح:</strong> يمكنك النقر على أي زر أو بطاقة داخل شاشة الهاتف للتنقل الكامل، حفظ مواقع جديدة، أو نسخ الإحداثيات.
+        </div>
+      </div>
+
+      <!-- CENTER INTERACTIVE PHONE FRAME -->
+      <div class="flex flex-col items-center">
+        <div id="mainPhoneChassis" class="phone-chassis w-[356px] sm:w-[372px] h-[752px] bg-[#0F1926] flex flex-col select-none">
+          <!-- Dynamic Screen Content Injected Here -->
+          <div id="phoneViewport" class="w-full h-full flex flex-col relative overflow-hidden"></div>
+        </div>
+
+        <!-- Mobile-friendly quick sensor bar below phone on smaller viewports -->
+        <div class="xl:hidden mt-4 flex flex-wrap items-center justify-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-[#0F1926]/10 shadow-sm max-w-[372px] w-full">
+          <span class="text-xs font-bold text-slate-700">تدوير البوصلة:</span>
+          <input type="range" min="-180" max="180" value="0" oninput="updateCompassHeading(this.value)" class="w-28 accent-[#D9AA63] cursor-pointer" />
+          <button onclick="simulateStepCloser()" class="px-2.5 py-1 bg-[#0F1926] text-[#D9AA63] rounded-lg text-xs font-bold cursor-pointer">اقترب</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ALL 5 SCREENS SIDE-BY-SIDE SHOWCASE GRID (Hidden by default, toggled via button) -->
+    <div id="allScreensShowcase" class="hidden">
+      <div class="text-center mb-4">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 text-xs font-bold text-[#0F1926] shadow-sm border border-[#0F1926]/10">
+          انقر على أي شاشة من الشاشات الخمس للتفاعل معها بوضع ملء الهاتف
+        </span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center items-start">
+        <!-- 5 Mini-Phones rendered dynamically -->
+        <div onclick="selectFromShowcase('active-nav')" class="group cursor-pointer flex flex-col items-center">
+          <div class="phone-chassis w-[275px] h-[585px] bg-[#0F1926] transform group-hover:-translate-y-2 transition-all duration-300 pointer-events-none">
+            <div id="showcase-slot-1" class="w-full h-full origin-top-right" style="width: 365px; height: 775px; transform: scale(0.753);"></div>
+          </div>
+          <span class="mt-3 text-xs font-extrabold text-[#0F1926] bg-white/80 px-3 py-1 rounded-full shadow-sm">١. الملاحة النشطة</span>
+        </div>
+
+        <div onclick="selectFromShowcase('home')" class="group cursor-pointer flex flex-col items-center">
+          <div class="phone-chassis w-[275px] h-[585px] bg-[#0F1926] transform group-hover:-translate-y-2 transition-all duration-300 pointer-events-none">
+            <div id="showcase-slot-2" class="w-full h-full origin-top-right" style="width: 365px; height: 775px; transform: scale(0.753);"></div>
+          </div>
+          <span class="mt-3 text-xs font-extrabold text-[#0F1926] bg-white/80 px-3 py-1 rounded-full shadow-sm">٢. الرئيسية (إلى أين نتجه؟)</span>
+        </div>
+
+        <div onclick="selectFromShowcase('locations')" class="group cursor-pointer flex flex-col items-center">
+          <div class="phone-chassis w-[275px] h-[585px] bg-[#0F1926] transform group-hover:-translate-y-2 transition-all duration-300 pointer-events-none">
+            <div id="showcase-slot-3" class="w-full h-full origin-top-right" style="width: 365px; height: 775px; transform: scale(0.753);"></div>
+          </div>
+          <span class="mt-3 text-xs font-extrabold text-[#0F1926] bg-white/80 px-3 py-1 rounded-full shadow-sm">٣. مواقعي</span>
+        </div>
+
+        <div onclick="selectFromShowcase('details')" class="group cursor-pointer flex flex-col items-center">
+          <div class="phone-chassis w-[275px] h-[585px] bg-[#F4F4F6] transform group-hover:-translate-y-2 transition-all duration-300 pointer-events-none">
+            <div id="showcase-slot-4" class="w-full h-full origin-top-right" style="width: 365px; height: 775px; transform: scale(0.753);"></div>
+          </div>
+          <span class="mt-3 text-xs font-extrabold text-[#0F1926] bg-white/80 px-3 py-1 rounded-full shadow-sm">٤. تفاصيل الموقع</span>
+        </div>
+
+        <div onclick="selectFromShowcase('settings')" class="group cursor-pointer flex flex-col items-center">
+          <div class="phone-chassis w-[275px] h-[585px] bg-[#F4F4F6] transform group-hover:-translate-y-2 transition-all duration-300 pointer-events-none">
+            <div id="showcase-slot-5" class="w-full h-full origin-top-right" style="width: 365px; height: 775px; transform: scale(0.753);"></div>
+          </div>
+          <span class="mt-3 text-xs font-extrabold text-[#0F1926] bg-white/80 px-3 py-1 rounded-full shadow-sm">٥. الإعدادات</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Feature Highlights Footer matching the Showcase Banner -->
+  <footer class="relative z-10 max-w-5xl mx-auto px-4 pt-2">
+    <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs sm:text-sm font-bold text-[#0F1926]">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0F1926]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l4 6-10 12L2 9l4-6z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2 9h20M12 21L8 9l4-6 4 6-4 12z"/>
+        </svg>
+        <span>تصميم عصري أنيق</span>
+      </div>
+
+      <span class="hidden sm:inline text-[#0F1926]/30">|</span>
+
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0F1926]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/>
+        </svg>
+        <span>يعمل بدون إنترنت</span>
+      </div>
+
+      <span class="hidden sm:inline text-[#0F1926]/30">|</span>
+
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0F1926]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 11l19-9-9 19-2-8-8-2z"/>
+        </svg>
+        <span>ملاحة دقيقة</span>
+      </div>
+
+      <span class="hidden sm:inline text-[#0F1926]/30">|</span>
+
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#0F1926]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+        </svg>
+        <span>إدارة متقدمة للمواقع</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden textarea for safe clipboard fallback -->
+  <textarea id="clipboardHelper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // =========================================================================
+    // 1. APPLICATION STATE & RICH ARABIC LANDSCAPE ILLUSTRATIONS
+    // =========================================================================
+
+    // Crisp custom SVG desert landscapes so images never fail offline and look authentic
+    const LANDSCAPE_ART = {
+      canyon: `
+        <svg viewBox="0 0 400 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyCanyon" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4A80BC"/>
+              <stop offset="55%" stop-color="#8BB5DF"/>
+              <stop offset="100%" stop-color="#DFC9B0"/>
+            </linearGradient>
+            <linearGradient id="rockMain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C88B59"/>
+              <stop offset="50%" stop-color="#A5663B"/>
+              <stop offset="100%" stop-color="#764324"/>
+            </linearGradient>
+            <linearGradient id="sandFloor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DFB88C"/>
+              <stop offset="100%" stop-color="#C49563"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="url(#skyCanyon)"/>
+          <!-- Soft desert clouds -->
+          <ellipse cx="95" cy="52" rx="48" ry="11" fill="#FFFFFF" opacity="0.35"/>
+          <ellipse cx="315" cy="40" rx="58" ry="12" fill="#FFFFFF" opacity="0.3"/>
+          <!-- Distant mesa -->
+          <path d="M15 162 L48 126 L92 124 L118 162 Z" fill="#B88763" opacity="0.7"/>
+          <path d="M295 162 L322 128 L372 130 L395 162 Z" fill="#B3805B" opacity="0.75"/>
+          <!-- Iconic Shuaib Baqar / AlUla Sandstone Butte -->
+          <path d="M98 165 L122 118 L145 112 L162 66 L186 52 L228 54 L244 76 L262 114 L296 135 L312 165 Z" fill="url(#rockMain)"/>
+          <!-- Rock crevices & shadow ridges -->
+          <path d="M186 52 L192 115 L178 165 L212 165 L218 104 L228 54 Z" fill="#6E3D1E" opacity="0.45"/>
+          <path d="M145 112 L156 165 L172 165 L164 115 Z" fill="#5D3217" opacity="0.35"/>
+          <path d="M244 76 L248 165 L268 165 L262 114 Z" fill="#5D3217" opacity="0.38"/>
+          <!-- Desert Floor -->
+          <rect y="160" width="400" height="80" fill="url(#sandFloor)"/>
+          <path d="M0 175 Q120 164 240 178 T400 172 L400 240 L0 240 Z" fill="#CE9F6E" opacity="0.65"/>
+          <!-- Desert Scrubs / Bushes -->
+          <g fill="#4E6138">
+            <ellipse cx="62" cy="186" rx="18" ry="8"/>
+            <ellipse cx="142" cy="196" rx="24" ry="9"/>
+            <ellipse cx="275" cy="184" rx="20" ry="7"/>
+            <ellipse cx="338" cy="202" rx="26" ry="10"/>
+            <ellipse cx="95" cy="212" rx="15" ry="6" fill="#3D4E2B"/>
+          </g>
+        </svg>
+      `,
+      acacia: `
+        <svg viewBox="0 0 400 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyAcacia" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3E76B5"/>
+              <stop offset="65%" stop-color="#8FB7DF"/>
+              <stop offset="100%" stop-color="#E6D5BE"/>
+            </linearGradient>
+            <linearGradient id="plainGround" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D7B284"/>
+              <stop offset="100%" stop-color="#B98B56"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="url(#skyAcacia)"/>
+          <!-- Horizon hills -->
+          <path d="M0 156 Q95 142 195 154 T400 148 L400 170 L0 170 Z" fill="#C49D74" opacity="0.6"/>
+          <rect y="156" width="400" height="84" fill="url(#plainGround)"/>
+          <!-- Shadow under Acacia tree -->
+          <ellipse cx="205" cy="192" rx="78" ry="11" fill="#7D5831" opacity="0.45"/>
+          <!-- Acacia Trunk & Branches -->
+          <path d="M198 190 L201 142 L172 118 M201 148 L234 118 M201 155 L204 116" stroke="#4B3423" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Umbrella Acacia Canopy -->
+          <path d="M115 118 Q135 88 205 88 Q275 88 295 118 Q255 126 205 124 Q155 126 115 118 Z" fill="#3D562C"/>
+          <path d="M130 112 Q165 92 205 92 Q248 92 280 112 Q240 117 205 116 Q165 117 130 112 Z" fill="#52703B"/>
+          <!-- Wild grass tufts -->
+          <ellipse cx="75" cy="204" rx="16" ry="5" fill="#6D7A43"/>
+          <ellipse cx="322" cy="198" rx="19" ry="6" fill="#6D7A43"/>
+        </svg>
+      `,
+      dunes: `
+        <svg viewBox="0 0 400 240" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyDunes" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3A71B0"/>
+              <stop offset="60%" stop-color="#87B1DC"/>
+              <stop offset="100%" stop-color="#E7CFAF"/>
+            </linearGradient>
+            <linearGradient id="duneLight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ECC38E"/>
+              <stop offset="100%" stop-color="#D49A5A"/>
+            </linearGradient>
+            <linearGradient id="duneShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B87B40"/>
+              <stop offset="100%" stop-color="#965E2B"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="url(#skyDunes)"/>
+          <!-- Far dunes -->
+          <path d="M0 148 Q95 118 190 145 T400 132 L400 240 L0 240 Z" fill="#DFB077"/>
+          <!-- Mid-ground sweeping dune ridge -->
+          <path d="M-20 175 Q115 115 245 168 Q325 196 420 155 L420 240 L-20 240 Z" fill="url(#duneLight)"/>
+          <!-- Shaded dune slope -->
+          <path d="M138 142 Q205 162 245 168 L220 240 L85 240 Z" fill="url(#duneShade)" opacity="0.55"/>
+          <!-- Foreground dune crest -->
+          <path d="M0 198 Q145 162 290 205 T400 192 L400 240 L0 240 Z" fill="#C78A4B"/>
+        </svg>
+      `
+    };
+
+    const appState = {
+      currentScreen: 'active-nav', // 'active-nav' | 'home' | 'locations' | 'details' | 'settings'
+      isShowcaseMode: false,
+      searchQuery: '',
+      selectedCategory: 'الكل',
+      selectedLocationId: 'loc-1',
+      activeNavLocationId: 'loc-1',
+      compassHeading: 0,
+      distanceKm: 181.6,
+      turnInstruction: 'انعطف يميناً',
+      themeSetting: 'متوافق مع النظام',
+      backgroundRun: true,
+      modalType: null, // null | 'add' | 'edit' | 'delete-confirm' | 'info'
+      modalInfoTitle: '',
+      modalInfoBody: '',
+      toastMessage: '',
+      locations: [
+        {
+          id: 'loc-1',
+          name: 'شعيب بقر',
+          category: 'تخييم',
+          coords: '26.7302971, 45.016626',
+          distance: 181.6,
+          art: 'canyon'
+        },
+        {
+          id: 'loc-2',
+          name: 'مكاني السري',
+          category: 'مزرعة',
+          coords: '25.4189204, 46.128491',
+          distance: 94.2,
+          art: 'acacia'
+        },
+        {
+          id: 'loc-3',
+          name: 'مزرعة الرملية',
+          category: 'مزرعة',
+          coords: '24.8910452, 46.842119',
+          distance: 52.8,
+          art: 'dunes'
+        }
+      ]
+    };
+
+    let toastTimeout = null;
+
+    function triggerToast(msg) {
+      appState.toastMessage = msg;
+      renderAll();
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        appState.toastMessage = '';
+        renderAll();
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 2. NAVIGATION & INTERACTION ACTIONS
+    // =========================================================================
+
+    function switchToScreen(screenName) {
+      appState.currentScreen = screenName;
+      appState.modalType = null;
+      if (appState.isShowcaseMode) {
+        appState.isShowcaseMode = false;
+        document.getElementById('singlePhoneContainer').classList.remove('hidden');
+        document.getElementById('allScreensShowcase').classList.add('hidden');
+        document.getElementById('toggleShowcaseText').textContent = 'عرض جميع الشاشات (5)';
+      }
+      renderAll();
+    }
+
+    function selectFromShowcase(screenName) {
+      switchToScreen(screenName);
+    }
+
+    function toggleShowcaseMode() {
+      appState.isShowcaseMode = !appState.isShowcaseMode;
+      const singleEl = document.getElementById('singlePhoneContainer');
+      const showcaseEl = document.getElementById('allScreensShowcase');
+      const btnText = document.getElementById('toggleShowcaseText');
+
+      if (appState.isShowcaseMode) {
+        singleEl.classList.add('hidden');
+        showcaseEl.classList.remove('hidden');
+        btnText.textContent = 'العودة للهاتف التفاعلي';
+        renderShowcaseSlots();
+      } else {
+        singleEl.classList.remove('hidden');
+        showcaseEl.classList.add('hidden');
+        btnText.textContent = 'عرض جميع الشاشات (5)';
+      }
+      updateTopTabsUI();
+    }
+
+    function openLocationDetails(locationId) {
+      appState.selectedLocationId = locationId;
+      switchToScreen('details');
+    }
+
+    function startNavigationTo(locationId) {
+      const loc = appState.locations.find(l => l.id === locationId) || appState.locations[0];
+      appState.activeNavLocationId = loc.id;
+      appState.distanceKm = loc.distance || 64.5;
+      appState.compassHeading = 0;
+      appState.turnInstruction = 'اتجه مباشرة للأمام';
+      const slider = document.getElementById('headingSlider');
+      if (slider) slider.value = 0;
+      updateSimLabels();
+      switchToScreen('active-nav');
+      triggerToast(`بدء التوجيه إلى ${loc.name}`);
+    }
+
+    function setCategoryFilter(category) {
+      appState.selectedCategory = category;
+      renderAll();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderAll();
+      // Preserve focus & cursor on search input
+      const input = document.getElementById('locationSearchInput');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function copyCoordinates(coordsText) {
+      const helper = document.getElementById('clipboardHelper');
+      helper.value = coordsText;
+      helper.select();
+      try {
+        document.execCommand('copy');
+        triggerToast('تم نسخ الإحداثيات إلى الحافظة');
+      } catch (e) {
+        triggerToast('تم نسخ الإحداثيات');
+      }
+    }
+
+    function updateCompassHeading(degVal) {
+      const deg = parseInt(degVal, 10) || 0;
+      appState.compassHeading = deg;
+
+      if (deg > 25) {
+        appState.turnInstruction = 'انعطف يميناً';
+      } else if (deg < -25) {
+        appState.turnInstruction = 'انعطف يساراً';
+      } else {
+        appState.turnInstruction = 'استمر للأمام مباشرة';
+      }
+
+      updateSimLabels();
+
+      // Update arrow rotation smoothly without full DOM re-render if on active-nav
+      const arrowEl = document.getElementById('compassArrowGraphic');
+      const turnTextEl = document.getElementById('turnInstructionText');
+      const turnIconEl = document.getElementById('turnInstructionIcon');
+      if (arrowEl) {
+        arrowEl.style.transform = `rotate(${deg}deg)`;
+      }
+      if (turnTextEl) {
+        turnTextEl.textContent = appState.turnInstruction;
+      }
+      if (turnIconEl) {
+        turnIconEl.innerHTML = getTurnArrowSvg(deg);
+      }
+    }
+
+    function simulateStepCloser() {
+      if (appState.currentScreen !== 'active-nav') {
+        switchToScreen('active-nav');
+      }
+      if (appState.distanceKm > 15.5) {
+        appState.distanceKm = +(appState.distanceKm - 15.0).toFixed(1);
+      } else if (appState.distanceKm > 1.2) {
+        appState.distanceKm = +(appState.distanceKm / 2).toFixed(1);
+      } else {
+        appState.distanceKm = 0.0;
+        triggerToast('لقد وصلت إلى وجهتك بسلام!');
+      }
+      updateSimLabels();
+      renderAll();
+    }
+
+    function resetNavigationSim() {
+      const activeLoc = appState.locations.find(l => l.id === appState.activeNavLocationId) || appState.locations[0];
+      appState.distanceKm = activeLoc.distance || 181.6;
+      appState.compassHeading = 0;
+      appState.turnInstruction = 'انعطف يميناً';
+      const slider = document.getElementById('headingSlider');
+      if (slider) slider.value = 0;
+      updateSimLabels();
+      renderAll();
+    }
+
+    function updateSimLabels() {
+      const degLabel = document.getElementById('headingDegreeLabel');
+      const distBadge = document.getElementById('simDistanceBadge');
+      if (degLabel) {
+        const absDeg = Math.abs(appState.compassHeading);
+        const dir = appState.compassHeading > 5 ? 'E' : appState.compassHeading < -5 ? 'W' : 'N';
+        degLabel.textContent = `${absDeg}° ${dir}`;
+      }
+      if (distBadge) {
+        distBadge.textContent = `${appState.distanceKm} كم`;
+      }
+    }
+
+    // Modal handlers
+    function openAddModal(prefillCurrent = false) {
+      appState.modalType = 'add';
+      appState._prefillCurrent = prefillCurrent;
+      renderAll();
+    }
+
+    function openEditModal() {
+      appState.modalType = 'edit';
+      renderAll();
+    }
+
+    function openDeleteConfirmModal() {
+      appState.modalType = 'delete-confirm';
+      renderAll();
+    }
+
+    function openInfoModal(title, body) {
+      appState.modalType = 'info';
+      appState.modalInfoTitle = title;
+      appState.modalInfoBody = body;
+      renderAll();
+    }
+
+    function closeModal() {
+      appState.modalType = null;
+      renderAll();
+    }
+
+    function saveNewLocationForm(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('modalLocName');
+      const catInput = document.getElementById('modalLocCat');
+      const coordsInput = document.getElementById('modalLocCoords');
+
+      const name = (nameInput?.value || '').trim() || 'موقع جديد';
+      const category = catInput?.value || 'تخييم';
+      const coords = (coordsInput?.value || '').trim() || '26.4128901, 45.882104';
+      const artKeys = ['canyon', 'acacia', 'dunes'];
+      const chosenArt = category === 'تخييم' ? 'canyon' : artKeys[appState.locations.length % artKeys.length];
+
+      const newLoc = {
+        id: 'loc-' + Date.now(),
+        name,
+        category,
+        coords,
+        distance: +(Math.random() * 140 + 18).toFixed(1),
+        art: chosenArt
+      };
+
+      appState.locations.unshift(newLoc);
+      appState.selectedLocationId = newLoc.id;
+      appState.modalType = null;
+      appState.currentScreen = 'locations';
+      renderAll();
+      triggerToast(`تم حفظ "${name}" في مواقعي`);
+    }
+
+    function saveEditedLocationForm(event) {
+      event.preventDefault();
+      const loc = appState.locations.find(l => l.id === appState.selectedLocationId);
+      if (!loc) return;
+
+      const name = document.getElementById('editLocName').value.trim();
+      const category = document.getElementById('editLocCat').value;
+      const coords = document.getElementById('editLocCoords').value.trim();
+
+      if (name) loc.name = name;
+      loc.category = category;
+      if (coords) loc.coords = coords;
+
+      appState.modalType = null;
+      renderAll();
+      triggerToast('تم تحديث بيانات الموقع بنجاح');
+    }
+
+    function confirmDeleteSelectedLocation() {
+      if (appState.locations.length <= 1) {
+        appState.modalType = null;
+        renderAll();
+        triggerToast('يجب الإبقاء على موقع واحد على الأقل');
+        return;
+      }
+      const deleted = appState.locations.find(l => l.id === appState.selectedLocationId);
+      appState.locations = appState.locations.filter(l => l.id !== appState.selectedLocationId);
+      appState.selectedLocationId = appState.locations[0].id;
+      appState.activeNavLocationId = appState.locations[0].id;
+      appState.modalType = null;
+      appState.currentScreen = 'locations';
+      renderAll();
+      triggerToast(`تم حذف "${deleted ? deleted.name : 'الموقع'}"`);
+    }
+
+    function cycleThemeSetting() {
+      const options = ['متوافق مع النظام', 'الوضع الليلي الداكن', 'الوضع النهاري الفاتح'];
+      const idx = options.indexOf(appState.themeSetting);
+      appState.themeSetting = options[(idx + 1) % options.length];
+      renderAll();
+      triggerToast(`المظهر: ${appState.themeSetting}`);
+    }
+
+    function toggleBackgroundRun() {
+      appState.backgroundRun = !appState.backgroundRun;
+      renderAll();
+      triggerToast(appState.backgroundRun ? 'تم تفعيل التشغيل بالخلفية' : 'تم إيقاف التشغيل بالخلفية');
+    }
+
+    // =========================================================================
+    // 3. SHARED UI COMPONENTS (Status Bar, Header Logo, Bottom Navbar, Icons)
+    // =========================================================================
+
+    function renderStatusBar(isDark) {
+      const textColor = isDark ? 'text-white' : 'text-[#0F1926]';
+      return `
+        <div class="w-full px-6 pt-3 pb-1.5 flex items-center justify-between text-[12px] font-bold ${textColor} z-20 shrink-0" dir="ltr">
+          <span>9:41</span>
+          <!-- Camera Punch-Hole -->
+          <div class="w-3.5 h-3.5 rounded-full bg-black border border-slate-700/60 shadow-inner"></div>
+          <!-- Signal, Wifi, Battery -->
+          <div class="flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="2" y="16" width="3" height="5" rx="0.8"/>
+              <rect x="7" y="12" width="3" height="9" rx="0.8"/>
+              <rect x="12" y="8" width="3" height="13" rx="0.8"/>
+              <rect x="17" y="4" width="3" height="17" rx="0.8"/>
+            </svg>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/>
+            </svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="2" y="7" width="18" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <rect x="4.5" y="9.5" width="13" height="5" rx="1"/>
+              <rect x="21" y="10" width="1.8" height="4" rx="0.8"/>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMiniBrandLogo() {
+      return `
+        <div class="flex items-center gap-2">
+          <span class="text-white font-extrabold text-lg tracking-tight">وجهة</span>
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 31L54 11L41 55L32 36L12 31Z" fill="#6B9ED4" stroke="#6B9ED4" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M18 37L34 40L39 55L18 37Z" fill="#D9AA63"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderBottomNav(activeTab) {
+      // activeTab: 'nav' | 'locations' | 'more'
+      const navActive = activeTab === 'nav';
+      const locActive = activeTab === 'locations';
+      const moreActive = activeTab === 'more';
+
+      return `
+        <div class="w-full bg-[#0C1520]/95 border-t border-[#1E2D42] px-6 pt-2.5 pb-4 flex items-center justify-between shrink-0 z-20">
+          <!-- Tab 1: الملاحة (Right in RTL) -->
+          <button onclick="switchToScreen('active-nav')" class="flex flex-col items-center gap-1 transition cursor-pointer ${navActive ? 'text-[#D9AA63]' : 'text-slate-400 hover:text-slate-200'}">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${navActive ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 11l19-9-9 19-2-8-8-2z"/>
+            </svg>
+            <span class="text-[11px] font-bold">الملاحة</span>
+          </button>
+
+          <!-- Tab 2: مواقعي (Center) -->
+          <button onclick="switchToScreen('locations')" class="flex flex-col items-center gap-1 transition cursor-pointer ${locActive ? 'text-[#D9AA63]' : 'text-slate-400 hover:text-slate-200'}">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${locActive ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+            <span class="text-[11px] font-bold">مواقعي</span>
+          </button>
+
+          <!-- Tab 3: المزيد (Left in RTL) -->
+          <button onclick="switchToScreen('settings')" class="flex flex-col items-center gap-1 transition cursor-pointer ${moreActive ? 'text-[#D9AA63]' : 'text-slate-400 hover:text-slate-200'}">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="12" r="1.8"/>
+              <circle cx="12" cy="12" r="1.8"/>
+              <circle cx="19" cy="12" r="1.8"/>
+            </svg>
+            <span class="text-[11px] font-bold">المزيد</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function getCategoryIcon(category) {
+      if (category === 'تخييم') {
+        // Tent icon
+        return `
+          <svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L12 4 3 20zm9-7v7m0-7l-3.5 7m3.5-7l3.5 7"/>
+          </svg>
+        `;
+      }
+      // Leaf icon for مزرعة
+      return `
+        <svg class="w-3.5 h-3.5 inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      `;
+    }
+
+    function getTurnArrowSvg(deg) {
+      if (deg < -25) {
+        // Left turn
+        return `
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19v-6a4 4 0 00-4-4H5m0 0l4-4m-4 4l4 4"/>
+          </svg>
+        `;
+      } else if (deg >= -25 && deg <= 25 && appState.turnInstruction === 'استمر للأمام مباشرة') {
+        // Straight ahead
+        return `
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5"/>
+          </svg>
+        `;
+      }
+      // Default Right Turn matching Screen 1 design
+      return `
+        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a4 4 0 014-4h6m0 0l-4-4m4 4l-4 4"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. SCREEN RENDERERS (ALL 5 SCREENS)
+    // =========================================================================
+
+    // SCREEN 1: Active Navigation (الملاحة النشطة - شعيب بقر)
+    function renderScreenActiveNav() {
+      const activeLoc = appState.locations.find(l => l.id === appState.activeNavLocationId) || appState.locations[0];
+      // Generate 36 compass tick marks
+      let ticksSvg = '';
+      for (let i = 0; i < 36; i++) {
+        const angle = i * 10;
+        const isMajor = i % 3 === 0;
+        const y1 = isMajor ? 14 : 17;
+        const y2 = 23;
+        const stroke = i === 0 ? '#D9AA63' : isMajor ? '#64748B' : '#334155';
+        const width = isMajor ? '1.8' : '1.1';
+        ticksSvg += `<line x1="100" y1="${y1}" x2="100" y2="${y2}" stroke="${stroke}" stroke-width="${width}" transform="rotate(${angle} 100 100)" />`;
+      }
+
+      return `
+        <div class="w-full h-full bg-[#0F1926] text-white flex flex-col justify-between screen-enter">
+          ${renderStatusBar(true)}
+
+          <!-- Top Header: Logo on right, Settings icon on left -->
+          <div class="px-5 pt-2 pb-1 flex items-center justify-between">
+            ${renderMiniBrandLogo()}
+            <button onclick="switchToScreen('settings')" title="الإعدادات" class="w-9 h-9 rounded-full bg-[#182436] hover:bg-[#22324A] flex items-center justify-center text-slate-300 transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Main Content -->
+          <div class="flex-1 px-5 flex flex-col items-center justify-between py-2">
+            <!-- Destination Pill -->
+            <button onclick="switchToScreen('locations')" class="w-full py-2.5 px-4 rounded-full bg-[#182436] border border-[#24344D] hover:border-[#D9AA63]/50 flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
+              <svg class="w-4 h-4 text-[#6B9ED4]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2"/>
+              </svg>
+              <span class="text-sm font-bold text-slate-100">${activeLoc.name}</span>
+            </button>
+
+            <!-- Distance & GPS Accuracy -->
+            <div class="text-center my-1">
+              <div class="flex items-baseline justify-center gap-1.5">
+                <span class="text-[42px] leading-none font-black tracking-tight text-white" dir="ltr">${appState.distanceKm}</span>
+                <span class="text-xl font-extrabold text-slate-200">كم</span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-slate-400 font-semibold">
+                <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="7"/>
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                </svg>
+                <span>دقة الموقع ٣ م</span>
+              </div>
+            </div>
+
+            <!-- Interactive Compass Dial -->
+            <div class="relative w-52 h-52 flex items-center justify-center my-1">
+              <!-- Outer Radial Glow -->
+              <div class="absolute inset-2 rounded-full bg-[#6B9ED4]/5 blur-md"></div>
+              <svg class="w-full h-full" viewBox="0 0 200 200">
+                <!-- Outer subtle circle -->
+                <circle cx="100" cy="100" r="90" fill="#131F30" stroke="#24344C" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="74" fill="none" stroke="#1C2B42" stroke-width="1"/>
+                <!-- Tick marks -->
+                ${ticksSvg}
+                <!-- Top Gold Triangle Indicator -->
+                <polygon points="100,4 94,14 106,14" fill="#D9AA63"/>
+              </svg>
+
+              <!-- 3D Two-Tone Blue Directional Arrow -->
+              <div id="compassArrowGraphic" style="transform: rotate(${appState.compassHeading}deg);" class="absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-out">
+                <svg class="w-24 h-24 drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]" viewBox="0 0 100 100" fill="none">
+                  <!-- Left lighter facet -->
+                  <polygon points="50,14 22,82 50,68" fill="#7FB2E8"/>
+                  <!-- Right deeper facet -->
+                  <polygon points="50,14 78,82 50,68" fill="#4B7EB8"/>
+                  <!-- Subtle inner bevel highlight -->
+                  <polygon points="50,14 38,74 50,68" fill="#9AC4F0" opacity="0.55"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Turn Instruction Pill -->
+            <div class="w-full py-3 px-5 rounded-full bg-[#182436] border border-[#24344D] flex items-center justify-between shadow-inner">
+              <span class="w-6"></span>
+              <span id="turnInstructionText" class="text-base font-extrabold text-white">${appState.turnInstruction}</span>
+              <span id="turnInstructionIcon">${getTurnArrowSvg(appState.compassHeading)}</span>
+            </div>
+
+            <!-- Save Location Gold CTA Button -->
+            <button onclick="openAddModal(true)" class="w-full py-3 px-5 rounded-full bg-[#D9AA63] hover:bg-[#E2B673] active:scale-[0.99] text-[#0F1926] font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-950/20 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+              </svg>
+              <span>حفظ الموقع</span>
+            </button>
+          </div>
+
+          ${renderBottomNav('nav')}
+        </div>
+      `;
+    }
+
+    // SCREEN 2: Home / Idle State (إلى أين نتجه؟)
+    function renderScreenHome() {
+      return `
+        <div class="w-full h-full bg-[#0F1926] text-white flex flex-col justify-between screen-enter">
+          ${renderStatusBar(true)}
+
+          <!-- Top Header: Logo on right, Hamburger Menu on left -->
+          <div class="px-5 pt-2 pb-1 flex items-center justify-between">
+            ${renderMiniBrandLogo()}
+            <button onclick="switchToScreen('settings')" title="القائمة" class="w-9 h-9 rounded-full hover:bg-[#182436] flex items-center justify-center text-slate-200 transition cursor-pointer">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Center Hero Graphic & Actions -->
+          <div class="flex-1 px-6 flex flex-col items-center justify-center text-center">
+
+            <!-- Glowing Circular Radar / Orbit Graphic -->
+            <div class="relative w-48 h-48 flex items-center justify-center mb-5">
+              <!-- Outer Orbit Ring -->
+              <div class="radar-ring-1 absolute inset-0 rounded-full border border-[#6B9ED4]/20 bg-gradient-to-b from-[#6B9ED4]/10 to-transparent"></div>
+              <!-- Inner Orbit Ring -->
+              <div class="radar-ring-2 absolute inset-5 rounded-full border border-[#6B9ED4]/25 bg-[#152336]/70 shadow-[0_0_40px_rgba(107,158,212,0.18)]"></div>
+
+              <!-- Subtle Orbit Arcs -->
+              <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 200" fill="none">
+                <path d="M28 70 A85 85 0 0 1 155 38" stroke="#6B9ED4" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="3 4"/>
+                <path d="M172 130 A85 85 0 0 1 52 168" stroke="#D9AA63" stroke-width="1" stroke-opacity="0.35"/>
+              </svg>
+
+              <!-- 4-Point Sparkle Stars -->
+              <svg class="sparkle-1 absolute top-7 right-9 w-3.5 h-3.5 text-[#D9AA63]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+              </svg>
+              <svg class="sparkle-2 absolute top-14 left-5 w-3 h-3 text-[#D9AA63]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+              </svg>
+              <svg class="sparkle-3 absolute bottom-8 right-7 w-3 h-3 text-[#6B9ED4]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+              </svg>
+
+              <!-- Center Blue Navigation Arrow -->
+              <div class="float-arrow relative z-10">
+                <svg class="w-16 h-16 drop-shadow-[0_8px_16px_rgba(107,158,212,0.45)]" viewBox="0 0 64 64" fill="none">
+                  <path d="M10 31L54 11L40 55L31 36L10 31Z" fill="#77ACE3" stroke="#77ACE3" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M31 36L54 11L40 55L31 36Z" fill="#5489C4"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <h2 class="text-[26px] font-black text-white tracking-tight mb-2">إلى أين نتجه؟</h2>
+            <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed max-w-[230px] mb-7">
+              اكتشف الأماكن واحفظ وجهاتك المفضلة بسهولة
+            </p>
+
+            <!-- Primary Sky-Blue CTA Pill: اختر وجهة -->
+            <button onclick="switchToScreen('locations')" class="w-full py-3.5 px-6 rounded-full bg-[#77A9DC] hover:bg-[#88B6E5] active:scale-[0.99] text-[#0F1926] font-extrabold text-sm shadow-lg shadow-sky-950/30 transition cursor-pointer">
+              اختر وجهة
+            </button>
+
+            <!-- Divider "أو" -->
+            <div class="w-full flex items-center gap-3 my-3.5">
+              <span class="h-[1px] flex-1 bg-[#22324A]"></span>
+              <span class="text-xs font-bold text-slate-400">أو</span>
+              <span class="h-[1px] flex-1 bg-[#22324A]"></span>
+            </div>
+
+            <!-- Secondary Outlined Pill Button: حفظ موقعي الحالي -->
+            <button onclick="openAddModal(true)" class="w-full py-3.5 px-6 rounded-full bg-[#131F30] hover:bg-[#19283D] border border-[#2C3E59] text-slate-100 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2"/>
+              </svg>
+              <span>حفظ موقعي الحالي</span>
+            </button>
+          </div>
+
+          ${renderBottomNav('nav')}
+        </div>
+      `;
+    }
+
+    // SCREEN 3: My Locations (مواقعي)
+    function renderScreenLocations() {
+      const filteredLocations = appState.locations.filter(loc => {
+        const matchesCat = appState.selectedCategory === 'الكل' || loc.category === appState.selectedCategory;
+        const matchesSearch = !appState.searchQuery.trim() || loc.name.includes(appState.searchQuery.trim());
+        return matchesCat && matchesSearch;
+      });
+
+      const categories = [
+        { label: 'الكل', icon: '' },
+        { label: 'تخييم', icon: getCategoryIcon('تخييم') },
+        { label: 'مزرعة', icon: getCategoryIcon('مزرعة') }
+      ];
+
+      return `
+        <div class="w-full h-full bg-[#0F1926] text-white flex flex-col justify-between relative screen-enter">
+          ${renderStatusBar(true)}
+
+          <!-- Screen Title -->
+          <div class="px-5 pt-2 pb-3 text-center">
+            <h2 class="text-lg font-extrabold text-white">مواقعي</h2>
+          </div>
+
+          <!-- Search Input & Category Pills -->
+          <div class="px-5 space-y-3">
+            <!-- Search Bar -->
+            <div class="relative">
+              <input
+                id="locationSearchInput"
+                type="text"
+                value="${appState.searchQuery}"
+                oninput="handleSearchInput(this.value)"
+                placeholder="ابحث عن موقع"
+                class="w-full bg-[#182436] border border-[#25354D] focus:border-[#D9AA63] rounded-full py-2.5 pr-4 pl-10 text-xs sm:text-sm text-white placeholder-slate-400 outline-none transition"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"/>
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+              </svg>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2">
+              ${categories.map(cat => {
+                const isSelected = appState.selectedCategory === cat.label;
+                return `
+                  <button
+                    onclick="setCategoryFilter('${cat.label}')"
+                    class="px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#D9AA63] text-[#0F1926] shadow-sm'
+                        : 'bg-[#182436] text-slate-200 border border-[#25354D] hover:border-slate-500'
+                    }"
+                  >
+                    ${cat.icon}
+                    <span>${cat.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Locations List -->
+          <div class="flex-1 px-5 pt-3.5 pb-16 overflow-y-auto phone-scroll space-y-3">
+            ${filteredLocations.length === 0 ? `
+              <div class="h-44 flex flex-col items-center justify-center text-center text-slate-400 bg-[#182436]/50 rounded-3xl p-4 border border-dashed border-[#25354D]">
+                <p class="text-sm font-bold text-slate-300 mb-1">لا توجد مواقع مطابقة</p>
+                <p class="text-xs">جرّب تغيير كلمة البحث أو إضافة موقع جديد</p>
+              </div>
+            ` : filteredLocations.map(loc => `
+              <div
+                onclick="openLocationDetails('${loc.id}')"
+                class="group bg-[#182436] hover:bg-[#1E2D42] border border-[#24344C] rounded-2xl p-2.5 flex items-center justify-between gap-3 transition cursor-pointer shadow-sm"
+              >
+                <!-- Thumbnail Image (Right side in RTL) -->
+                <div class="w-16 h-14 rounded-xl overflow-hidden shrink-0 border border-white/10">
+                  ${LANDSCAPE_ART[loc.art] || LANDSCAPE_ART.canyon}
+                </div>
+
+                <!-- Title & Category (Middle) -->
+                <div class="flex-1 text-right">
+                  <h3 class="text-sm font-extrabold text-white group-hover:text-[#D9AA63] transition">${loc.name}</h3>
+                  <div class="mt-1 flex items-center gap-1 text-[11px] text-slate-400 font-semibold">
+                    <span class="text-[#D9AA63]">${getCategoryIcon(loc.category)}</span>
+                    <span>${loc.category}</span>
+                  </div>
+                </div>
+
+                <!-- Left Chevron -->
+                <div class="pl-1 text-slate-400 group-hover:text-white transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Floating Action Button (+) at bottom-left -->
+          <button
+            onclick="openAddModal(false)"
+            title="إضافة موقع جديد"
+            class="absolute bottom-20 left-5 w-12 h-12 rounded-full bg-[#D9AA63] hover:bg-[#E3B773] active:scale-95 text-[#0F1926] flex items-center justify-center shadow-lg shadow-black/40 transition cursor-pointer z-20"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+
+          ${renderBottomNav('locations')}
+        </div>
+      `;
+    }
+
+    // SCREEN 4: Location Details (تفاصيل الموقع) - Light Theme
+    function renderScreenDetails() {
+      const loc = appState.locations.find(l => l.id === appState.selectedLocationId) || appState.locations[0];
+
+      return `
+        <div class="w-full h-full bg-[#F4F4F6] text-[#111827] flex flex-col justify-between screen-enter">
+          ${renderStatusBar(false)}
+
+          <!-- Top Header: Back arrow on right, Title centered -->
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button onclick="switchToScreen('locations')" title="رجوع" class="w-9 h-9 rounded-full hover:bg-black/5 flex items-center justify-center text-[#111827] transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <h2 class="text-base font-extrabold text-[#111827]">تفاصيل الموقع</h2>
+            <span class="w-9"></span>
+          </div>
+
+          <!-- Main Details Content -->
+          <div class="flex-1 px-5 pb-6 flex flex-col justify-between overflow-y-auto phone-scroll">
+            <div>
+              <!-- Rounded Hero Landscape Image -->
+              <div class="w-full h-44 rounded-3xl overflow-hidden shadow-md border border-black/5 mb-5">
+                ${LANDSCAPE_ART[loc.art] || LANDSCAPE_ART.canyon}
+              </div>
+
+              <!-- Location Title & Category Badge -->
+              <div class="flex flex-col items-start mb-5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[#111827]">${getCategoryIcon(loc.category)}</span>
+                  <h3 class="text-2xl font-black text-[#111827]">${loc.name}</h3>
+                </div>
+
+                <div class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EFE4D2] text-[#8A652A] text-xs font-extrabold">
+                  <span>${loc.category}</span>
+                  <svg class="w-3 h-3 text-[#B88942]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Coordinates Card with Copy Button -->
+              <div class="w-full bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-xs flex items-center justify-between">
+                <div class="text-right">
+                  <p class="text-[13px] font-extrabold text-[#111827] tracking-wide" dir="ltr">${loc.coords}</p>
+                  <p class="text-[11px] font-semibold text-slate-400 mt-0.5">الإحداثيات</p>
+                </div>
+                <button
+                  onclick="copyCoordinates('${loc.coords}')"
+                  title="نسخ الإحداثيات"
+                  class="w-9 h-9 rounded-xl bg-[#F4F4F6] hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons Stack -->
+            <div class="space-y-3 pt-4">
+              <!-- Primary Blue Button: ابدأ التوجيه -->
+              <button
+                onclick="startNavigationTo('${loc.id}')"
+                class="w-full py-3.5 px-5 rounded-full bg-[#5E8CC2] hover:bg-[#507EB4] active:scale-[0.99] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-sky-900/15 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 11l19-9-9 19-2-8-8-2z"/>
+                </svg>
+                <span>ابدأ التوجيه</span>
+              </button>
+
+              <!-- Side-by-Side Edit & Delete Buttons -->
+              <div class="grid grid-cols-2 gap-3">
+                <button
+                  onclick="openEditModal()"
+                  class="py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-[#111827] font-bold text-xs flex flex-col items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                  <span>تعديل</span>
+                </button>
+
+                <button
+                  onclick="openDeleteConfirmModal()"
+                  class="py-3.5 px-4 rounded-2xl bg-white hover:bg-red-50/70 border border-slate-200/90 text-[#DC2626] font-bold text-xs flex flex-col items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 text-[#DC2626]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/>
+                  </svg>
+                  <span>حذف</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Home Indicator Bar -->
+          <div class="pb-2 flex justify-center">
+            <div class="w-28 h-1 rounded-full bg-black/20"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // SCREEN 5: Settings (الإعدادات) - Light Theme
+    function renderScreenSettings() {
+      return `
+        <div class="w-full h-full bg-[#F4F4F6] text-[#111827] flex flex-col justify-between screen-enter">
+          ${renderStatusBar(false)}
+
+          <!-- Top Header: Back arrow on right, Title centered -->
+          <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+            <button onclick="switchToScreen('home')" title="رجوع" class="w-9 h-9 rounded-full hover:bg-black/5 flex items-center justify-center text-[#111827] transition cursor-pointer">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <h2 class="text-base font-extrabold text-[#111827]">الإعدادات</h2>
+            <span class="w-9"></span>
+          </div>
+
+          <!-- Settings Groups -->
+          <div class="flex-1 px-5 pt-2 pb-6 space-y-5 overflow-y-auto phone-scroll">
+
+            <!-- Section 1: المظهر -->
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-500 mb-2 px-1">المظهر</h3>
+              <div class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden shadow-2xs">
+                <!-- النمط الحالي -->
+                <button onclick="cycleThemeSetting()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#F4F4F6] flex items-center justify-center text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                      </svg>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-xs sm:text-sm font-extrabold text-[#111827]">النمط الحالي</p>
+                      <p class="text-[11px] font-semibold text-slate-400">${appState.themeSetting}</p>
+                    </div>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+
+                <!-- اللغة -->
+                <button onclick="triggerToast('اللغة الحالية: العربية')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#F4F4F6] flex items-center justify-center text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+                      </svg>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-xs sm:text-sm font-extrabold text-[#111827]">اللغة</p>
+                      <p class="text-[11px] font-semibold text-slate-400">العربية</p>
+                    </div>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Section 2: إدارة التطبيق -->
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-500 mb-2 px-1">إدارة التطبيق</h3>
+              <div class="bg-white rounded-2xl border border-slate-200/80 divide-y divide-slate-100 overflow-hidden shadow-2xs">
+                <!-- إدارة المواقع -->
+                <button onclick="switchToScreen('locations')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#F4F4F6] flex items-center justify-center text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                      </svg>
+                    </div>
+                    <p class="text-xs sm:text-sm font-extrabold text-[#111827]">إدارة المواقع</p>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+
+                <!-- الصلاحيات -->
+                <button onclick="openInfoModal('صلاحيات الموقع والبوصلة', 'تم منح تطبيق وجهة صلاحية الوصول الدقيق لنظام تحديد المواقع (GPS) ومستشعر البوصلة المغناطيسية للعمل بكفاءة عالية دون اتصال بالإنترنت.')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#F4F4F6] flex items-center justify-center text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      </svg>
+                    </div>
+                    <p class="text-xs sm:text-sm font-extrabold text-[#111827]">الصلاحيات</p>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+
+                <!-- التشغيل بالخلفية -->
+                <button onclick="toggleBackgroundRun()" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#F4F4F6] flex items-center justify-center text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polygon points="6 4 20 12 6 20 6 4"/>
+                      </svg>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-xs sm:text-sm font-extrabold text-[#111827]">التشغيل بالخلفية</p>
+                      <p class="text-[11px] font-semibold ${appState.backgroundRun ? 'text-emerald-600' : 'text-slate-400'}">
+                        ${appState.backgroundRun ? 'مفعّل' : 'متوقف'}
+                      </p>
+                    </div>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Section 3: حول التطبيق -->
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-500 mb-2 px-1">حول التطبيق</h3>
+              <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs">
+                <button onclick="openInfoModal('عن تطبيق وجهة', 'وجهة — رفيقك الذكي للملاحة البرية والرحلات في كل مكان. مصمم للعمل بدقة متناهية بدون إنترنت مع حفظ الإحداثيات والوجهات المفضلة بسهولة.')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-slate-50 transition cursor-pointer">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#F4F4F6] flex items-center justify-center text-slate-700">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path stroke-linecap="round" d="M12 16v-4M12 8h.01"/>
+                      </svg>
+                    </div>
+                    <p class="text-xs sm:text-sm font-extrabold text-[#111827]">عن التطبيق</p>
+                  </div>
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Home Indicator Bar -->
+          <div class="pb-2 flex justify-center">
+            <div class="w-28 h-1 rounded-full bg-black/20"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. IN-PHONE MODALS & TOAST OVERLAYS
+    // =========================================================================
+
+    function renderOverlayElements() {
+      let html = '';
+
+      // Toast Banner inside Phone
+      if (appState.toastMessage) {
+        html += `
+          <div class="absolute top-12 left-4 right-4 z-50 flex justify-center pointer-events-none animate-bounce">
+            <div class="bg-[#0F1926]/95 text-[#D9AA63] border border-[#D9AA63]/40 px-4 py-2 rounded-full text-xs font-extrabold shadow-xl backdrop-blur-md">
+              ${appState.toastMessage}
+            </div>
+          </div>
+        `;
+      }
+
+      // Modal Backdrop & Dialogs
+      if (appState.modalType === 'add') {
+        const defaultName = appState._prefillCurrent ? 'نقطة تخييم جديدة' : '';
+        const defaultCoords = appState._prefillCurrent ? '26.5194820, 45.321094' : '25.9841205, 46.410293';
+        html += `
+          <div class="absolute inset-0 z-40 bg-black/65 backdrop-blur-xs flex items-end justify-center p-3">
+            <form onsubmit="saveNewLocationForm(event)" class="w-full bg-[#182436] border border-[#2B3E59] text-white rounded-3xl p-5 shadow-2xl space-y-3.5 screen-enter">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-[#D9AA63]">حفظ موقع جديد</h3>
+                <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white text-sm font-bold cursor-pointer">✕</button>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">اسم الوجهة</label>
+                <input id="modalLocName" type="text" required value="${defaultName}" placeholder="مثال: روضة خريم" class="w-full bg-[#0F1926] border border-[#2B3E59] rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#D9AA63]"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">التصنيف</label>
+                <select id="modalLocCat" class="w-full bg-[#0F1926] border border-[#2B3E59] rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#D9AA63]">
+                  <option value="تخييم">تخييم</option>
+                  <option value="مزرعة">مزرعة</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">الإحداثيات (GPS)</label>
+                <input id="modalLocCoords" type="text" dir="ltr" value="${defaultCoords}" class="w-full bg-[#0F1926] border border-[#2B3E59] rounded-xl px-3.5 py-2.5 text-xs text-slate-200 outline-none focus:border-[#D9AA63]"/>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="submit" class="flex-1 py-2.5 rounded-full bg-[#D9AA63] text-[#0F1926] font-extrabold text-xs cursor-pointer">حفظ في مواقعي</button>
+                <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-full bg-[#0F1926] text-slate-300 font-bold text-xs cursor-pointer">إلغاء</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (appState.modalType === 'edit') {
+        const loc = appState.locations.find(l => l.id === appState.selectedLocationId) || appState.locations[0];
+        html += `
+          <div class="absolute inset-0 z-40 bg-black/60 backdrop-blur-xs flex items-end justify-center p-3">
+            <form onsubmit="saveEditedLocationForm(event)" class="w-full bg-white text-[#111827] rounded-3xl p-5 shadow-2xl space-y-3.5 screen-enter">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-[#111827]">تعديل الموقع</h3>
+                <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer">✕</button>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">اسم الوجهة</label>
+                <input id="editLocName" type="text" required value="${loc.name}" class="w-full bg-[#F4F4F6] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none focus:border-[#5E8CC2]"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">التصنيف</label>
+                <select id="editLocCat" class="w-full bg-[#F4F4F6] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none focus:border-[#5E8CC2]">
+                  <option value="تخييم" ${loc.category === 'تخييم' ? 'selected' : ''}>تخييم</option>
+                  <option value="مزرعة" ${loc.category === 'مزرعة' ? 'selected' : ''}>مزرعة</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">الإحداثيات</label>
+                <input id="editLocCoords" type="text" dir="ltr" value="${loc.coords}" class="w-full bg-[#F4F4F6] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none focus:border-[#5E8CC2]"/>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="submit" class="flex-1 py-2.5 rounded-full bg-[#5E8CC2] text-white font-extrabold text-xs cursor-pointer">حفظ التعديلات</button>
+                <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-full bg-slate-100 text-slate-600 font-bold text-xs cursor-pointer">إلغاء</button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (appState.modalType === 'delete-confirm') {
+        const loc = appState.locations.find(l => l.id === appState.selectedLocationId) || appState.locations[0];
+        html += `
+          <div class="absolute inset-0 z-40 bg-black/60 backdrop-blur-xs flex items-center justify-center p-5">
+            <div class="w-full bg-white text-[#111827] rounded-3xl p-5 text-center shadow-2xl space-y-3 screen-enter">
+              <div class="w-11 h-11 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/>
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold">حذف "${loc.name}"؟</h3>
+              <p class="text-xs text-slate-500">سيتم إزالة هذا الموقع نهائياً من قائمة مواقعك المحفوظة.</p>
+              <div class="flex gap-2 pt-2">
+                <button onclick="confirmDeleteSelectedLocation()" class="flex-1 py-2.5 rounded-full bg-red-600 text-white font-extrabold text-xs cursor-pointer">نعم، احذف</button>
+                <button onclick="closeModal()" class="flex-1 py-2.5 rounded-full bg-slate-100 text-slate-700 font-bold text-xs cursor-pointer">تراجع</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (appState.modalType === 'info') {
+        html += `
+          <div class="absolute inset-0 z-40 bg-black/55 backdrop-blur-xs flex items-center justify-center p-5">
+            <div class="w-full bg-white text-[#111827] rounded-3xl p-5 text-center shadow-2xl space-y-3 screen-enter">
+              <h3 class="text-base font-extrabold text-[#0F1926]">${appState.modalInfoTitle}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${appState.modalInfoBody}</p>
+              <button onclick="closeModal()" class="w-full py-2.5 rounded-full bg-[#0F1926] text-white font-extrabold text-xs cursor-pointer">حسناً</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    // =========================================================================
+    // 6. MASTER RENDER PIPELINE
+    // =========================================================================
+
+    function updateTopTabsUI() {
+      const pills = document.querySelectorAll('.nav-pill');
+      pills.forEach(pill => {
+        const tab = pill.getAttribute('data-tab');
+        const isActive = !appState.isShowcaseMode && tab === appState.currentScreen;
+        if (isActive) {
+          pill.className = 'nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#D9AA63] text-[#0F1926] shadow-xs transition-all cursor-pointer';
+        } else {
+          pill.className = 'nav-pill px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-black/5 transition-all cursor-pointer';
+        }
+      });
+    }
+
+    function renderShowcaseSlots() {
+      const s1 = document.getElementById('showcase-slot-1');
+      const s2 = document.getElementById('showcase-slot-2');
+      const s3 = document.getElementById('showcase-slot-3');
+      const s4 = document.getElementById('showcase-slot-4');
+      const s5 = document.getElementById('showcase-slot-5');
+      if (s1) s1.innerHTML = renderScreenActiveNav();
+      if (s2) s2.innerHTML = renderScreenHome();
+      if (s3) s3.innerHTML = renderScreenLocations();
+      if (s4) s4.innerHTML = renderScreenDetails();
+      if (s5) s5.innerHTML = renderScreenSettings();
+    }
+
+    function renderAll() {
+      const viewport = document.getElementById('phoneViewport');
+      const chassis = document.getElementById('mainPhoneChassis');
+      if (!viewport || !chassis) return;
+
+      let screenHtml = '';
+      const isLightScreen = appState.currentScreen === 'details' || appState.currentScreen === 'settings';
+      chassis.style.backgroundColor = isLightScreen ? '#F4F4F6' : '#0F1926';
+
+      switch (appState.currentScreen) {
+        case 'active-nav':
+          screenHtml = renderScreenActiveNav();
+          break;
+        case 'home':
+          screenHtml = renderScreenHome();
+          break;
+        case 'locations':
+          screenHtml = renderScreenLocations();
+          break;
+        case 'details':
+          screenHtml = renderScreenDetails();
+          break;
+        case 'settings':
+          screenHtml = renderScreenSettings();
+          break;
+        default:
+          screenHtml = renderScreenActiveNav();
+      }
+
+      viewport.innerHTML = screenHtml + renderOverlayElements();
+      updateTopTabsUI();
+
+      if (appState.isShowcaseMode) {
+        renderShowcaseSlots();
+      }
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSimLabels();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

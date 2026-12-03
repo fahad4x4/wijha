@@ -3,9 +3,12 @@ package com.fahad.wijha.ui.navigation
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -15,6 +18,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.fahad.wijha.ui.arrow.ArrowRoute
+import com.fahad.wijha.ui.components.WijhaBottomBar
+import com.fahad.wijha.ui.components.WijhaTab
 import com.fahad.wijha.ui.locations.LocationDetailsRoute
 import com.fahad.wijha.ui.locations.LocationsAction
 import com.fahad.wijha.ui.locations.LocationsRoute
@@ -63,15 +68,38 @@ fun WijhaNavHost(
     onToggleNightMode: () -> Unit = {},
     navController: NavHostController = rememberNavController(),
 ) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+    val selectedTab = when (currentRoute) {
+        WijhaDestinations.ARROW -> WijhaTab.NAVIGATION
+        WijhaDestinations.LOCATIONS -> WijhaTab.LOCATIONS
+        WijhaDestinations.SETTINGS -> WijhaTab.SETTINGS
+        else -> null
+    }
+
+    fun openTab(tab: WijhaTab) {
+        val destination = when (tab) {
+            WijhaTab.NAVIGATION -> WijhaDestinations.ARROW
+            WijhaTab.LOCATIONS -> WijhaDestinations.LOCATIONS
+            WijhaTab.SETTINGS -> WijhaDestinations.SETTINGS
+        }
+        navController.navigate(destination) {
+            popUpTo(WijhaDestinations.ARROW) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    Column(modifier = modifier.fillMaxSize()) {
     NavHost(
         navController = navController,
         startDestination = WijhaDestinations.ARROW,
-        modifier = modifier,
+        modifier = Modifier.weight(1f),
     ) {
         composable(WijhaDestinations.ARROW) {
             ArrowRoute(
-                onOpenLocations = { navController.navigate(WijhaDestinations.locations()) },
                 onOpenSettings = { navController.navigate(WijhaDestinations.SETTINGS) },
+                onOpenLocations = { navController.navigate(WijhaDestinations.locations()) },
                 onQuickSave = { navController.navigate(WijhaDestinations.QUICK_SAVE) },
                 onToggleNightMode = onToggleNightMode,
                 isNightMode = isNightMode,
@@ -150,11 +178,8 @@ fun WijhaNavHost(
             SettingsScreen(
                 onOpenLanguage = { navController.navigate(WijhaDestinations.SETTINGS_LANGUAGE) },
                 onOpenTheme = { navController.navigate(WijhaDestinations.SETTINGS_THEME) },
-                onOpenImport = {
-                    navController.navigate(WijhaDestinations.locations(LocationsAction.IMPORT))
-                },
-                onOpenExport = {
-                    navController.navigate(WijhaDestinations.locations(LocationsAction.EXPORT))
+                onOpenLocations = {
+                    navController.navigate(WijhaDestinations.locations())
                 },
                 onOpenPermissions = { navController.navigate(WijhaDestinations.SETTINGS_PERMISSIONS) },
                 onOpenBattery = { navController.navigate(WijhaDestinations.SETTINGS_BATTERY) },
@@ -192,6 +217,14 @@ fun WijhaNavHost(
                         ),
                     )
                 },
+            )
+        }
+    }
+
+        if (selectedTab != null) {
+            WijhaBottomBar(
+                selected = selectedTab,
+                onSelect = { tab -> if (tab != selectedTab) openTab(tab) },
             )
         }
     }

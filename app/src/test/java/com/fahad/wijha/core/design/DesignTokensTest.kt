@@ -27,32 +27,36 @@ class DesignTokensTest {
     @Test
     fun `palette values match the approved light design`() {
         val light = WijhaPalettes.Light
-        assertEquals(0xFFF5F0E8, light.background)
-        assertEquals(0xFFF2E4C4, light.surface)
-        assertEquals(0xFFEBDDBF, light.surfaceVariant)
-        assertEquals(0xFF7A5628, light.primary)
+        assertEquals(0xFFF1ECEA, light.background)
+        assertEquals(0xFFFBFAF8, light.surface)
+        assertEquals(0xFFE8E2DC, light.surfaceVariant)
+        assertEquals(0xFF35659F, light.primary)
         assertEquals(0xFFFFFFFF, light.onPrimary)
-        assertEquals(0xFFA33B2F, light.accent)
-        assertEquals(0xFF3B2A16, light.textPrimary)
-        assertEquals(0xFF8A7A66, light.textSecondary)
-        assertEquals(0xFFC8BBA8, light.ringTrack)
-        assertEquals(0xFFE3D6BE, light.divider)
-        assertEquals(0xFFE7DCC6, light.nightSurface)
+        assertEquals(0xFFC08E52, light.accent)
+        assertEquals(0xFF14202B, light.onAccent)
+        assertEquals(0xFFA93B32, light.danger)
+        assertEquals(0xFF262F39, light.textPrimary)
+        assertEquals(0xFF6F6862, light.textSecondary)
+        assertEquals(0xFFDAD2CA, light.ringTrack)
+        assertEquals(0xFFE4DEDA, light.divider)
+        assertEquals(0xFFE8E2DC, light.nightSurface)
     }
 
     @Test
     fun `palette values match the approved dark design`() {
         val dark = WijhaPalettes.Dark
-        assertEquals(0xFF1E1812, dark.background)
-        assertEquals(0xFF2C2419, dark.surface)
-        assertEquals(0xFF3A2F21, dark.surfaceVariant)
-        assertEquals(0xFFD9A86A, dark.primary)
-        assertEquals(0xFF1E1812, dark.onPrimary)
-        assertEquals(0xFFD2644F, dark.accent)
-        assertEquals(0xFFF3E9D8, dark.textPrimary)
-        assertEquals(0xFFB9A88E, dark.textSecondary)
-        assertEquals(0xFF5A4C3A, dark.ringTrack)
-        assertEquals(0xFF4A3D2C, dark.divider)
+        assertEquals(0xFF0F1926, dark.background)
+        assertEquals(0xFF182436, dark.surface)
+        assertEquals(0xFF1F2E45, dark.surfaceVariant)
+        assertEquals(0xFF6B9ED4, dark.primary)
+        assertEquals(0xFF0F1926, dark.onPrimary)
+        assertEquals(0xFFD9AA63, dark.accent)
+        assertEquals(0xFF14202B, dark.onAccent)
+        assertEquals(0xFFE0766A, dark.danger)
+        assertEquals(0xFFF2EDE6, dark.textPrimary)
+        assertEquals(0xFFA9B6C4, dark.textSecondary)
+        assertEquals(0xFF2C3D52, dark.ringTrack)
+        assertEquals(0xFF24334A, dark.divider)
     }
 
     @Test

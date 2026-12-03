@@ -24,10 +24,10 @@ class ArrowShapeTest {
             ),
             WijhaArrowShape.body,
         )
-        assertEquals(3, WijhaArrowShape.redFace.size)
-        assertEquals(ShapePoint(49f, 150f), WijhaArrowShape.redFace.last())
-        assertEquals(3, WijhaArrowShape.lightFace.size)
-        assertEquals(ShapePoint(151f, 150f), WijhaArrowShape.lightFace[1])
+        assertEquals(3, WijhaArrowShape.shadedFace.size)
+        assertEquals(ShapePoint(49f, 150f), WijhaArrowShape.shadedFace.last())
+        assertEquals(3, WijhaArrowShape.litFace.size)
+        assertEquals(ShapePoint(151f, 150f), WijhaArrowShape.litFace[1])
     }
 
     @Test
@@ -98,9 +98,9 @@ class ArrowShapeTest {
 
     @Test
     fun `the needle colours come from their own tokens`() {
-        assertEquals(0xFFA33B2F, WijhaNeedleColors.RED_FACE)
-        assertEquals(0xFF111A26, WijhaNeedleColors.OUTLINE)
-        assertEquals(0xFFE5E8EB, WijhaNeedleColors.LIGHT_FACE)
+        assertEquals(0xFF5C8CC6, WijhaNeedleColors.SHADED_FACE)
+        assertEquals(0xFF0F1926, WijhaNeedleColors.OUTLINE)
+        assertEquals(0xFFCBE0F5, WijhaNeedleColors.LIT_FACE)
         assertEquals(0xFFD9DDE2, WijhaNeedleColors.BODY)
         assertEquals(0xFF26384A, WijhaNeedleColors.PIVOT_FILL)
         assertEquals(0xFFF1EEE7, WijhaNeedleColors.PIVOT_STROKE)

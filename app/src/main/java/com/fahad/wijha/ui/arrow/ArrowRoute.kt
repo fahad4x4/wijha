@@ -40,8 +40,8 @@ private val LOCATION_PERMISSIONS = arrayOf(
 
 @Composable
 fun ArrowRoute(
-    onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenLocations: () -> Unit,
     onQuickSave: () -> Unit,
     onToggleNightMode: () -> Unit,
     isNightMode: Boolean,
@@ -63,8 +63,8 @@ fun ArrowRoute(
 
     if (permissionGranted) {
         ArrowContent(
-            onOpenLocations = onOpenLocations,
             onOpenSettings = onOpenSettings,
+            onOpenLocations = onOpenLocations,
             onQuickSave = onQuickSave,
             onToggleNightMode = onToggleNightMode,
             isNightMode = isNightMode,
@@ -81,8 +81,8 @@ fun ArrowRoute(
 
 @Composable
 private fun ArrowContent(
-    onOpenLocations: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenLocations: () -> Unit,
     onQuickSave: () -> Unit,
     onToggleNightMode: () -> Unit,
     isNightMode: Boolean,
@@ -93,8 +93,8 @@ private fun ArrowContent(
 
     ArrowScreen(
         state = state,
-        onOpenLocations = onOpenLocations,
         onOpenSettings = onOpenSettings,
+        onOpenLocations = onOpenLocations,
         onQuickSave = onQuickSave,
         onToggleNightMode = onToggleNightMode,
         onStopGuidance = viewModel::stopGuidance,

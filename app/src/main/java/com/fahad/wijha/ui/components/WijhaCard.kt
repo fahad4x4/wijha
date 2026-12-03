@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +34,7 @@ fun WijhaCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     color: Color = WijhaTheme.colors.surface,
+    contentPadding: PaddingValues = PaddingValues(WijhaSpacing.M.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val shape = RoundedCornerShape(WijhaShapes.CARD.dp)
@@ -42,7 +44,7 @@ fun WijhaCard(
         .background(color, shape)
 
     Column(
-        modifier = if (onClick == null) base.padding(WijhaSpacing.M.dp) else base,
+        modifier = if (onClick == null) base.padding(contentPadding) else base,
         verticalArrangement = Arrangement.spacedBy(WijhaSpacing.XXS.dp),
     ) {
         if (onClick == null) {

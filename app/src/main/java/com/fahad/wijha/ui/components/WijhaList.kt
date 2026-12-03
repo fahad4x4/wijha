@@ -143,7 +143,8 @@ fun ActionRow(
 fun ProgressBar(
     fraction: Float,
     modifier: Modifier = Modifier,
-    height: Int = 10,
+    height: Int = 8,
+    fill: Color = WijhaTheme.colors.primary,
 ) {
     val shape = RoundedCornerShape(WijhaShapes.PILL.dp)
     Box(
@@ -158,7 +159,7 @@ fun ProgressBar(
                 .fillMaxWidth(fraction.coerceIn(0f, 1f))
                 .size(width = 0.dp, height = height.dp)
                 .clip(shape)
-                .background(WijhaTheme.colors.primary, shape),
+                .background(fill, shape),
         )
     }
 }

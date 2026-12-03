@@ -2,6 +2,11 @@
 <resources>
     <string name="app_name">وجهة</string>
 
+    <string name="arrow_empty_title">إلى أين نتجه؟</string>
+    <string name="arrow_empty_body">اكتشف الأماكن واحفظ وجهاتك المفضلة بسهولة.</string>
+    <string name="arrow_choose_target">اختر وجهة</string>
+    <string name="or_separator">أو</string>
+    <string name="arrow_save_current">حفظ موقعي الحالي</string>
     <string name="arrow_no_target">لا توجد وجهة محددة</string>
     <string name="arrow_waiting_for_fix">بانتظار قراءة الموقع…</string>
     <string name="arrow_distance_meters">%1$s م</string>
@@ -23,6 +28,7 @@
     <string name="arrow_open_locations">المواقع</string>
 
     <string name="locations_title">المواقع</string>
+    <string name="locations_count">%1$s مواقع</string>
     <string name="locations_empty">لا توجد مواقع محفوظة بعد</string>
     <string name="locations_import">استيراد</string>
     <string name="locations_export">تصدير</string>
@@ -40,6 +46,8 @@
     <string name="location_details_edit">تعديل</string>
     <string name="location_details_delete">حذف</string>
     <string name="location_details_missing">الموقع غير موجود</string>
+    <string name="location_details_copy_hint">نسخ الإحداثيات</string>
+    <string name="location_details_copied">تم النسخ</string>
 
     <string name="field_name">الاسم</string>
     <string name="field_type">النوع</string>
@@ -63,6 +71,18 @@
     <string name="notification_arrived">وصلت</string>
     <string name="notification_stop_action">إيقاف التوجيه</string>
     <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_display">المظهر</string>
+    <string name="settings_section_app">إدارة التطبيق</string>
+    <string name="settings_section_about">حول التطبيق</string>
+    <string name="settings_manage_locations">إدارة المواقع</string>
+    <string name="tab_navigation">الملاحة</string>
+    <string name="tab_locations">مواقعي</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="arrow_distance_label">المسافة</string>
+    <string name="arrow_accuracy_label">دقة الموقع</string>
+    <string name="location_coordinates_label">الإحداثيات</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">تعديل</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_theme">الثيم</string>
     <string name="settings_import">استيراد المواقع</string>
@@ -136,6 +156,7 @@
     <string name="remaining_percentage">%1$s٪</string>
     <string name="all_types">الكل</string>
     <string name="stop_guidance">إيقاف التوجيه</string>
+    <string name="stop_guidance_short">إيقاف</string>
     <string name="night_mode">الوضع الليلي</string>
     <string name="day_mode">الوضع النهاري</string>
     <string name="delete_dialog_title">حذف الموقع</string>

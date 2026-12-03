@@ -6,8 +6,8 @@ import kotlin.math.hypot
 data class ShapePoint(val x: Float, val y: Float)
 
 /**
- * The Wijha needle, authored in a 200 x 200 space and drawn as four layers: body outline, red face,
- * light face and centre pivot. The pivot is the rotation point, so the needle turns about its own
+ * The Wijha needle, authored in a 200 x 200 space and drawn as four layers: body outline, shaded face,
+ * lit face and centre pivot. The pivot is the rotation point, so the needle turns about its own
  * base exactly like a compass needle.
  */
 object WijhaArrowShape {
@@ -26,13 +26,13 @@ object WijhaArrowShape {
         ShapePoint(x = 49f, y = 150f),
     )
 
-    val redFace: List<ShapePoint> = listOf(
+    val shadedFace: List<ShapePoint> = listOf(
         ShapePoint(x = 100f, y = 10f),
         ShapePoint(x = 100f, y = 127f),
         ShapePoint(x = 49f, y = 150f),
     )
 
-    val lightFace: List<ShapePoint> = listOf(
+    val litFace: List<ShapePoint> = listOf(
         ShapePoint(x = 100f, y = 10f),
         ShapePoint(x = 151f, y = 150f),
         ShapePoint(x = 100f, y = 127f),
