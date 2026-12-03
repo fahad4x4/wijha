@@ -24,12 +24,13 @@ You keep a list of places (a well, a camp, a desert pasture, a store), pick one 
 
 | Screen | What it does |
 |---|---|
-| **Arrow** | The needle, the instruction (turn left / right / turn around / straight ahead), remaining distance, progress bar, night-mode toggle, quick save |
-| **Locations** | Grouped list, type filter chips, import and export, add a place |
-| **Location details** | Name, type, coordinates, with "guide me here", edit and delete |
+| **Navigation** | Destination pill, distance as the hero, a ticked dial with a fixed gold marker and a blue needle, the instruction card (turn left / right / turn around / straight ahead), and a gold quick-save action |
+| **Where to?** | The empty state: a large needle, "choose a destination", or "save my current spot" |
+| **My places** | Compact rows with a drawn view of each place, filter chips, a count, import and export, and a floating add button |
+| **Location details** | Type artwork, name and coordinates with copy, "guide me here" plus edit and delete tiles |
 | **Add / edit** | One shared form, suggesting types already in use |
 | **Quick save** | Name the place at your current position and pick its type |
-| **Settings** | Language, theme, permissions, battery optimization, about |
+| **Settings** | Grouped: appearance (theme and language with their current values), app management (places, permissions, background running), and about |
 | **Language** | Follow the device, Arabic, or English |
 | **Theme** | Light, dark, or follow the system |
 | **Permissions** | Explains and requests precise location, background location and notifications |
