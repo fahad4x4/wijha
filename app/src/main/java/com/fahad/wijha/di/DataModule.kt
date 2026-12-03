@@ -18,7 +18,9 @@ import com.fahad.wijha.data.permissions.PermissionChecker
 import com.fahad.wijha.data.permissions.PermissionReader
 import com.fahad.wijha.data.local.WijhaDatabase
 import com.fahad.wijha.data.repository.LocationRepository
+import com.fahad.wijha.data.repository.RepositoryGuidanceStopper
 import com.fahad.wijha.data.repository.RoomLocationRepository
+import com.fahad.wijha.data.repository.GuidanceStopper
 import com.fahad.wijha.data.settings.DataStoreSettingsRepository
 import com.fahad.wijha.data.settings.SettingsRepository
 import com.fahad.wijha.data.source.CompassSource
@@ -32,6 +34,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 private const val DATABASE_NAME = "wijha.db"
 private const val SETTINGS_NAME = "wijha_settings"
@@ -75,6 +80,11 @@ abstract class DataModule {
         implementation: GuidanceServiceController,
     ): GuidanceServiceStarter
 
+    @Binds
+    abstract fun bindGuidanceStopper(
+        implementation: RepositoryGuidanceStopper,
+    ): GuidanceStopper
+
     companion object {
         @Provides
         @Singleton
@@ -88,5 +98,11 @@ abstract class DataModule {
         @Singleton
         fun provideSettingsDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
             context.settingsDataStore
+
+        @Provides
+        @Singleton
+        @ApplicationScope
+        fun provideApplicationScope(): CoroutineScope =
+            CoroutineScope(SupervisorJob() + Dispatchers.Default)
     }
 }

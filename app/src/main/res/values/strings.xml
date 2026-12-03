@@ -61,6 +61,7 @@
     <string name="notification_arrival_title">You have arrived</string>
     <string name="notification_arrival_body">You reached %1$s</string>
     <string name="notification_arrived">You have arrived</string>
+    <string name="notification_stop_action">Stop</string>
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_theme">Theme</string>

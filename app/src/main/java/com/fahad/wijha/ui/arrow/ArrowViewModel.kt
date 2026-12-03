@@ -7,6 +7,7 @@ import com.fahad.wijha.core.guidance.GuidanceTracker
 import com.fahad.wijha.core.guidance.RestoredTarget
 import com.fahad.wijha.core.guidance.isTargetStillSaved
 import com.fahad.wijha.core.guidance.resolveRestoredTarget
+import com.fahad.wijha.data.repository.GuidanceStopper
 import com.fahad.wijha.data.repository.LocationRepository
 import com.fahad.wijha.data.settings.SettingsRepository
 import com.fahad.wijha.data.source.CompassSource
@@ -25,6 +26,7 @@ import kotlinx.coroutines.launch
 class ArrowViewModel @Inject constructor(
     private val locationRepository: LocationRepository,
     private val settingsRepository: SettingsRepository,
+    private val guidanceStopper: GuidanceStopper,
     private val guidanceService: GuidanceServiceStarter,
     locationSource: LocationSource,
     compassSource: CompassSource,
@@ -58,8 +60,7 @@ class ArrowViewModel @Inject constructor(
     }
 
     fun stopGuidance() {
-        locationRepository.clearTarget()
-        viewModelScope.launch { settingsRepository.setActiveTargetId(null) }
+        guidanceStopper.stop()
     }
 
     /**

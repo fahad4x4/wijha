@@ -61,6 +61,7 @@
     <string name="notification_arrival_title">وصلت</string>
     <string name="notification_arrival_body">وصلت إلى %1$s</string>
     <string name="notification_arrived">وصلت</string>
+    <string name="notification_stop_action">إيقاف التوجيه</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_theme">الثيم</string>

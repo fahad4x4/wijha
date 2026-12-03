@@ -6,6 +6,7 @@ import com.fahad.wijha.core.ACCURACY_DISCARD_THRESHOLD_METERS
 import com.fahad.wijha.core.geo.TurnInstruction
 import com.fahad.wijha.core.model.PositionFix
 import com.fahad.wijha.core.model.SavedLocation
+import com.fahad.wijha.data.repository.GuidanceStopper
 import com.fahad.wijha.data.repository.LocationRepository
 import com.fahad.wijha.data.source.CompassSource
 import com.fahad.wijha.core.settings.AppSettings
@@ -69,7 +70,14 @@ class ArrowViewModelTest {
     private val settings = FakeSettingsForArrow()
 
     private fun viewModel(): ArrowViewModel =
-        ArrowViewModel(repository, settings, guidanceService, locations, compass)
+        ArrowViewModel(
+            repository,
+            settings,
+            FakeGuidanceStopper(repository, settings),
+            guidanceService,
+            locations,
+            compass,
+        )
 
     @Test
     fun `without a target the state stays empty but tracks fixes`() = runTest {
@@ -396,6 +404,19 @@ private class FakeSettingsForArrow : SettingsRepository {
 
     override suspend fun setLanguage(language: LanguageSetting) {
         stored.value = stored.value.copy(language = language)
+    }
+}
+
+private class FakeGuidanceStopper(
+    private val repository: FakeLocationRepository,
+    private val settings: FakeSettingsForArrow,
+) : GuidanceStopper {
+    var stopCount = 0
+
+    override fun stop() {
+        stopCount++
+        repository.clearTarget()
+        settings.activeTarget.value = null
     }
 }
 
