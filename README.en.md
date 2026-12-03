@@ -50,6 +50,7 @@ Import and export need no screen of their own: they open the system file picker 
 | Compass in a car | Above 3 m/s the movement direction from GPS wins over the compass, so nearby metal cannot bend the arrow |
 | Weak fixes | Any fix worse than 30 m is discarded, and the last good one stays on screen with a warning |
 | Arrival | Under 20 m with acceptable accuracy: "arrived" appears, the needle freezes, one vibration notification is posted |
+| Stopping | Works from the screen button and from an action inside the notification: the destination is cleared and the notification disappears at once, without waiting for a new GPS fix |
 | Duplicates | Two places closer than 100 m count as the same place, warned before saving |
 
 ## Locations file (JSON)
