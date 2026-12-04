@@ -39,6 +39,17 @@
 
 الاستيراد والتصدير لا يحتاجان شاشة خاصة: يفتحان منتقي ملفات النظام من داخل شاشة المواقع، وتُعرض نتيجة التحقق (المضاف، المتخطى، الأخطاء) في السهم الأعلى للقائمة.
 
+## لقطات الشاشة
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/where-to.jpg" width="200" alt="إلى أين نتجه؟"><br><sub>إلى أين نتجه؟</sub></td>
+    <td align="center"><img src="screenshots/navigation.jpg" width="200" alt="الملاحة"><br><sub>الملاحة</sub></td>
+    <td align="center"><img src="screenshots/my-places.jpg" width="200" alt="مواقعي"><br><sub>مواقعي</sub></td>
+    <td align="center"><img src="screenshots/location-details.jpg" width="200" alt="تفاصيل الموقع"><br><sub>تفاصيل الموقع</sub></td>
+  </tr>
+</table>
+
 ## كيف يحسب الاتجاه
 
 | الحساب | الطريقة |

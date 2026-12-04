@@ -39,6 +39,17 @@ You keep a list of places (a well, a camp, a desert pasture, a store), pick one 
 
 Import and export need no screen of their own: they open the system file picker from the locations screen and report the validation result (added, skipped, errors) in a banner above the list.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/where-to.jpg" width="200" alt="Where to?"><br><sub>Where to?</sub></td>
+    <td align="center"><img src="screenshots/navigation.jpg" width="200" alt="Navigation"><br><sub>Navigation</sub></td>
+    <td align="center"><img src="screenshots/my-places.jpg" width="200" alt="My places"><br><sub>My places</sub></td>
+    <td align="center"><img src="screenshots/location-details.jpg" width="200" alt="Location details"><br><sub>Location details</sub></td>
+  </tr>
+</table>
+
 ## How the bearing is computed
 
 | Computation | Method |
